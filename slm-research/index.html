@@ -467,6 +467,22 @@
 .lg .frow .pb{grid-column:1/-1;height:4px;border-radius:99px;background:var(--line);overflow:hidden}
 .lg .frow .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--vio));transition:width .25s linear}
 @keyframes pulse{50%{opacity:.55}}
+/* the app window keeps its size: it fits the screen and long content scrolls inside it */
+#rfpApp{display:flex;flex-direction:column;height:min(780px,calc(100vh - 96px));min-height:520px}
+#rfpApp .sw-bar{flex:none}
+#rfpApp .sw-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+#rfpApp .sv[data-view="up"]:not([hidden]){display:flex;flex-direction:column;height:100%;box-sizing:border-box}
+#rfpApp .sv[data-view="up"] .flist{flex:1 1 auto;min-height:0;overflow:auto;align-content:start;padding:2px 4px 2px 0}
+#rfpApp .sv[data-view="up"] .merge{flex:none}
+@media(min-width:720px){
+ #rfpApp .frow{grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px 12px;padding:8px 12px}
+ #rfpApp .frow .stg{grid-column:3;grid-row:1}
+ #rfpApp .frow .x{grid-column:4;grid-row:1}
+ #rfpApp .frow .pb{grid-column:1/-1;height:3px}
+}
+@media(max-width:719px){#rfpApp .sv[data-view="up"]:not([hidden]){height:auto}#rfpApp .sv[data-view="up"] .flist{overflow:visible}}
+@media(min-width:900px){#rfpApp .sv[data-view="ws"]:not([hidden]),#rfpApp .sv[data-view="rv"]:not([hidden]){height:100%;box-sizing:border-box}#rfpApp .ws,#rfpApp .rv{height:100%;min-height:0}#rfpApp .ws-doc,#rfpApp .ws-chat,#rfpApp .rv-doc{max-height:none;min-height:0}#rfpApp .ws>*,#rfpApp .rv>*{min-height:0}#rfpApp .rv-main{display:flex;flex-direction:column;min-height:0}#rfpApp .rv-doc{flex:1}}
+
 .lg .merge{margin-top:14px;display:none;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--viot);color:var(--vio);font-weight:600;font-size:14px;position:relative}
 .lg .merge.on{display:flex}
 .lg .spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite;flex:none}
@@ -1488,8 +1504,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
   <li><b>Feedback:</b> each section has its own chat. A request goes back to the model with the current draft and the chunks it used, and the new version replaces the old one. Chats are saved in the database.</li>
   <li><b>@mentions:</b> tagging a colleague sends them a notification, and their reply lands in the same section chat.</li>
   <li><b>Final review and export:</b> everything on one page for last edits, then Word or PDF.</li>
-  <li><b>Mocked here:</b> the text is a made-up sample, the timings are sped up, and nothing leaves your browser.</li></ul>
-  <p class="note">Final review and export are drawn from how I described the flow. <span class="fill">Confirm the export formats the real app offers</span></p></div></details>
+  <li><b>Mocked here:</b> the text is a made-up sample, the timings are sped up, and nothing leaves your browser.</li></ul></div></details>
 </div>
   </div>
 </section>
