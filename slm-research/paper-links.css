@@ -12,6 +12,7 @@
 .pc-row td>.pc-i{position:absolute;top:8px;right:6px}
 .pc-inline>.pc-i{margin-left:.4em;vertical-align:.18em;transform:translateY(-1px)}
 h2>.pc-i{vertical-align:.5em}
+.pc:hover>.pc-i,.pc-row:hover td>.pc-i{opacity:.9}
 .pc-hot .pc-i,.pc-i:focus-visible,.pc-i:hover{opacity:1;background:var(--amber,#ffb400);color:#111;box-shadow:0 0 0 3px color-mix(in srgb,var(--amber,#ffb400) 30%,transparent);transform:scale(1.12)}
 .pc-i:focus-visible{outline:2px solid var(--blue,#0a5cff);outline-offset:2px}
 @media(hover:none){.pc-i{opacity:.8;width:26px;height:26px}}

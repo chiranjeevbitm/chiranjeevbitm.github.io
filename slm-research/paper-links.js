@@ -54,8 +54,9 @@
       if (place === 'row') { const td = el.querySelector('td'); td.style.position = 'relative'; td.append(b); }
       else el.append(b);
       if (HOVER) {
-        el.addEventListener('mouseenter', () => hot(el, true));
-        el.addEventListener('mouseleave', () => hot(el, false));
+        // the paper preview opens from the (i) only, not from the whole claim
+        b.addEventListener('mouseenter', () => hot(el, true));
+        b.addEventListener('mouseleave', () => hot(el, false));
       }
       b.addEventListener('focus', () => hot(el, true));
       b.addEventListener('blur', () => hot(el, false));
@@ -96,7 +97,7 @@
     const k = ensureCard();
     cardFor = el;
     k.innerHTML = `<div class="pc-thumb" data-open title="Open this page"><canvas></canvas><div class="pc-tl"></div><span>p. ${c.p}</span></div>
-      <div class="pc-body"><div class="pc-src">From the paper · Section ${esc(c.s)} · page ${c.p}</div><p>${excerpt(c)}</p>
+      <div class="pc-body"><div class="pc-src">From the paper (latest version, 22 Sep 2026) · Section ${esc(c.s)} · page ${c.p}</div><p>${excerpt(c)}</p>
       <button type="button" class="pc-open" data-open><b>i</b> Open the page with this paragraph marked</button></div>`;
     const tl = k.querySelector('.pc-tl');
     for (const blk of c.para.filter(b => b.p === c.p)) for (const r of blk.r) tl.append(box(r, 'pv-para'));
@@ -153,7 +154,7 @@
     V.innerHTML = `<div class="pv-back" data-close></div>
       <div class="pv-win" role="dialog" aria-modal="true" aria-labelledby="pv-t">
         <header class="pv-top">
-          <div class="pv-ttl"><b id="pv-t">Small Language Models are the Future of Agentic AI</b><small>Belcak et al., NVIDIA Research and Georgia Tech · arXiv 2506.02153v3 · CC BY 4.0</small></div>
+          <div class="pv-ttl"><b id="pv-t">Small Language Models are the Future of Agentic AI</b><small>Latest version (v3), 22 Sep 2026 · Belcak et al., NVIDIA Research and Georgia Tech · arXiv 2506.02153v3 · CC BY 4.0</small></div>
           <div class="pv-ctl">
             <button type="button" data-z="-1" aria-label="Zoom out">−</button><button type="button" data-z="1" aria-label="Zoom in">+</button>
             <span class="pv-pg" aria-live="polite">p. <b>1</b> / ${PAGES}</span>

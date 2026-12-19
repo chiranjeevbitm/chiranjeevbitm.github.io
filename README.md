@@ -35,7 +35,7 @@ test set for each job), backed by a table of published results and timelines
 of later research and industry moves.
 
 **Claims linked to the paper.** Each claim taken from the paper has a small
-(i). Hovering a claim shows the paragraph it comes from, with a thumbnail of
+(i). Pointing at the (i) shows the paragraph the claim comes from, with a thumbnail of
 the page and the spot marked. Clicking (i) opens the paper in a window at
 that page, with the paragraph outlined and the key phrase highlighted.
 
@@ -49,7 +49,7 @@ Files:
 
 - `slm-research/index.html`: the page (markup, styles and most of the script)
 - `slm-research/paper-links.js` and `paper-links.css`: the claim links, hover card and PDF window
-- `slm-research/paper/2506.02153v3.pdf`: the paper, arXiv 2506.02153 version 3 (Belcak et al., NVIDIA Research and Georgia Tech), shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- `slm-research/paper/2506.02153v3.pdf`: the paper's latest version, arXiv 2506.02153v3 from 22 September 2026 (Belcak et al., NVIDIA Research and Georgia Tech), shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - `slm-research/vendor/pdfjs/`: pdf.js 4.10.38 (Apache-2.0, see its `LICENSE`), loaded only when the paper is first opened
 
 Third-party material:
