@@ -1032,6 +1032,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
 @media(prefers-reduced-motion:reduce){.dk-card{transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="paper-links.css">
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -1083,6 +1084,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
       <div><small>Dates</small>First posted 2 June 2025, revised 15 September 2025 and again on 22 September 2026 (version 3). <a href="https://arxiv.org/abs/2506.02153">arXiv 2506.02153</a></div>
       <div><small>Why I picked it</small>It's about cost, speed, reliability and running systems, gives a six-step plan, and asks for pushback.</div>
     </div>
+    <p class="note" style="margin-top:14px">Claims taken from the paper carry a small <span class="pc-i" aria-hidden="true" style="opacity:1">i</span>. Hover a claim to see the paragraph it comes from; tap the <i>i</i> to open the paper at that page, with the paragraph marked. The PDF is the paper's arXiv version 3, shared under CC BY 4.0.</p>
   </div>
 </section>
 
@@ -3279,5 +3281,6 @@ if(FX)requestAnimationFrame(loop);
 })();
 
 </script>
+<script src="paper-links.js" defer></script>
 </body>
 </html>
