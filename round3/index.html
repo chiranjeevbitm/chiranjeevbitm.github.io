@@ -627,6 +627,9 @@
 .lg .ws-doc .meta{display:block}
 .lg .sec-tab .dt{padding:0;margin:0;flex:none}
 .lg .msgs li .mini-btn{display:block;width:max-content}
+.lg .card .flist{padding:0;margin:14px 0 0}
+.lg .card .msgs{padding:6px 12px 12px;margin:0}
+.lg .card .srcs{padding:0;margin:10px 0 0}
 
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -896,7 +899,7 @@ svg text{font-family:Figtree,sans-serif}
 .msg b{display:block;font-size:12.5px;opacity:.8}
 .mark{background:color-mix(in srgb,var(--amber) 40%,transparent);border-radius:4px;padding:0 2px}
 /* agents graph */
-#agsvg{width:100%;display:block}
+#agsvg{width:100%;display:block}.hint-sw{display:none;font-size:13px;color:var(--mute);margin:8px 0 0}@media (max-width:720px){.hint-sw{display:block}}
 #agsvg .n rect{transition:fill .4s,stroke .4s}
 #agsvg .n.hot rect{fill:var(--acc);stroke:var(--acc)}
 #agsvg .n.hot text{fill:#fff}
@@ -1388,7 +1391,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
     <p class="lede">One coordinator and a fixed set of specialists. Each specialist writes one section with its own search and its own prompt, and people review every draft. Press play to follow one proposal.</p>
     <div class="panel">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><p id="agcap" style="margin:0;font-weight:600">Press play to follow one proposal.</p><button class="pri" id="agplay">Play</button></div>
-      <div class="scroll"><svg id="agsvg" viewBox="0 0 960 312" style="min-width:680px" role="img" aria-label="Agent graph: map, reduce, coordinator, five writers, search, refine, people"></svg></div>
+      <div class="scroll"><svg id="agsvg" viewBox="0 0 960 312" style="min-width:680px" role="img" aria-label="Agent graph: map, reduce, coordinator, five writers, search, refine, people"></svg></div><p class="hint-sw">On a phone the graph scrolls sideways, and it follows along when you press Play.</p>
     </div>
     <div class="grid g2" style="margin-top:20px">
       <div class="panel"><h3>What makes it agentic</h3><ul><li><b>Specialists:</b> each section agent has its own retrieval query and prompt template.</li><li><b>Tools:</b> agents call search (keyword and meaning, filtered by GBU) and write results back.</li><li><b>Fan out, fan in:</b> five at once; the draft is ready when the last one is.</li><li><b>Memory:</b> summary, sections and chats live in PostgreSQL, so any step can resume.</li><li><b>People in the loop:</b> feedback starts a rewrite with the draft and its chunks.</li></ul></div>
@@ -2599,12 +2602,14 @@ const AGS = [[['files'], [], 'Files arrive. Each is read and chunked.'], [['map'
 let agRun = 0;
 $('#agplay').onclick = async () => {
   const id = ++agRun, bt = beat(); drawAg();
+  $('#agsvg').parentElement.scrollLeft = 0;
   for (let s = 0; s < AGS.length; s++) {
     const [ns, es, cap] = AGS[s];
     await bt(cap); if (id !== agRun) return;
     $$('#agsvg .n.hot').forEach(x => { x.classList.remove('hot'); x.classList.add('done'); });
     ns.forEach(k => { $('#n-' + k).classList.remove('done'); $('#n-' + k).classList.add('hot'); }); es.forEach(i => $('#e' + i).classList.add('hot'));
     $('#agcap').textContent = `Step ${s + 1} of ${AGS.length}. ${cap}`;
+    { const sc = $('#agsvg').parentElement; if (sc.scrollWidth > sc.clientWidth + 4) { const k = sc.scrollWidth / 960, x = AN[ns[0]][0] * k; sc.scrollTo({ left: Math.max(0, x - sc.clientWidth / 2 + NW * k / 2), behavior: 'smooth' }); } }
   }
 };
 
