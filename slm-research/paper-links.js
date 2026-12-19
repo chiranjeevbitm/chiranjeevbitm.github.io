@@ -263,6 +263,58 @@
     lastFocus?.focus?.({ preventScroll: true });
   }
 
+  /* ---------- links to papers and websites open in a window on the page ---------- */
+  let LW = null, lwFocus = null;
+  const MAIN = /arxiv\.org\/(abs|html|pdf)\/2506\.02153/;
+  function lwTarget(href) {
+    const m = /^https?:\/\/arxiv\.org\/abs\/([^?#]+)/.exec(href);
+    return m ? 'https://arxiv.org/pdf/' + m[1] : href;   // arXiv abstract pages refuse frames; their PDFs don't
+  }
+  function buildLW() {
+    LW = document.createElement('div');
+    LW.className = 'pv lw'; LW.hidden = true;
+    LW.innerHTML = `<div class="pv-back" data-close></div>
+      <div class="pv-win lw-win" role="dialog" aria-modal="true" aria-labelledby="lw-t">
+        <header class="pv-top"><div class="pv-ttl"><b id="lw-t"></b><small class="lw-dom"></small></div>
+          <div class="pv-ctl"><a class="pv-ext lw-ext" target="_blank" rel="noopener">New tab ↗</a><button type="button" class="pv-x" data-close aria-label="Close">×</button></div></header>
+        <div class="lw-note">Page blank or refused? Some sites don't allow being shown inside other pages. <a class="lw-ext2" target="_blank" rel="noopener">Open it in a new tab ↗</a></div>
+        <div class="lw-body"><div class="lw-load">Loading…</div><iframe title="Linked page" referrerpolicy="no-referrer" loading="eager"></iframe></div>
+      </div>`;
+    document.body.append(LW);
+    LW.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeLW(); });
+    LW.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); closeLW(); } });
+    LW.querySelector('iframe').addEventListener('load', () => LW.querySelector('.lw-load').hidden = true);
+  }
+  function openLW(a) {
+    if (!LW) buildLW();
+    lwFocus = a;
+    const href = a.href, url = lwTarget(href), host = new URL(href).hostname.replace(/^www\./, '');
+    LW.querySelector('#lw-t').textContent = (a.textContent || host).trim().replace(/\s+/g, ' ').slice(0, 140);
+    LW.querySelector('.lw-dom').textContent = host + (url !== href ? ' · PDF' : '');
+    LW.querySelectorAll('.lw-ext,.lw-ext2').forEach(x => x.href = href);
+    LW.querySelector('.lw-load').hidden = false;
+    LW.querySelector('iframe').src = url;
+    const r = a.getBoundingClientRect(), win = LW.querySelector('.pv-win');
+    LW.hidden = false; document.documentElement.classList.add('pv-lock');
+    const wr = win.getBoundingClientRect();
+    win.style.transformOrigin = `${r.left + r.width / 2 - wr.left}px ${r.top + r.height / 2 - wr.top}px`;
+    requestAnimationFrame(() => { LW.classList.add('open'); LW.querySelector('.pv-x').focus({ preventScroll: true }); });
+  }
+  function closeLW() {
+    if (!LW || LW.hidden) return;
+    LW.classList.remove('open'); document.documentElement.classList.remove('pv-lock');
+    setTimeout(() => { LW.hidden = true; LW.querySelector('iframe').src = 'about:blank'; }, RM ? 0 : 320);
+    lwFocus?.focus?.({ preventScroll: true });
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="http"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.closest('.pv') || a.hasAttribute('data-nopop')) return;
+    e.preventDefault();
+    if (MAIN.test(a.href)) { hideCard(true); openViewer('pos', a); return; }   // the NVIDIA paper itself: our PDF window
+    openLW(a);
+  });
+
   /* ---------- start ---------- */
   const start = () => { mark(); setTimeout(mark, 1500); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

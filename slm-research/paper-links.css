@@ -84,3 +84,13 @@ html.pv-lock{overflow:hidden}
 .pv-msg[hidden]{display:none}
 @media(max-width:640px){.pv{padding:0}.pv-win{height:100%;border-radius:0}.pv-top{padding:10px 10px 10px 14px}.pv-ttl small{display:none}.pv-ctl{gap:4px}.pv-ctl button,.pv-ext{min-width:32px;height:32px;padding:0 8px}.pv-pg{display:none}.pv-claim{flex-wrap:wrap;gap:4px 10px;padding:10px 14px}.pv-sec{max-width:none;flex:1}.pv-claim p{flex-basis:100%;order:3;max-height:3.1em}.pv-n{display:none}.pv-body{padding:12px 0 30px}}
 @media(prefers-reduced-motion:reduce){.pv-win,.pv-back,.pc-card,.pc-i{transition:none}.pv-page.pv-flash .pv-key,.pv-page.pv-flash .pv-para{animation:none}}
+
+/* link window: papers and websites on the page */
+.lw-win{width:min(1240px,100%);height:min(92vh,1200px);grid-template-rows:auto auto minmax(0,1fr)}
+.lw-note{padding:7px 20px;font-size:12.5px;color:var(--mute,#666);background:var(--card,#fff);border-bottom:1px solid var(--rule,#ddd)}
+.lw-note a{color:var(--blueT,var(--blue,#0a5cff));font-weight:600}
+.lw-body{position:relative;background:#fff}
+.lw-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.lw-load{position:absolute;top:40%;left:50%;transform:translateX(-50%);font-size:14px;color:#666;z-index:1}
+.lw-ext{white-space:nowrap}
+@media(max-width:640px){.lw-note{padding:6px 14px}}
