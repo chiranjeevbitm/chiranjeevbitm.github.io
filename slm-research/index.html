@@ -1707,8 +1707,20 @@ const live = {};
 
 let renderer = null;
 if (window.THREE) { try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { renderer = null; } }
-if (!renderer) { document.documentElement.classList.add('no3d'); cv.style.display = 'none'; }
+const DIAG = /[?&]diag3d\b/.test(location.search);
+const off3d = why => { document.documentElement.classList.add('no3d'); cv.style.display = 'none'; if (DIAG) console.warn('3D off: ' + why); };
+if (!renderer) off3d('no WebGL');
 else {
+/* if the GPU drops the context, fall back to the text layout instead of leaving empty boxes */
+cv.addEventListener('webglcontextlost', e => { e.preventDefault(); off3d('context lost'); });
+let dg = null, dgImg = null, dgFrames = 0, dgErr = '', dgLast = 0;
+if (DIAG) {
+  dg = document.createElement('div'); dg.id = 'diag3d';
+  dg.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:60;max-width:46vw;background:#fff;color:#111;font:12px/1.4 monospace;padding:6px 8px;border:1px solid #888;border-radius:6px';
+  dgImg = new Image(); dgImg.style.cssText = 'display:block;width:100%;margin-top:4px;border:1px solid #ccc;background:#eee';
+  const txt = document.createElement('div'); txt.id = 'diag3d-t'; dg.append(txt, dgImg); document.body.append(dg);
+  try { const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info'); dg.dataset.gpu = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); } catch (e) { dg.dataset.gpu = '?'; }
+}
 const T = THREE, V3 = T.Vector3, PI = Math.PI;
 const RED = 0xe6261f, BLUE = 0x0a5cff, AMBER = 0xffb400, GREEN = 0x00a05a, INK = 0x1c222b, STEEL = 0x3b4552, WHITE = 0xffffff, PAPER = 0xf9fafb, SILVER = 0xc9d1db, LINE = 0xb9c2cd;
 
@@ -2331,13 +2343,24 @@ renderer.setClearColor(0x000000, 0);
 let last = performance.now(), clock0 = last, running = true;
 document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { last = performance.now(); requestAnimationFrame(loop); } });
 const tmp = new V3();
+let fails = 0;
 function loop(now) {
   if (!running) return;
+  try { frame(now); fails = 0; } catch (e) { dgErr = String(e && e.message || e).slice(0, 160); if (++fails > 5) { off3d(dgErr); return; } }
+  if (DIAG && now - dgLast > 1500) { dgLast = now;
+    const drawn = stages.filter(st => st.drawn).map(st => st.name).join(',') || 'none';
+    dg.firstChild.textContent = 'WebGL on · ' + dg.dataset.gpu + ' · frames ' + dgFrames + ' · drawn now: ' + drawn + ' · canvas ' + cv.width + 'x' + cv.height + (dgErr ? ' · ERROR ' + dgErr : '');
+    try { dgImg.src = cv.toDataURL('image/png'); } catch (e) { dgErr = 'capture: ' + e.message; } }
+  requestAnimationFrame(loop);
+}
+function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   const t = RM ? 4 : (now - clock0) / 1000, sdt = RM ? 1 : dt;
   renderer.setScissorTest(false); renderer.clear(); renderer.setScissorTest(true);
   const hb = bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0;
+  dgFrames++;
   for (const st of stages) {
+    st.drawn = false;
     const r = st.el.getBoundingClientRect();
     if (r.bottom < -200 || r.top > H + 400 || r.width < 20) continue;
     if (!st.s) build(st);
@@ -2358,9 +2381,8 @@ function loop(now) {
     const top = Math.max(r.top, hb), y = H - r.bottom;
     if (r.bottom <= top) continue;
     renderer.setViewport(r.left, y, r.width, r.height); renderer.setScissor(r.left, y, r.width, r.bottom - top);
-    renderer.render(s.scene, s.cam);
+    renderer.render(s.scene, s.cam); st.drawn = true;
   }
-  requestAnimationFrame(loop);
 }
 const go = () => requestAnimationFrame(loop);
 (document.fonts && document.fonts.load) ? Promise.race([document.fonts.load('600 46px Figtree'), new Promise(r => setTimeout(r, 1200))]).then(go, go) : go();
