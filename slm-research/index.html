@@ -762,7 +762,7 @@ html{scroll-padding-top:84px}
 #top .stage{height:clamp(380px,42vw,540px)}
 .inter .stage{height:clamp(300px,32vw,420px)}
 #journey .stage{height:clamp(240px,24vw,300px);margin-top:6px}
-@media(max-width:820px){.head{grid-template-columns:1fr;gap:4px}.stage{height:230px}#top .stage,.inter .stage{height:280px}#journey .stage{display:none}}
+@media(max-width:820px){.head{grid-template-columns:1fr;gap:4px}.stage{height:230px}#top .stage,.inter .stage{height:280px}#journey .wrap>div:first-child{display:contents}#journey .stage{display:block;position:sticky;top:64px;z-index:2;height:210px;margin:6px 0 10px;border-radius:20px;background:radial-gradient(ellipse 62% 46% at 50% 72%,light-dark(var(--tint2),rgba(150,175,220,.17)),transparent 72%),var(--bg);box-shadow:0 10px 18px -12px rgba(20,30,50,.25)}}
 @media(hover:none){.stage::after{opacity:.8}}
 html.no3d .stage{display:none}html.no3d .head{grid-template-columns:1fr}html.no3d #top{min-height:0;padding-top:120px}html.no3d #top .wrap{grid-template-columns:1fr}
 
@@ -1408,7 +1408,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
     <div style="position:sticky;top:110px">
       <div class="stn"><i></i>In plain words</div>
       <h2>One RFP, from upload to draft</h2>
-      <p class="lede">Eleven steps. As you scroll, the picture beside them follows the file: the badge at the door, the upload, the reading, the chunks, the filing cabinet, the five writers, the chat and the trace.</p>
+      <p class="lede">Eleven steps. As you scroll, the picture follows the file: the badge at the door, the upload, the reading, the chunks, the filing cabinet, the five writers, the chat and the trace.</p>
       <div class="stage" data-stage="journey" aria-hidden="true"></div>
     </div>
     <ol class="line panel" id="jline">
