@@ -31,8 +31,8 @@ section.
 **Part 1, the paper.** The claim, the seven arguments, the models cited, the
 objections, the six-step method and the case studies, then my view: small
 models can be the future if they are used well (a router, a checker and a
-test set for each job), backed by a table of published results and timelines
-of later research and industry moves.
+test set for each job), followed by the paper's latest version and the
+research and industry moves around it.
 
 **Claims linked to the paper.** Each claim taken from the paper has a small
 (i). Pointing at the (i) shows the paragraph the claim comes from, with a thumbnail of
@@ -40,10 +40,17 @@ the page and the spot marked. Clicking (i) opens the paper in a window at
 that page, with the paragraph outlined and the key phrase highlighted.
 
 **Part 2, the project.** How an RFP goes from upload to five drafted
-sections, a sample run, the agents, past bids filed by business unit, three
-Azure architecture diagrams (end to end, high level, low level) you can play
-flow by flow, the six-layer stack, evaluation, reliability and the guard and
-tracing SDK. At the end, a deck of practice cards.
+sections (steps on the left, a 3D scene per step on the right), a working
+mock of the app, the agents, past bids filed by business unit, three Azure
+architecture diagrams (end to end, high level, low level) that each fit on
+one screen, the six-layer stack, evaluation, reliability and the guard and
+tracing SDK. At the end, a deck of cards behind a "Learn with cards" button,
+a glossary and practice questions.
+
+**Links open on the page.** Links to papers and websites open in a large
+window over the page, with a close button and a "New tab" button. arXiv
+abstract pages can't be shown inside other pages, so those open the paper's
+PDF; links to the NVIDIA paper open the page's own PDF window.
 
 Files:
 
