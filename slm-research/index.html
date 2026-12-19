@@ -467,6 +467,35 @@
 .lg .frow .pb{grid-column:1/-1;height:4px;border-radius:99px;background:var(--line);overflow:hidden}
 .lg .frow .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--vio));transition:width .25s linear}
 @keyframes pulse{50%{opacity:.55}}
+/* app mock: second mode, loading past bids (the ingestion pipeline) */
+.sw-mode{display:flex;gap:2px;padding:3px;border-radius:99px;background:color-mix(in srgb,var(--line) 55%,transparent);margin-right:auto}
+.sw-mode button{font:600 12.5px/1 Figtree,sans-serif;border:0;background:transparent;color:var(--mute);padding:7px 12px;border-radius:99px;cursor:pointer;min-height:0}
+.sw-mode button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(10,20,40,.12)}
+#rfpApp.ingmode .sw-steps{display:none}
+#rfpApp .sv[data-view="ing"]:not([hidden]){height:100%;box-sizing:border-box}
+.ing{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;height:100%;min-height:0}
+.ing-l,.ing-r{display:flex;flex-direction:column;min-height:0}
+.ing-h b{display:block;font-size:16px}.ing-h small{display:block;color:var(--mute);font-size:13px;margin:2px 0 10px}
+.ing-list{flex:1 1 auto;min-height:0;overflow:auto;align-content:start;padding-right:4px}
+#rfpApp .ing-list .frow{grid-template-columns:auto minmax(0,1fr);gap:6px 12px;padding:10px 12px}
+#rfpApp .ing-list .frow>div:nth-child(2){border:0;padding:0;background:none}
+#rfpApp .ing-list .frow .stg{grid-column:1/-1;grid-row:auto}
+#rfpApp .ing-list .frow .pb{grid-column:1/-1}
+.ing-list .frow .stg span{padding:5px 6px}
+.ing-pair{font-size:12px;color:var(--mute)}
+.ing-k{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ing-k>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.ing-k small{display:block;font-size:12px;color:var(--mute)}
+.ing-k b{display:block;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.ing-k em{display:block;font-style:normal;font-size:11.5px;color:var(--mute)}
+.ing-log{flex:1 1 auto;min-height:140px;margin-top:10px;overflow:auto;border-radius:12px;padding:10px 12px;background:#0f141b;color:#cfe3ff;font:500 12px/1.6 'JetBrains Mono',monospace}
+.ing-log div{white-space:pre-wrap;word-break:break-word}
+.ing-log i{font-style:normal;color:#7ab8ff;display:inline-block;width:6ch}
+.ing-log .ok{color:#7ee2a8}
+.ing-done{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--okt);color:var(--ok);font-weight:600;font-size:14px}
+.ing-done button{margin-left:8px}
+@media(max-width:899px){.ing{grid-template-columns:1fr;height:auto}.ing-list{overflow:visible}#rfpApp .sv[data-view="ing"]:not([hidden]){height:auto}.ing-log{max-height:260px}}
+
 /* the app window keeps its size: it fits the screen and long content scrolls inside it */
 #rfpApp{display:flex;flex-direction:column;height:min(780px,calc(100vh - 96px));min-height:520px}
 #rfpApp .sw-bar{flex:none}
@@ -1472,9 +1501,9 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
   <div class="wrap">
     <div class="stn"><i></i>Try it</div>
     <h2>Use the app, start to finish</h2>
-    <p class="lede">A working mock of the RFP app. Upload files, watch the summary appear and the five sections write themselves, give feedback, pull in a colleague, then do a final edit and download the proposal.</p>
+    <p class="lede">A working mock of the RFP app. Upload files, watch the summary appear and the five sections write themselves, give feedback, pull in a colleague, then do a final edit and download the proposal. Switch to <b>Load past bids</b> to run the ingestion pipeline, the one-off job that fills the search index every few months.</p>
     <div class="lg" id="app-lg"><div class="card simwin" id="rfpApp">
-  <div class="sw-bar"><i></i><i></i><i></i><span class="sw-title">RFP Automation</span>
+  <div class="sw-bar"><i></i><i></i><i></i><span class="sw-title">RFP Automation</span><div class="sw-mode" role="group" aria-label="What to do"><button type="button" data-mode="rfp" class="on">New RFP</button><button type="button" data-mode="ing">Load past bids</button></div>
    <div class="sw-steps" role="tablist"><button type="button" data-go="up" class="on">1 · Upload</button><button type="button" data-go="ws" disabled>2 · Draft and feedback</button><button type="button" data-go="rv" disabled>3 · Final review</button></div></div>
   <div class="sw-body"><div class="toast" id="swToast" role="status" aria-live="polite"></div>
    <div class="sv" data-view="up">
@@ -1499,6 +1528,23 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
      </div>
     </div>
    </div>
+   <div class="sv" data-view="ing" hidden>
+    <div class="ing">
+     <div class="ing-l">
+      <div class="ing-h"><b>Load past bids into the search index</b><small>An admin job, run once when a new batch of past bids arrives: every few months, not per RFP.</small></div>
+      <div class="sw-row">
+       <label class="sw-l" style="flex:1 1 220px">GBU these bids belong to<select class="sw-in" id="ingGbu"><option>Hydrogen plant services</option><option>Petroleum</option><option>Power and utilities</option></select></label>
+      </div>
+      <div class="sw-row mt"><button type="button" class="btn sm" id="ingAdd">+ Add 3 sample bid pairs</button><button type="button" class="btn sm pri" id="ingGo" disabled>Start ingestion</button><span class="mute small" id="ingCount"></span></div>
+      <ul class="flist ing-list" id="ingList"></ul>
+      <div class="ing-done" id="ingDone" hidden></div>
+     </div>
+     <div class="ing-r">
+      <div class="ing-k"><div><small>Chunks</small><b id="ingC">0</b><em>1,000 tokens, 200 overlap</em></div><div><small>Vectors</small><b id="ingV">0</b><em>ada-002, 100 per call</em></div><div><small>In the index</small><b id="ingI">0</b><em>uploads of up to 1,000</em></div><div><small>Quality check</small><b id="ingQ">–</b><em>sample searches per GBU</em></div></div>
+      <div class="ing-log" id="ingLog" aria-live="polite"><span class="mute">The run log appears here.</span></div>
+     </div>
+    </div>
+   </div>
    <div class="sv" data-view="rv" hidden style="padding:0">
     <div class="rv"><nav class="rv-toc" id="rvToc" aria-label="Sections"></nav>
      <div class="rv-main"><div class="rv-bar"><button type="button" class="btn sm" id="rvBack">← Back to drafting</button><button type="button" class="btn sm pri" id="rvDocx">Download Word</button><button type="button" class="btn sm pri" id="rvPdf">Download PDF</button><button type="button" class="btn sm" id="rvCopy">Copy all text</button><button type="button" class="btn sm" id="rvNew">Start a new RFP</button><span class="st" id="rvSt">Click any paragraph to edit it.</span></div>
@@ -1513,6 +1559,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
   <li><b>Feedback:</b> each section has its own chat. A request goes back to the model with the current draft and the chunks it used, and the new version replaces the old one. Chats are saved in the database.</li>
   <li><b>@mentions:</b> tagging a colleague sends them a notification, and their reply lands in the same section chat.</li>
   <li><b>Final review and export:</b> everything on one page for last edits, then Word or PDF.</li>
+  <li><b>Load past bids:</b> the ingestion job. Each past RFP and its response go in as a pair: stored under the tenant's path, read, split into 1,000-token chunks with 200 overlap, tagged with GBU and pair ID, embedded 100 at a time and uploaded to Azure AI Search, then checked with sample searches. It runs when a new batch of bids arrives, not for every RFP.</li>
   <li><b>Mocked here:</b> the text is a made-up sample, the timings are sped up, and nothing leaves your browser.</li></ul></div></details>
 </div>
   </div>
@@ -3364,6 +3411,52 @@ if(FX)requestAnimationFrame(loop);
 })();
 </script>
 <script>document.getElementById('dkwrap')?.addEventListener('toggle',function(){setTimeout(function(){dispatchEvent(new Event('resize'))},30)});</script>
+<script>
+/* App mock, second mode: load past bids (the ingestion pipeline). A one-off admin run, every few months. */
+(function(){
+  var A=document.getElementById('rfpApp');if(!A)return;
+  var q=function(s){return A.querySelector(s)},qa=function(s){return [].slice.call(A.querySelectorAll(s))};
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,sleep=function(ms){return new Promise(function(r){setTimeout(r,RM?0:ms)})};
+  var ing=q('[data-view="ing"]'),last=null;
+  qa('.sw-mode button').forEach(function(b){b.addEventListener('click',function(){
+    var m=b.getAttribute('data-mode');qa('.sw-mode button').forEach(function(x){x.classList.toggle('on',x===b)});
+    if(m==='ing'){if(!ing.hidden)return;last=qa('.sv').filter(function(v){return !v.hidden&&v!==ing})[0]||null;if(last)last.hidden=true;ing.hidden=false;A.classList.add('ingmode')}
+    else{if(ing.hidden)return;ing.hidden=true;(last||q('[data-view="up"]')).hidden=false;A.classList.remove('ingmode')}
+  })});
+  var STG=['Pair','Store','Read','Split','Tag','Embed','Index','Check'];
+  var SAMPLE=[{id:'bid-0207',rfp:'RFP_site_surveys.pdf',resp:'Response_site_surveys.docx',ch:[22,26]},{id:'bid-0388',rfp:'RFP_maintenance_contract.pdf',resp:'Response_maintenance.pdf',ch:[31,37]},{id:'bid-0412',rfp:'RFP_phased_delivery.docx',resp:'Response_phased_delivery.docx',ch:[18,24]}];
+  var pairs=[],running=false,C=0,V=0,I=0;
+  var list=q('#ingList'),log=q('#ingLog'),go=q('#ingGo'),add=q('#ingAdd'),done=q('#ingDone');
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function line(tag,txt,cls){if(log.querySelector('.mute'))log.innerHTML='';var d=document.createElement('div');d.innerHTML='<i>'+tag+'</i>'+esc(txt);if(cls)d.className=cls;log.appendChild(d);log.scrollTop=log.scrollHeight}
+  function counters(){q('#ingC').textContent=C;q('#ingV').textContent=V;q('#ingI').textContent=I}
+  function render(){list.innerHTML=pairs.map(function(p,i){return '<li class="frow" id="ing'+i+'"><span class="ft pdf">PAIR</span><div><div class="fn">'+esc(p.id)+'</div><div class="ing-pair">'+esc(p.rfp)+' + '+esc(p.resp)+'</div></div><div class="stg">'+STG.map(function(s){return '<span>'+s+'</span>'}).join('')+'</div><div class="pb"><i></i></div></li>'}).join('');
+    q('#ingCount').textContent=pairs.length?pairs.length+' bid pairs ready':'';go.disabled=!pairs.length||running}
+  add.addEventListener('click',function(){if(running)return;SAMPLE.forEach(function(p){if(!pairs.some(function(x){return x.id===p.id}))pairs.push(p)});done.hidden=true;render()});
+  function stage(i,k,state){var sp=q('#ing'+i+' .stg').children[k];sp.className=state;q('#ing'+i+' .pb i').style.width=((k+(state==='done'?1:.5))/STG.length*100)+'%'}
+  go.addEventListener('click',async function(){
+    if(running||!pairs.length)return;running=true;go.disabled=true;add.disabled=true;done.hidden=true;C=V=I=0;counters();q('#ingQ').textContent='–';log.innerHTML='';
+    var gbu=q('#ingGbu').value,slug=gbu.toLowerCase().replace(/[^a-z]+/g,'-'),all=[];
+    line('job','ingestion started · '+pairs.length+' bid pairs · GBU: '+gbu);
+    for(var i=0;i<pairs.length;i++){var p=pairs[i],n=p.ch[0]+p.ch[1];
+      stage(i,0,'doing');await sleep(350);line('pair',p.id+': '+p.rfp+' ↔ '+p.resp);stage(i,0,'done');
+      stage(i,1,'doing');await sleep(400);line('store','tenants/…/'+slug+'/'+p.id+'/ (2 files, tenant-checked path)');stage(i,1,'done');
+      stage(i,2,'doing');await sleep(500);line('read','text extracted, compressed and encrypted');stage(i,2,'done');
+      stage(i,3,'doing');await sleep(450);C+=n;counters();line('split',p.id+' → '+n+' chunks ('+p.ch[0]+' RFP, '+p.ch[1]+' response)');stage(i,3,'done');
+      stage(i,4,'doing');await sleep(350);line('tag','gbu="'+gbu+'" bidId='+p.id+' role=rfp|response section=…');stage(i,4,'done');
+      stage(i,5,'doing');all.push(i);await sleep(300);stage(i,5,'done');stage(i,6,'doing')}
+    var calls=Math.ceil(C/100);for(var b=1;b<=calls;b++){var nb=Math.min(100,C-(b-1)*100);await sleep(550);V+=nb;counters();line('embed','call '+b+' of '+calls+' · '+nb+' chunks → ada-002 · 1,536 numbers each')}
+    await sleep(500);I=C;counters();line('index','upload 1 of 1 · '+C+' docs into Azure AI Search (hybrid: keyword + vector)');
+    all.forEach(function(i){stage(i,6,'done');stage(i,7,'doing')});
+    await sleep(700);var qs=12;line('check',qs+' sample searches filtered to "'+gbu+'" → '+qs+'/'+qs+' return chunks from the right GBU','ok');q('#ingQ').textContent=qs+'/'+qs+' ✓';
+    all.forEach(function(i){stage(i,7,'done')});
+    line('job','done · '+C+' chunks from '+pairs.length+' past bids now searchable','ok');
+    done.innerHTML='Index updated: '+C+' chunks from '+pairs.length+' past bids, filed under '+esc(gbu)+'. The writers for the next RFP in this GBU can search them now. <button type="button" class="btn sm" id="ingAgain">Run again</button>';done.hidden=false;
+    q('#ingAgain').addEventListener('click',function(){pairs=[];C=V=I=0;counters();q('#ingQ').textContent='–';log.innerHTML='<span class="mute">The run log appears here.</span>';done.hidden=true;render()});
+    running=false;add.disabled=false;go.disabled=!pairs.length});
+  render();
+})();
+</script>
 <script src="paper-links.js" defer></script>
 </body>
 </html>
