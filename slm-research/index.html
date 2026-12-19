@@ -799,8 +799,17 @@ html{scroll-padding-top:84px}
 .stage:hover::after{opacity:1}
 #top .stage{height:clamp(380px,42vw,540px)}
 .inter .stage{height:clamp(300px,32vw,420px)}
-#journey .stage{height:clamp(240px,24vw,300px);margin-top:6px}
-@media(max-width:820px){.head{grid-template-columns:1fr;gap:4px}.stage{height:230px}#top .stage,.inter .stage{height:280px}#journey .wrap>div:first-child{display:contents}#journey .stage{display:block;position:sticky;top:64px;z-index:2;height:210px;margin:6px 0 10px;border-radius:20px;background:radial-gradient(ellipse 62% 46% at 50% 72%,light-dark(var(--tint2),rgba(150,175,220,.17)),transparent 72%),var(--bg);box-shadow:0 10px 18px -12px rgba(20,30,50,.25)}}
+/* journey: steps on the left, a tall 3D stage pinned on the right, always fully in view */
+#journey .jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:start}
+#journey .jright{position:sticky;top:max(84px,calc(50vh - 290px))}
+#journey .jright .stage{height:min(calc(100vh - 110px),580px);min-height:380px;margin:0;border-radius:28px}
+@media(max-width:820px){
+ #journey .jgrid{display:flex;flex-direction:column;gap:0;align-items:stretch}
+ #journey .jleft,#journey .jright{display:contents}
+ #journey .jleft>.stn{order:1}#journey .jleft>h2{order:2}#journey .jleft>.lede{order:3}#journey .jright>.stage{order:4}#journey #jline{order:5}
+ #journey .jright>.stage{height:260px}
+}
+@media(max-width:820px){.head{grid-template-columns:1fr;gap:4px}.stage{height:230px}#top .stage,.inter .stage{height:280px}#journey .stage{display:block;position:sticky;top:64px;z-index:2;height:210px;margin:6px 0 10px;border-radius:20px;background:radial-gradient(ellipse 62% 46% at 50% 72%,light-dark(var(--tint2),rgba(150,175,220,.17)),transparent 72%),var(--bg);box-shadow:0 10px 18px -12px rgba(20,30,50,.25)}}
 @media(hover:none){.stage::after{opacity:.8}}
 html.no3d .stage{display:none}html.no3d .head{grid-template-columns:1fr}html.no3d #top{min-height:0;padding-top:120px}html.no3d #top .wrap{grid-template-columns:1fr}
 
@@ -1435,13 +1444,11 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
 
 <!-- JOURNEY -->
 <section id="journey" class="band p2">
-  <div class="wrap grid g2" style="align-items:start">
-    <div style="position:sticky;top:110px">
+  <div class="wrap jgrid">
+    <div class="jleft">
       <div class="stn"><i></i>In plain words</div>
       <h2>One RFP, from upload to draft</h2>
-      <p class="lede">Eleven steps. As you scroll, the picture follows the file: the badge at the door, the upload, the reading, the chunks, the filing cabinet, the five writers, the chat and the trace.</p>
-      <div class="stage" data-stage="journey" aria-hidden="true"></div>
-    </div>
+      <p class="lede">Eleven steps. As you scroll, the picture on the right follows the file, one scene per step, with the track along the bottom showing where it is.</p>
     <ol class="line panel" id="jline">
       <li data-n="1"><h4>Sign in</h4><p>Azure AD B2C checks who you are; only people on the allow-list get in.</p><div class="pic">A badge at the door.</div></li>
       <li data-n="2"><h4>Upload</h4><p>Files go to Blob Storage, a "process this" job goes on the queue, and the screen answers at once.</p><div class="pic">A dry cleaner: hand over the clothes, get a ticket, leave.</div></li>
@@ -1455,6 +1462,8 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
       <li data-n="10"><h4>Pull in a colleague</h4><p>@mention a teammate on a section; they're notified and add their input.</p></li>
       <li data-n="11"><h4>Every step traced</h4><p>My SDK gives the request one trace ID, logs each model call with tokens, cost and time, and checks what goes in and out.</p><div class="pic">A flight recorder and a security scanner on every call.</div></li>
     </ol>
+    </div>
+    <div class="jright"><div class="stage" data-stage="journey" aria-hidden="true"></div></div>
   </div>
 </section>
 
@@ -2282,25 +2291,136 @@ defs.project = S => {
 
 defs.journey = S => {
   const R = S.root, groups = [];
-  const G = (name, build) => { const g = new T.Group(), u = build(g) || (() => {}); g.scale.setScalar(.001); R.add(g); groups.push({ g, u, s: 0, name }); };
-  G('Sign in with Azure AD B2C', g => { const b = at(badge(), 0, 1.25, 0); g.add(b, at(shadow(1.2, .8), 0, 0, 0)); return t => { b.rotation.y = Math.sin(t) * .5; }; });
-  G('Upload to Blob, job on the queue', g => { const c = at(cloud(), .9, 1.9, 0), d = doc(BLUE, 5); d.scale.setScalar(.6); g.add(c, d, at(shadow(1.6, 1), 0, 0, 0)); const q = at(rbox(1.1, .35, .5, .08, mat(INK)), -.9, .2, 0), tk = ticket(AMBER); g.add(q, tk, at(label('queue', { h: .18 }), -.9, .6, .3)); return t => { const k = (t % 2.2) / 2.2; bez(d.position, new V3(-.8, 1.2, 0), new V3(0, 2.4, 0), new V3(.9, 1.9, 0), ease(clamp(k * 1.3))); d.visible = k < .78; tk.position.set(-1.3 + (k * 1.2 % 1) * .8, .45, 0); }; });
-  G('Read the text out', g => { const d = at(doc(RED, 7), 0, 1.2, 0); d.scale.setScalar(1.4); g.add(d, at(shadow(1.4, .8), 0, 0, 0)); const bar = at(box(1.3, .04, .02, mat(BLUE, { e: BLUE, ei: .8 })), 0, 1.2, .06); g.add(bar); return t => { const k = (t % 2.4) / 2.4; bar.position.y = 1.2 + .55 - k * 1.1 * 1.4 * .7; d.userData.lines.forEach((l, j) => l.material.color.setHex(k > j / 7 ? INK : LINE)); }; });
-  G('Cut into 1,000-token chunks', g => { const cs = []; for (let i = 0; i < 6; i++) { const c = rbox(.7, .45, .04, .05, mat(i % 2 ? 0xc7d6f3 : 0xa9c1ee, { r: .75, env: .2 })); c.add(at(rbox(.75, .5, .02, .06, mat(0x7d8aa0, { r: .7 })), 0, 0, -.016)); c.add(at(box(.5, .045, .006, mat(0x4a5668)), 0, .08, .026), at(box(.4, .045, .006, mat(0x4a5668)), -.05, -.05, .026)); c.add(at(box(.12, .32, .006, mat(BLUE)), -.29, 0, .026)); g.add(c); cs.push(c); } g.add(at(shadow(2.6, 1.2), 0, 0, 0)); return t => { const k = ease(clamp(((t % 3) - .3) / 1.2)); cs.forEach((c, i) => { const tx = -.85 + (i % 3) * .85, ty = 1.55 - Math.floor(i / 3) * .6; c.position.set(tx * k, 1.2 + (ty - 1.2) * k + (1 - k) * i * .02, (1 - k) * i * .01); c.rotation.z = (1 - k) * (i - 2.5) * .05; }); }; });
-  G('Index in Azure AI Search, by GBU', g => { const cb = cabinet(['GBU A', 'GBU B', 'GBU C']); cb.scale.setScalar(.8); g.add(cb, at(shadow(1.8, 1.4), 0, 0, 0)); cb.rotation.y = -.35; const dr = cb.userData.drawers; return t => { const i = Math.floor(t / 1.5) % 3; dr.forEach((d, j) => { d.o = damp(d.o, j === i ? .6 : 0, 6, 1 / 60); d.d.position.z = d.o; }); }; });
-  G('Five writers at once', g => { const ds = [0, 1, 2, 3, 4].map(i => { const d = doc(BLUE, 6); d.scale.setScalar(.75); at(d, -1.4 + i * .7, 1.0, -Math.abs(i - 2) * .25); d.rotation.y = (2 - i) * .18; g.add(d); return d; }); g.add(at(shadow(3.6, 1.2), 0, 0, 0)); const sp = [1.4, 1.1, .8, 1.0, .75]; return t => { ds.forEach((d, i) => d.userData.lines.forEach((l, j) => l.scale.x = clamp(((t * sp[i]) % 4.5) - j * .5) + .001)); }; });
-  G('Feedback and @mentions', g => { const a = at(person(BLUE), -1.1, 0, 0), b = at(person(0x7d8794), 1.1, 0, 0), b1 = at(bubble3(BLUE, WHITE), -.4, 1.6, 0), b2 = at(bubble3(WHITE, BLUE), .5, 1.95, 0); b1.scale.setScalar(.7); b2.scale.setScalar(.7); g.add(a, b, b1, b2, at(label('@pricing-lead', { h: .2 }), 1.1, 1.2, .3), at(shadow(3, 1.2), 0, 0, 0)); return t => { const k = (t % 3) / 3; b1.scale.setScalar(.7 * clamp(k * 4)); b2.scale.setScalar(.7 * clamp((k - .45) * 4)); }; });
-  G('Every step traced', g => { const r = at(recorder(), 0, .3, 0); g.add(r, at(shadow(1.4, 1), 0, 0, 0)); const pts = []; for (let i = 0; i <= 30; i++) pts.push(new V3(-1.6 + i * .107, 1.2 + Math.sin(i * .6) * .25, 0)); const tube = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 80, .03, 8), mat(BLUE, { e: BLUE, ei: .4 })); g.add(tube); const dot = sphere(.08, mat(AMBER, { e: AMBER, ei: .8 })); g.add(dot); return t => { const k = (t % 2) / 2, i = Math.floor(k * 30); dot.position.copy(pts[i]); r.userData.m.emissiveIntensity = k > .9 ? .5 : 0; }; });
-  const map = [0, 1, 2, 3, 4, 4, 5, 5, 6, 6, 7];
-  const cap = at(label('', { ...dark, h: .26 }), 0, 2.85, 0); R.add(cap);
+  const NAMES = ['Sign in', 'Upload', 'Read the text', 'Cut into chunks', 'Index and summarise', 'Read the summary', 'Five writers at once', 'Live progress', 'Feedback', 'Pull in a colleague', 'Every step traced'];
+  const G = build => { const g = new T.Group(), u = build(g) || (() => {}); g.scale.setScalar(.001); g.visible = false; R.add(g); groups.push({ g, u, s: 0 }); };
+  const lab = (t, x, y, z, h = .2, o = {}) => at(label(t, { h, ...o }), x, y, z);
+  const glow = c => mat(c, { e: c, ei: .6 });
+
+  /* the stage: a plinth and a track of eleven steps along its front edge */
+  R.add(at(plinth(4.6, 2.6), 0, 0, 0));
+  const tiles = NAMES.map((n, i) => { const m = mat(0xd5dbe3, { r: .6 }); const t = at(flat(.28, .28, .05, .06, m), -1.9 + i * .38, .1, 1.02); R.add(t); return { t, m }; });
+  const runner = at(sphere(.075, glow(AMBER)), -1.9, .24, 1.02); R.add(runner);
+
+  // 1 Sign in: a door with a badge reader; the light turns green and the person walks through
+  G(g => {
+    const pm = mat(STEEL, { m: .35, r: .4 });
+    g.add(at(box(.14, 2.1, .2, pm), -.7, 1.05, 0), at(box(.14, 2.1, .2, pm), .7, 1.05, 0), at(box(1.54, .16, .22, pm), 0, 2.15, 0));
+    const reader = at(rbox(.26, .38, .1, .04, mat(INK)), 1.0, 1.15, .12), led = at(sphere(.045, glow(RED)), 1.0, 1.26, .19);
+    g.add(reader, led, at(shadow(2, 1), 0, 0, 0));
+    const b = at(badge(), 1.75, 1.1, .3); b.scale.setScalar(.42); g.add(b);
+    const p = at(person(BLUE), 0, 0, 1.0); g.add(p, lab('Azure AD B2C · allow-list', 0, 2.55, 0));
+    return t => { const k = (t % 4) / 4; b.position.x = 1.75 - ease(clamp(k / .35)) * .62; const ok = k > .38; led.material.color.setHex(ok ? GREEN : RED); led.material.emissive.setHex(ok ? GREEN : RED);
+      p.position.z = 1.0 - (ok ? ease(clamp((k - .45) / .45)) * 1.6 : 0); p.visible = k < .95; };
+  });
+  // 2 Upload: files go from the laptop to Blob; a job ticket drops into the queue
+  G(g => {
+    const lp = at(laptop(), -1.05, .08, .2); lp.scale.setScalar(.75); lp.rotation.y = .35; g.add(lp);
+    const c = at(cloud(), .95, 2.05, -.2); c.scale.setScalar(.9); g.add(c, lab('Blob Storage', .95, 2.65, -.2));
+    const q = at(rbox(1.0, .42, .55, .08, mat(INK, { m: .3 })), .95, .29, .25); g.add(q, lab('queue', .95, .72, .6, .17));
+    const stack = [0, 1, 2].map(i => { const k = ticket(AMBER); k.scale.setScalar(.7); at(k, .7 + i * .26, .55, .25); g.add(k); return k; });
+    const d = doc(BLUE, 5); d.scale.setScalar(.45); g.add(d, at(shadow(3.2, 1.4), 0, 0, 0));
+    const tk = ticket(AMBER); tk.scale.setScalar(.7); g.add(tk);
+    return t => { const k = (t % 2.6) / 2.6; bez(d.position, new V3(-.95, .9, .3), new V3(0, 2.6, .2), new V3(.95, 2.0, -.1), ease(clamp(k * 1.4))); d.visible = k < .72; d.rotation.z = k * 2;
+      const k2 = clamp((k - .45) / .4); tk.position.set(1.48, .55 + (1 - ease(k2)) * 1.1, .25); tk.visible = k > .45; stack.forEach((s, i) => s.position.y = .55 + Math.sin(t * 3 + i) * .01); };
+  });
+  // 3 Read: a scan line runs down the page; the text it reads drops into an encrypted box
+  G(g => {
+    const d = at(doc(RED, 8), -.45, 1.25, 0); d.scale.setScalar(1.45); g.add(d);
+    const bar = at(box(1.4, .045, .03, glow(BLUE)), -.45, 1.9, .06); g.add(bar);
+    const lock = at(shield(), 1.15, 1.0, 0); lock.scale.setScalar(.45); g.add(lock, lab('compressed + encrypted', 1.15, 1.65, 0, .17), at(shadow(3, 1.2), 0, 0, 0));
+    const bits = [0, 1, 2, 3].map(() => { const b = box(.22, .045, .02, mat(INK)); g.add(b); return b; });
+    return t => { const k = (t % 2.8) / 2.8; bar.position.y = 1.95 - k * 1.45; d.userData.lines.forEach((l, j) => l.material.color.setHex(k > j / 8 ? INK : LINE));
+      bits.forEach((b, i) => { const u = ((k * 4 + i * .25) % 1); bez(b.position, new V3(.15, 1.9 - i * .3, .1), new V3(.7, 1.6, .2), new V3(1.15, 1.0, .1), u); b.scale.setScalar(1 - u * .7); });
+      lock.userData.m.emissiveIntensity = .2 + .2 * Math.sin(t * 4); };
+  });
+  // 4 Chunks: the page splits into cards; each card repeats the edge of the one before
+  G(g => {
+    const cs = [];
+    for (let i = 0; i < 6; i++) {
+      const c = rbox(.72, .46, .04, .05, mat(i % 2 ? 0xc7d6f3 : 0xa9c1ee, { r: .75 }));
+      c.add(at(box(.5, .045, .006, mat(0x4a5668)), 0, .08, .026), at(box(.38, .045, .006, mat(0x4a5668)), -.06, -.05, .026), at(box(.1, .34, .007, mat(AMBER)), .3, 0, .027));
+      g.add(c); cs.push(c);
+    }
+    g.add(lab('about 1,000 tokens each · 200 overlap (amber)', 0, 2.5, 0, .17), at(shadow(3, 1.2), 0, 0, 0));
+    return t => { const k = ease(clamp(((t % 3.4) - .3) / 1.3)); cs.forEach((c, i) => { const tx = -.9 + (i % 3) * .9, ty = 1.75 - Math.floor(i / 3) * .65; c.position.set(tx * k, 1.2 + (ty - 1.2) * k + (1 - k) * i * .03, (1 - k) * i * .01); c.rotation.z = (1 - k) * (i - 2.5) * .06; }); };
+  });
+  // 5 Index and summarise: vectors file into the cabinet while three summaries merge into one
+  G(g => {
+    const cb = cabinet(['GBU A', 'GBU B', 'GBU C']); cb.scale.setScalar(.62); at(cb, -1.0, 0, -.1); cb.rotation.y = .3; g.add(cb, lab('Azure AI Search', -1.0, 1.75, -.1, .17));
+    const dots = [...Array(8)].map(() => { const s = sphere(.05, glow(BLUE)); g.add(s); return s; });
+    const sums = [0, 1, 2].map(i => { const d = doc(0x7d8794, 4); d.scale.setScalar(.42); g.add(d); return d; });
+    const master = at(doc(GREEN, 6), 1.05, 1.15, 0); master.scale.setScalar(.7); g.add(master, lab('one master summary', 1.05, 1.85, 0, .17), at(shadow(3.6, 1.3), 0, 0, 0));
+    return t => { const k = (t % 3) / 3;
+      dots.forEach((d, i) => { const u = (k + i / 8) % 1; bez(d.position, new V3(.1, 1.7, .4), new V3(-.4, 1.9, .3), new V3(-1.0, 1.0, .2), u); });
+      sums.forEach((d, i) => { const u = ease(clamp(k * 1.6 - .1)); d.position.set(.35 + i * .35 + (1.05 - (.35 + i * .35)) * u, .55 + (1.15 - .55) * u, .4 - .4 * u); d.visible = u < .98; });
+      master.scale.setScalar(.7 * (.6 + .4 * clamp(k * 1.6))); };
+  });
+  // 6 Read the summary: the user reads while the writers wait in the background
+  G(g => {
+    const p = at(person(BLUE), -1.15, 0, .5); g.add(p);
+    const d = at(doc(GREEN, 7), .25, 1.25, 0); d.scale.setScalar(1.35); d.rotation.y = -.25; g.add(d);
+    const q = [0, 1, 2, 3, 4].map(i => { const c = at(rbox(.36, .2, .04, .05, mat(0xd5dbe3)), -1.2 + i * .5, .25, -.9); g.add(c); return c; });
+    g.add(lab('five writers starting in the background', .55, .05, -.45, .15), at(shadow(3.4, 1.6), 0, 0, 0));
+    return t => { const j = Math.floor(t * 1.2) % 7; d.userData.lines.forEach((l, i) => l.material.color.setHex(i === j ? AMBER : i < j ? INK : LINE)); q.forEach((c, i) => c.position.y = .25 + Math.max(0, Math.sin(t * 2 - i)) * .05); };
+  });
+  // 7 Five writers: a coordinator starts five jobs; each searches past bids and writes its section
+  G(g => {
+    const hub = at(cyl(.35, .4, .3, mat(INK, { m: .3 }), 32), 0, .25, -.75); g.add(hub, lab('coordinator', 0, .7, -.75, .16));
+    const cb = cabinet(['A', 'B', 'C']); cb.scale.setScalar(.38); at(cb, 1.5, 0, -.9); g.add(cb, lab('past bids', 1.5, 1.05, -.9, .15));
+    const names = ['Cover', 'Exec summary', 'Scope', 'Plan', 'CVs'];
+    const ds = names.map((n, i) => { const a = (i - 2) * .38, x = Math.sin(a) * 1.55, z = Math.cos(a) * .9 - .2; const d = doc(BLUE, 6); d.scale.setScalar(.55); at(d, x, 1.0, z); d.rotation.y = -a * .8; g.add(d, link(new V3(0, .4, -.75), new V3(x, .7, z), .012, mat(SILVER)), lab(n, x, .3, z + .2, .14)); return d; });
+    g.add(at(shadow(4, 1.8), 0, 0, 0));
+    const sp = [1.3, 1.0, .8, 1.1, .7];
+    return t => { ds.forEach((d, i) => d.userData.lines.forEach((l, j) => l.scale.x = clamp(((t * sp[i]) % 4.6) - j * .55) + .001)); hub.rotation.y = t; };
+  });
+  // 8 Live progress: one open line from the server; the browser's bars fill as sections finish
+  G(g => {
+    const rk = at(rack(), -1.35, 0, -.3); rk.scale.setScalar(.5); g.add(rk);
+    const lp = at(laptop(), .8, .08, .1); lp.scale.setScalar(.85); lp.rotation.y = -.3; g.add(lp);
+    const pts = [new V3(-1.0, 1.0, -.2), new V3(-.2, 1.5, 0), new V3(.55, .95, .1)];
+    g.add(new T.Mesh(new T.TubeGeometry(new T.QuadraticBezierCurve3(...pts), 40, .02, 8), mat(BLUE, { e: BLUE, ei: .3 })));
+    const pulses = [0, 1, 2].map(() => { const s = sphere(.06, glow(AMBER)); g.add(s); return s; });
+    const bars = [0, 1, 2, 3, 4].map(i => { const bg = at(box(.75, .07, .01, mat(0x2a3646)), .82, .58 + i * .13, -.04); const f = new T.Mesh(new T.BoxGeometry(.75, .07, .012), glow(GREEN)); f.geometry.translate(.375, 0, 0); at(f, .445, .58 + i * .13, -.03); bg.rotation.y = f.rotation.y = -.3; g.add(bg, f); return f; });
+    g.add(lab('"section done" pushed over one connection', 0, 2.2, 0, .16), at(shadow(3.6, 1.4), 0, 0, 0));
+    return t => { const k = (t % 5) / 5; pulses.forEach((p, i) => bez(p.position, pts[0], pts[1], pts[2], ((t * .6 + i / 3) % 1))); bars.forEach((b, i) => b.scale.x = Math.max(.01, clamp(k * 1.6 - i * .12))); rackTick(rk, t, 1 / 60, 1); };
+  });
+  // 9 Feedback: a request comes in, the section is rewritten and saved as a new version
+  G(g => {
+    const d = at(doc(BLUE, 7), -.55, 1.2, 0); d.scale.setScalar(1.2); g.add(d);
+    const bs = [0, 1, 2].map(i => { const b = bubble3(i === 1 ? WHITE : BLUE, i === 1 ? BLUE : WHITE); b.scale.setScalar(.5); at(b, 1.15, .75 + i * .55, .1); g.add(b); return b; });
+    const v = lab('version 2', -.55, 2.05, .1, .18, dark); g.add(v, at(shadow(3, 1.2), 0, 0, 0));
+    return t => { const k = (t % 4.5) / 4.5; bs.forEach((b, i) => b.scale.setScalar(.5 * ease(clamp(k * 5 - i * .8)))); v.visible = k > .55;
+      d.userData.lines.forEach((l, j) => l.scale.x = k < .5 ? 1 : clamp((k - .5) * 9 - j * .4) + .001); };
+  });
+  // 10 Pull in a colleague: an @mention rings a bell and their reply lands in the same chat
+  G(g => {
+    const a = at(person(BLUE), -1.1, 0, .2), b = at(person(0x7d8794), 1.1, 0, .2); g.add(a, b);
+    const m1 = at(bubble3(BLUE, WHITE), -.35, 1.5, .2); m1.scale.setScalar(.6); const m2 = at(bubble3(WHITE, BLUE), .45, 1.95, .2); m2.scale.setScalar(.6); g.add(m1, m2);
+    const bell = at(new T.Group(), 1.1, 1.55, .2); bell.add(at(cyl(.06, .22, .28, mat(AMBER, { m: .4 }), 24), 0, 0, 0), at(sphere(.045, mat(AMBER)), 0, -.17, 0)); g.add(bell);
+    g.add(lab('@pricing-lead', -.35, 2.05, .2, .17), at(shadow(3.2, 1.3), 0, 0, 0));
+    return t => { const k = (t % 3.6) / 3.6; m1.scale.setScalar(.6 * clamp(k * 4)); bell.rotation.z = k > .25 && k < .55 ? Math.sin(t * 30) * .35 : 0; m2.scale.setScalar(.6 * clamp((k - .55) * 4)); };
+  });
+  // 11 Every step traced: one trace ID; each model call passes the guard checks into the recorder
+  G(g => {
+    const rec = at(recorder(), .95, .35, 0); g.add(rec, lab('MLflow trace', .95, .9, 0, .16));
+    const sh = at(shield(), -1.0, 1.15, 0); sh.scale.setScalar(.5); g.add(sh, lab('guard checks', -1.0, 1.85, 0, .16));
+    const pts = []; for (let i = 0; i <= 30; i++) pts.push(new V3(-1.6 + i * .1, .4 + Math.sin(i * .45) * .12 + i * .012, .5));
+    g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 80, .025, 8), mat(BLUE, { e: BLUE, ei: .3 })));
+    const dots = [0, 1, 2].map(() => { const s = sphere(.07, glow(AMBER)); g.add(s); return s; });
+    g.add(lab('one trace ID for the whole request', 0, 2.45, 0, .17), at(shadow(3.4, 1.4), 0, 0, 0));
+    return t => { const k = (t % 2.4) / 2.4; dots.forEach((d, i) => d.position.copy(pts[Math.floor(((k + i / 3) % 1) * 30)])); rec.userData.m.emissiveIntensity = Math.abs(Math.sin(t * 3)) * .35; sh.userData.m.emissiveIntensity = Math.abs(Math.sin(t * 3 + 1)) * .3; };
+  });
+
+  const cap = at(label('', { ...dark, h: .28 }), 0, 3.05, 0); R.add(cap);
   let cur = -1;
-  const set = v => { const i = map[clamp(v | 0, 0, 10)]; if (i === cur) return; cur = i; cap.setText(groups[i].name); };
+  const set = v => { const i = clamp(v | 0, 0, 10); if (i === cur) return; cur = i; cap.setText(`Step ${i + 1} of 11 · ${NAMES[i]}`); };
   set(pending.journey || 0);
-  return { pos: [0, 2.0, 7.4], look: [0, 1.45, 0], fw: 3.6, fh: 3.05, signal: set, update(t, dt) {
-    groups.forEach((o, i) => { o.s = damp(o.s, i === cur ? 1 : 0, 9, dt); o.g.scale.setScalar(Math.max(.001, o.s)); o.g.visible = o.s > .01; o.g.rotation.y = (1 - o.s) * 1.2; if (o.g.visible) o.u(t); });
+  return { pos: [0, 2.4, 7.8], look: [0, 1.4, 0], fw: 4.7, fh: 3.5, signal: set, update(t, dt) {
+    groups.forEach((o, i) => { o.s = damp(o.s, i === cur ? 1 : 0, 8, dt); o.g.scale.setScalar(Math.max(.001, o.s)); o.g.visible = o.s > .01; o.g.rotation.y = (1 - o.s) * 1.1; if (o.g.visible) o.u(t); });
+    tiles.forEach((x, i) => { const on = i === cur, done = i < cur; x.m.color.setHex(on ? AMBER : done ? BLUE : 0xd5dbe3); x.m.emissive.setHex(on ? AMBER : 0); x.m.emissiveIntensity = on ? .35 + .25 * Math.sin(t * 4) : 0; x.t.position.y = damp(x.t.position.y, on ? .16 : .1, 10, dt); });
+    runner.position.x = damp(runner.position.x, -1.9 + cur * .38, 6, dt); runner.position.y = .26 + Math.abs(Math.sin(t * 5)) * .05;
   } };
 };
-
 defs.bids = S => {
   const R = S.root, cb = cabinet(['GBU A', 'GBU B', 'GBU C']); cb.rotation.y = -.45; R.add(cb, at(shadow(2.2, 1.8), 0, 0, 0));
   const pr = at(new T.Group(), 2.0, 1.15, .4), f1 = rbox(.75, .95, .03, .04, mat(AMBER, { r: .8 })), f2 = at(rbox(.75, .95, .03, .04, mat(WHITE, { r: .8 })), .12, -.08, .06);
