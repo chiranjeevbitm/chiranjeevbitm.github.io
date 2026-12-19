@@ -21,6 +21,42 @@ the first commands.
 | Arogya Rx website | https://chiranjeevbitm.github.io/arogya-rx/ | Bilingual landing page with the clickable clinic app (sample data) |
 | Arogya Rx clinic demo | https://chiranjeevbitm.github.io/arogya-rx/demo/ | Interactive pitch demo: OPD queue, prescriptions, intake, letterhead, pricing |
 | I.T. Memorial Hospital pitch | https://chiranjeevbitm.github.io/it-memorial-hospital/ | Animated proposal (three.js) with light, warm and dark themes: ABDM-compliant HMIS, patient data security, WhatsApp and Google growth, AI co-pilot, ROI calculator, pricing and healthcare portfolio |
+| SLM research | https://chiranjeevbitm.github.io/slm-research/ | Interview prep in two parts: NVIDIA's paper *Small Language Models are the Future of Agentic AI*, with every claim linked to its paragraph in the paper, and the RFP Automation system on Azure with its architecture diagrams |
+
+## SLM research (`/slm-research/`)
+
+A single long page laid out as a route map, with small 3D scenes beside each
+section.
+
+**Part 1, the paper.** The claim, the seven arguments, the models cited, the
+objections, the six-step method and the case studies, then my view: small
+models can be the future if they are used well (a router, a checker and a
+test set for each job), backed by a table of published results and timelines
+of later research and industry moves.
+
+**Claims linked to the paper.** Each claim taken from the paper has a small
+(i). Hovering a claim shows the paragraph it comes from, with a thumbnail of
+the page and the spot marked. Clicking (i) opens the paper in a window at
+that page, with the paragraph outlined and the key phrase highlighted.
+
+**Part 2, the project.** How an RFP goes from upload to five drafted
+sections, a sample run, the agents, past bids filed by business unit, three
+Azure architecture diagrams (end to end, high level, low level) you can play
+flow by flow, the six-layer stack, evaluation, reliability and the guard and
+tracing SDK. At the end, a deck of practice cards.
+
+Files:
+
+- `slm-research/index.html`: the page (markup, styles and most of the script)
+- `slm-research/paper-links.js` and `paper-links.css`: the claim links, hover card and PDF window
+- `slm-research/paper/2506.02153v3.pdf`: the paper, arXiv 2506.02153 version 3 (Belcak et al., NVIDIA Research and Georgia Tech), shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- `slm-research/vendor/pdfjs/`: pdf.js 4.10.38 (Apache-2.0, see its `LICENSE`), loaded only when the paper is first opened
+
+Third-party material:
+
+- three.js r128 loads from cdnjs (MIT)
+- Azure services in the diagrams use Microsoft's [Azure architecture icons](https://learn.microsoft.com/azure/architecture/icons/) (V24), which Microsoft allows in architecture diagrams, training material and documentation; they are unmodified
+- Client names are left out on purpose; sample data on the page is marked as made up
 
 ## Adding more pages
 
