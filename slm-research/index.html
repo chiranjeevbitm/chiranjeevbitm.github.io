@@ -881,6 +881,20 @@ html.no3d .stage{display:none}html.no3d .head{grid-template-columns:1fr}html.no3
 .dkwrap>.dk{margin-top:18px;animation:dkin .45s var(--ease)}
 @keyframes dkin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.dkwrap>.dk{animation:none}}
+
+/* collapse a section's content under its heading */
+.sec-tog{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:30px;height:30px;padding:0 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--rule) 90%,transparent);background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--mute);font:500 12.5px/1 Figtree,system-ui,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.sec-tog:hover{background:var(--tint);color:var(--ink)}
+.sec-tog::after{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-135deg) translate(-1px,-1px);transition:transform .3s var(--ease)}
+.sec-collapsed .sec-tog::after{transform:rotate(45deg) translate(-2px,-2px)}
+.sec-tog:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sec-collapsed .sec-b{display:none!important}
+.sec-collapsed{padding-block:clamp(28px,4vw,52px)!important}
+.sec-open .sec-b{animation:secin .45s var(--ease)}
+@keyframes secin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.sec-open .sec-b{animation:none}}
+.menu-all{display:flex;gap:8px;justify-content:flex-end;padding:0 0 10px}
+.menu-all button{min-height:32px;height:32px;padding:0 12px;font-size:12.5px;font-weight:500;background:var(--tint);border-radius:99px}
 /* interlude */
 .inter{min-height:76vh;display:grid;align-items:center}
 .inter .wrap{width:100%}
@@ -1144,6 +1158,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
     <div id="prog"></div>
   </div>
   <div id="menu" role="dialog" aria-label="All sections">
+    <div class="menu-all"><button type="button" id="secAllHide">Collapse all sections</button><button type="button" id="secAllShow">Expand all</button></div>
     <nav id="route" aria-label="Sections"><div class="col"><h4>Part 1 · The paper</h4><a class="r" href="#top" data-n="1">Start</a><a class="r" href="#paper" data-n="2">Paper</a><a class="r" href="#basics" data-n="3">Basics</a><a class="r" href="#claim" data-n="4">Claim</a><a class="r" href="#reasons" data-n="5">Reasons</a><a class="r" href="#models" data-n="6">Models</a><a class="r" href="#critics" data-n="7">Critics</a><a class="r" href="#recipe" data-n="8">Recipe</a><a class="r" href="#evidence" data-n="9">Evidence</a><a class="r" href="#verdict" data-n="10">My take</a><a class="r" href="#latest" data-n="11">Latest</a><a class="r" href="#trend" data-n="12">Industry</a></div><div class="col"><h4>Part 2 · The project</h4><a class="b" href="#project" data-n="1">Project</a><a class="b" href="#journey" data-n="2">Journey</a><a class="b" href="#run" data-n="3">Try the app</a><a class="b" href="#agents" data-n="4">Agents</a><a class="b" href="#bids" data-n="5">Past bids</a><a class="b" href="#azure" data-n="6">Azure</a><a class="b" href="#evals" data-n="7">Evals</a><a class="b" href="#uptime" data-n="8">Uptime</a><a class="b" href="#sdk" data-n="9">SDK</a><a class="b" href="#results" data-n="11">Results</a><a class="b" href="#qa" data-n="12">Cards</a></div></nav>
   </div>
 </header>
@@ -3455,6 +3470,37 @@ if(FX)requestAnimationFrame(loop);
     q('#ingAgain').addEventListener('click',function(){pairs=[];C=V=I=0;counters();q('#ingQ').textContent='–';log.innerHTML='<span class="mute">The run log appears here.</span>';done.hidden=true;render()});
     running=false;add.disabled=false;go.disabled=!pairs.length});
   render();
+})();
+</script>
+<script>
+/* Each section can fold its content away under its heading. State is remembered on this device. */
+(function(){
+  var KEY='slm-collapsed',saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+  var secs=[];
+  [].slice.call(document.querySelectorAll('main > section.band[id]')).forEach(function(sec){
+    if(sec.id==='top')return;var wrap=sec.querySelector(':scope > .wrap');if(!wrap)return;
+    var body=[],stn=null;
+    if(sec.id==='journey'){stn=sec.querySelector('.jleft > .stn');body=[sec.querySelector('#jline'),sec.querySelector('.jright')].filter(Boolean)}
+    else{var kids=[].slice.call(wrap.children),i=0;
+      while(i<kids.length&&(kids[i].matches('.stn,.head,h2')||kids[i].matches('p.lede'))){if(kids[i].matches('.stn'))stn=kids[i];i++}
+      body=kids.slice(i).filter(function(k){return k.tagName!=='SCRIPT'})}
+    if(!stn||!body.length)return;
+    body.forEach(function(b){b.classList.add('sec-b')});
+    var h=sec.querySelector('h2'),b=document.createElement('button');b.type='button';b.className='sec-tog';
+    stn.appendChild(b);
+    function set(c,save){sec.classList.toggle('sec-collapsed',c);sec.classList.toggle('sec-open',!c);b.setAttribute('aria-expanded',String(!c));b.textContent=c?'Show':'Hide';
+      b.setAttribute('aria-label',(c?'Show ':'Hide ')+'"'+(h?h.textContent.trim():sec.id)+'"');
+      if(save!==false){var cur=secs.filter(function(x){return x.sec.classList.contains('sec-collapsed')}).map(function(x){return x.sec.id});try{localStorage.setItem(KEY,JSON.stringify(cur))}catch(e){}}
+      if(!c)setTimeout(function(){dispatchEvent(new Event('resize'))},40)}
+    b.addEventListener('click',function(){set(!sec.classList.contains('sec-collapsed'))});
+    secs.push({sec:sec,set:set});set(saved.indexOf(sec.id)>=0,false);
+  });
+  function all(c){secs.forEach(function(x){x.set(c,false)});try{localStorage.setItem(KEY,JSON.stringify(c?secs.map(function(x){return x.sec.id}):[]))}catch(e){}}
+  var hide=document.getElementById('secAllHide'),show=document.getElementById('secAllShow');
+  if(hide)hide.addEventListener('click',function(){all(true)});if(show)show.addEventListener('click',function(){all(false)});
+  /* jumping to a section opens it */
+  document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);
+    secs.forEach(function(x){if(x.sec.id===id&&x.sec.classList.contains('sec-collapsed'))x.set(false)})},true);
 })();
 </script>
 <script src="paper-links.js" defer></script>
