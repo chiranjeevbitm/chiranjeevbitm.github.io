@@ -811,6 +811,15 @@ html{scroll-padding-top:84px}
 #top{min-height:min(92vh,860px);display:grid;align-items:center}
 #top .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:4vw;align-items:center;width:100%}
 .tickets{display:grid;gap:12px;margin:26px 0 18px}
+/* part cards: a header link plus a numbered agenda */
+.ticket{display:block!important;padding:0!important}
+.ticket .tk-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px;text-decoration:none;color:inherit;border-radius:18px}
+.agenda{list-style:none;margin:0;padding:4px 18px 16px 78px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);grid-auto-flow:column;gap:2px 18px;border-top:1px solid color-mix(in srgb,var(--rule) 80%,transparent);padding-top:12px}
+.agenda a{display:flex;gap:8px;align-items:baseline;padding:4px 6px;margin:0 -6px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.35;transition:background .2s,color .2s}
+.agenda a span{flex:none;min-width:2.4em;font-weight:700;font-size:12.5px;color:var(--accT);font-variant-numeric:tabular-nums}
+.agenda a:hover,.agenda a:focus-visible{background:color-mix(in srgb,var(--acc) 9%,transparent);color:var(--accT)}
+@media(max-width:640px){.agenda{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;padding-left:18px}}
+
 .ticket{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border-radius:18px;padding:16px 18px;text-decoration:none;box-shadow:0 1px 0 var(--rule),0 14px 40px -28px rgba(0,0,0,.4);transition:transform .35s var(--ease)}
 .ticket:hover{box-shadow:0 1px 0 var(--rule),0 22px 50px -26px rgba(0,0,0,.45)}
 .ticket .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:var(--acc)}
@@ -1152,14 +1161,14 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
 <header id="bar">
   <div class="in">
     <a class="brand" href="#top"><i aria-hidden="true"><b></b><b></b></i><span class="t">SLM research</span></a>
-    <nav class="parts" aria-label="Parts"><span class="ind" aria-hidden="true"></span><a href="#paper" data-p="1" style="--c:var(--red)"><span class="d"></span>1<span class="t">&nbsp;· Paper</span></a><a href="#project" data-p="2" style="--c:var(--blue)"><span class="d"></span>2<span class="t">&nbsp;· Project</span></a><a href="#qa" data-p="3" style="--c:var(--mute)"><span class="d"></span>Cards</a></nav>
+    <nav class="parts" aria-label="Parts"><span class="ind" aria-hidden="true"></span><a href="#paper" data-p="1" style="--c:var(--red)"><span class="d"></span>1<span class="t">&nbsp;· Paper</span></a><a href="#project" data-p="2" style="--c:var(--blue)"><span class="d"></span>2<span class="t">&nbsp;· Project</span></a></nav>
     <div class="crumb" aria-live="polite"><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="crumb">Start</span></div>
     <button id="menuBtn" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"><b></b><b></b></i><span class="t">Sections</span></button>
     <div id="prog"></div>
   </div>
   <div id="menu" role="dialog" aria-label="All sections">
     <div class="menu-all"><button type="button" id="secAllHide">Collapse all sections</button><button type="button" id="secAllShow">Expand all</button></div>
-    <nav id="route" aria-label="Sections"><div class="col"><h4>Part 1 · The paper</h4><a class="r" href="#top" data-n="1">Start</a><a class="r" href="#paper" data-n="2">Paper</a><a class="r" href="#basics" data-n="3">Basics</a><a class="r" href="#claim" data-n="4">Claim</a><a class="r" href="#reasons" data-n="5">Reasons</a><a class="r" href="#models" data-n="6">Models</a><a class="r" href="#critics" data-n="7">Critics</a><a class="r" href="#recipe" data-n="8">Recipe</a><a class="r" href="#evidence" data-n="9">Evidence</a><a class="r" href="#verdict" data-n="10">My take</a><a class="r" href="#latest" data-n="11">Latest</a><a class="r" href="#trend" data-n="12">Industry</a></div><div class="col"><h4>Part 2 · The project</h4><a class="b" href="#project" data-n="1">Project</a><a class="b" href="#journey" data-n="2">Journey</a><a class="b" href="#run" data-n="3">Try the app</a><a class="b" href="#agents" data-n="4">Agents</a><a class="b" href="#bids" data-n="5">Past bids</a><a class="b" href="#azure" data-n="6">Azure</a><a class="b" href="#evals" data-n="7">Evals</a><a class="b" href="#uptime" data-n="8">Uptime</a><a class="b" href="#sdk" data-n="9">SDK</a><a class="b" href="#results" data-n="11">Results</a><a class="b" href="#qa" data-n="12">Cards</a></div></nav>
+    <nav id="route" aria-label="Sections"><div class="col"><h4>Part 1 · The paper</h4><a class="r" href="#top" data-n="1">Start</a><a class="r" href="#paper" data-n="2">Paper</a><a class="r" href="#basics" data-n="3">Basics</a><a class="r" href="#claim" data-n="4">Claim</a><a class="r" href="#reasons" data-n="5">Reasons</a><a class="r" href="#models" data-n="6">Models</a><a class="r" href="#critics" data-n="7">Critics</a><a class="r" href="#recipe" data-n="8">Recipe</a><a class="r" href="#evidence" data-n="9">Evidence</a><a class="r" href="#verdict" data-n="10">My take</a><a class="r" href="#latest" data-n="11">Latest</a><a class="r" href="#trend" data-n="12">Industry</a></div><div class="col"><h4>Part 2 · The project</h4><a class="b" href="#project" data-n="1">Project</a><a class="b" href="#journey" data-n="2">Journey</a><a class="b" href="#run" data-n="3">Try the app</a><a class="b" href="#agents" data-n="4">Agents</a><a class="b" href="#bids" data-n="5">Past bids</a><a class="b" href="#azure" data-n="6">Azure</a><a class="b" href="#evals" data-n="7">Evals</a><a class="b" href="#uptime" data-n="8">Uptime</a><a class="b" href="#sdk" data-n="9">SDK</a><a class="b" href="#results" data-n="11">Results</a></div></nav>
   </div>
 </header>
 
@@ -1172,12 +1181,9 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
       <h1>One paper, one project, 90 minutes</h1>
       <p class="lede">Part 1 is NVIDIA's paper arguing that AI agents should mostly use small models. Part 2 is the RFP system I'll walk through, which drafts proposals from a company's past bids. Each part stands on its own.</p>
       <div class="tickets">
-        <a class="ticket p1" href="#paper"><span class="dot">1</span><span><small>Part 1 · about 45 min</small><b>Small Language Models are the Future of Agentic AI</b><small>NVIDIA Research and Georgia Tech · latest version, 22 Sep 2026</small></span><span aria-hidden="true">→</span></a>
-        <a class="ticket p2" href="#project"><span class="dot">2</span><span><small>Part 2 · about 45 min</small><b>RFP Automation, and the SDK under it</b><small>In production · proposals in 2 weeks instead of 4</small></span><span aria-hidden="true">→</span></a>
+        <div class="ticket p1"><a class="tk-head" href="#paper"><span class="dot">1</span><span><small>Part 1 · about 45 min</small><b>Small Language Models are the Future of Agentic AI</b><small>NVIDIA Research and Georgia Tech · latest version, 22 Sep 2026</small></span><span aria-hidden="true">→</span></a><ol class="agenda"><li><a href="#paper"><span>1.1</span>The paper in one line</a></li><li><a href="#basics"><span>1.2</span>One request, five model calls</a></li><li><a href="#claim"><span>1.3</span>The claim: small models by default</a></li><li><a href="#reasons"><span>1.4</span>The seven reasons</a></li><li><a href="#models"><span>1.5</span>The small models it cites</a></li><li><a href="#critics"><span>1.6</span>Three objections and the answers</a></li><li><a href="#recipe"><span>1.7</span>The six-step method</a></li><li><a href="#evidence"><span>1.8</span>Their evidence: three estimates</a></li><li><a href="#verdict"><span>1.9</span>My view: the future, if used well</a></li><li><a href="#latest"><span>1.10</span>Latest version and the research around it</a></li><li><a href="#trend"><span>1.11</span>Industry is moving the same way</a></li></ol></div>
+        <div class="ticket p2"><a class="tk-head" href="#project"><span class="dot">2</span><span><small>Part 2 · about 45 min</small><b>RFP Automation, and the SDK under it</b><small>In production · proposals in 2 weeks instead of 4</small></span><span aria-hidden="true">→</span></a><ol class="agenda"><li><a href="#project"><span>2.1</span>What it does, and the results</a></li><li><a href="#why"><span>2.2</span>Why it exists</a></li><li><a href="#journey"><span>2.3</span>One RFP, from upload to draft</a></li><li><a href="#run"><span>2.4</span>Use the app, start to finish</a></li><li><a href="#agents"><span>2.5</span>How the agents fit together</a></li><li><a href="#bids"><span>2.6</span>Past bids, filed by business unit</a></li><li><a href="#azure"><span>2.7</span>The Azure architecture</a></li><li><a href="#evals"><span>2.8</span>How we check the quality</a></li><li><a href="#uptime"><span>2.9</span>How it stays up under load</a></li><li><a href="#sdk"><span>2.10</span>The guard and tracing SDK</a></li><li><a href="#results"><span>2.11</span>My part, and what changed</a></li></ol></div>
       </div>
-      <div class="note" style="margin:0 0 4px">The 90 minutes, to scale</div>
-      <div class="timing" id="timing"></div>
-      <p class="note">The invite says 9:30 PM IST and the Workday mail says 10:30 PM IST. Check the time with the recruiter.</p>
     </div>
     <div class="stage" data-stage="hero" aria-hidden="true"></div>
   </div>
@@ -1186,7 +1192,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
 <!-- PART 1 OPENER -->
 <section id="paper" class="band inter p1">
   <div class="wrap">
-    <div class="stn"><i></i>Part 1 · The paper · talk minutes 0 to 2</div>
+    <div class="stn"><i></i>Part 1 · The paper</div>
     <div class="head"><div>
     <h2>Most of what an agent asks a model is a small job.</h2>
     <p class="lede">The paper's point is simple: send those small jobs to small models tuned for them, and keep the big model for the few calls that really need it. The rest of Part 1 covers their argument, their six-step method, and where I think the evidence is weak.</p>
@@ -1204,7 +1210,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
 <!-- BASICS -->
 <section id="basics" class="band p1">
   <div class="wrap">
-    <div class="stn"><i></i>Background · talk minutes 2 to 5</div>
+    <div class="stn"><i></i>Background</div>
     <div class="head"><div>
     <h2>One request, five model calls</h2>
     <p class="lede">Take a simple request: "Book me a cab to the airport for my 7 AM flight." An agent breaks it into five steps. Switch the routing to see how many of them really need a large model.</p>
@@ -1249,7 +1255,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
 <!-- CLAIM -->
 <section id="claim" class="band p1">
   <div class="wrap">
-    <div class="stn"><i></i>The claim · talk minutes 5 to 7</div>
+    <div class="stn"><i></i>The claim</div>
     <div class="head"><div>
     <h2>The claim: use small models by default</h2>
     <p class="lede">The authors make three claims about small models. If all three hold, they say, small models should do most of the work inside agents.</p>
@@ -1279,7 +1285,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
 <!-- REASONS -->
 <section id="reasons" class="band p1">
   <div class="wrap">
-    <div class="stn"><i></i>The arguments · talk minutes 7 to 12</div>
+    <div class="stn"><i></i>The arguments</div>
     <div class="head"><div>
     <h2>The seven reasons they give</h2>
     <p class="lede">The paper numbers them A1 to A7. I group them into four, which is easier to remember and easier to say out loud. Tap a group to focus on it.</p>
@@ -1320,7 +1326,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
 <!-- CRITICS -->
 <section id="critics" class="band p1">
   <div class="wrap">
-    <div class="stn"><i></i>Pushback · talk minutes 12 to 16</div>
+    <div class="stn"><i></i>Pushback</div>
     <div class="head"><div>
     <h2>Three objections, and how the authors answer</h2>
     <p class="lede">The paper raises these itself. The second one is the one I'd push hardest on.</p>
@@ -1339,7 +1345,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
 <!-- RECIPE -->
 <section id="recipe" class="band p1">
   <div class="wrap">
-    <div class="stn"><i></i>The method · talk minutes 16 to 20</div>
+    <div class="stn"><i></i>The method</div>
     <div class="head"><div>
     <h2>Their six-step method</h2>
     <p class="lede">This is the part to know well. It runs as a loop: after step 6 you go back to step 2 with fresh data. Tap a step or press play. The expense-claims example is made up.</p>
@@ -1349,14 +1355,13 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
       <div class="stepcard" id="stepcard"></div>
     </div>
     <p class="note">The expense-claims agent is a made-up example to explain the steps. Before switching any job: test the tuned model on held-out real calls against the big model and finance's final answers, and switch only when it matches.</p>
-    <div class="say"><b>What I'll say</b>"Four of five jobs moved to one small model with four adapters. The router and the test set were the hard parts, not the tuning."</div>
   </div>
 </section>
 
 <!-- EVIDENCE -->
 <section id="evidence" class="band p1">
   <div class="wrap">
-    <div class="stn"><i></i>Does it hold up? · talk minutes 20 to 23</div>
+    <div class="stn"><i></i>Does it hold up?</div>
     <div class="head"><div>
     <h2>Their evidence: three estimates</h2>
     <p class="lede">The authors looked at three open-source agents and guessed what share of each one's model calls a tuned small model could handle. They don't say how they got the numbers.</p>
@@ -1396,7 +1401,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
 <!-- VERDICT -->
 <section id="verdict" class="band p1">
   <div class="wrap">
-    <div class="stn"><i></i>My view · talk minutes 23 to 25</div>
+    <div class="stn"><i></i>My view</div>
     <div class="head"><div>
     <h2>Small models can be the future, if they're used well</h2>
     <p class="lede">I agree with the paper's direction. The paper itself has no experiments, but other published work backs the main pieces of its plan. The catch is the word "well": a router, a checker and a test set for each job.</p>
@@ -1406,14 +1411,13 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
       <div class="panel"><h3>What "used well" means</h3><ul><li><b>A router</b> sends each call to the cheapest model that can do it.</li><li><b>A checker</b> catches a confidently wrong small model and hands the call to the big one.</li><li><b>A test set for each job</b>, built from real logged calls, before anything switches.</li><li><b>Tuning on your own data</b>: a small model tuned for one job, not used as it comes.</li><li><b>Logging first</b>, because the logs are the training data.</li></ul></div>
     </div>
     <details><summary>Where the paper is still thin</summary><div><ul><li>No experiments of its own. The 40 to 70% figures are guesses.</li><li>Cost maths leaves out routers, retries, fallbacks, testing and running many models.</li><li>Little on failure: a confidently wrong small model needs a checker.</li><li>Ten specialists means ten things to retrain, version and watch.</li><li>Keeping logs to train on is a policy question in regulated work.</li><li>"Small" keeps moving: a 30B MoE using 3B per step is cheap per token but needs memory for all 30B.</li><li>"Agents break work into simple steps" assumes someone broke it down well.</li></ul></div></details>
-    <div class="say"><b>What I'll say</b>"I think the paper is right, with one condition. Routing, cascades, LoRA tuning and distillation each have published results behind them. What the paper adds is putting them together for agents. It works if you build the router, the checker and a test set for each job; skip those and you just get cheaper wrong answers."</div>
   </div>
 </section>
 
 <!-- TALK -->
 <section id="latest" class="band p1">
 <div class="wrap">
-  <div class="stn"><i></i>What has happened since · checked 19 Dec 2026</div>
+  <div class="stn"><i></i>What has happened since</div>
   <h2>The latest version of the paper, and the research around it</h2>
   <p class="lede">This page follows the paper&#x27;s latest version, posted on 22 September 2026. Around it: six papers that test or build on the same idea, each dated by when it appeared on arXiv.</p>
   <ol class="tl tl-lead">
@@ -1428,13 +1432,12 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
     <li class="tl-i tl-rel"><div class="tl-d">Aug 2026</div><div class="tl-c"><div class="tl-tag">Related research</div><h3>A small model as the router</h3><p>Valyu AI, Warwick and UCL train a small model to pick which agent handles a request: 0.771 mean NDCG@10 and 82.4% lower selection delay than Nova Lite. Cites the paper.</p><a href="https://arxiv.org/html/2608.00030" target="_blank" rel="noopener">arXiv 2608.00030</a></div></li>
     <li class="tl-i tl-rel tl-new"><div class="tl-d">Nov 2026</div><div class="tl-c"><div class="tl-tag">Related research<span class="tl-badge">Newest</span></div><h3>Try small first, escalate on timeout</h3><p>AMD Singapore and NTU run coding agents on a small model first and hand over to a large one only when needed: up to 33% lower GPU-hour cost, 16.4% across all of SWE-bench Verified, without losing accuracy. Cites the paper.</p><a href="https://arxiv.org/pdf/2611.24324" target="_blank" rel="noopener">arXiv 2611.24324</a></div></li>
   </ol>
-  <div class="panel tl-say"><b>What I'll say</b> "I'm using the paper's latest version, the third, from 22 September 2026. It's still a preprint. Around it, other teams have tested its pieces: small-model frameworks, small routers, tuned harnesses and small-first cascades. The most recent, from November 2026, cut coding-agent costs without losing accuracy."</div>
-  <p class="note">Each date and figure is from the paper's own arXiv page, read on 19 Dec 2026. They're the authors' claims, and most are single benchmarks, not agents in production.</p>
+  <p class="note">Figures are the authors' own claims; most are single benchmarks, not agents in production.</p>
 </div>
 </section>
 <section id="trend" class="band p1">
 <div class="wrap">
-  <div class="stn"><i></i>Industry trend · checked 19 Dec 2026</div>
+  <div class="stn"><i></i>Industry trend</div>
   <h2>Industry is moving the same way</h2>
   <p class="lede">Beyond research papers: what analysts, consultancies and model makers have said or launched on small models. NTT DATA is the clearest example, selling its parent NTT's one-GPU model, tsuzumi 2.</p>
   <ol class="tl tl-ind">
@@ -1447,8 +1450,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
     <li class="tl-i tl-rel"><div class="tl-d">Jul 2026</div><div class="tl-c"><div class="tl-tag">Industry</div><h3>Gartner: rethink AI scale with small models</h3><p>Gartner analyst Antonia Roesler advises matching each model type to the work it suits: small models for repeatable, governed, high-volume work with predictable cost and delay; large models for open-ended reasoning. Published in Japanese by @IT on 9 Oct 2026.</p><a href="https://atmarkit.itmedia.co.jp/ait/articles/2610/09/news002.html" target="_blank" rel="noopener">@IT, Gartner Insights Pickup</a></div></li>
     <li class="tl-i tl-rel tl-new"><div class="tl-d">27 Nov 2026</div><div class="tl-c"><div class="tl-tag">Industry<span class="tl-badge">Newest</span></div><h3>2026&#x27;s small models that rivalled LLMs</h3><p>Analytics India Magazine rounds up ten small models released this year, from Alibaba (Qwen 3.5), Google (Gemma 4), NVIDIA (Nemotron 3 Nano), IBM (Granite 4.2), Microsoft, Liquid AI and India&#x27;s BharatGen and ZenteiQ. Most benchmark claims there are the makers&#x27; own.</p><a href="https://analyticsindiamag.com/ai-features/from-alibaba-to-bharatgen-10-small-language-models-that-rivalled-llms-in-2026" target="_blank" rel="noopener">Analytics India Magazine</a></div></li>
   </ol>
-  <div class="panel tl-say"><b>What I'll say</b> "This isn't only research. NTT DATA now sells its own one-GPU model, tsuzumi 2, on Azure; IBM is building around small Granite models; and Gartner tells enterprises to give repeatable, governed work to small models. That's the paper's pattern in practice: small by default, large where it's needed."</div>
-  <p class="note">Each item was read at its own page on 19 Dec 2026. Claims about model quality are the companies' own.</p>
+  <p class="note">Claims about model quality are the companies' own.</p>
 </div>
 </section>
 
@@ -1471,7 +1473,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
   </div>
 </section>
 
-<section class="band p2">
+<section id="why" class="band p2">
   <div class="wrap grid g2" style="align-items:start">
     <div class="panel">
       <div class="stn"><i></i>Why it exists</div>
@@ -1592,7 +1594,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
     </div>
     <div class="grid g2" style="margin-top:20px">
       <div class="panel"><h3>What makes it agentic</h3><ul><li><b>Specialists:</b> each section agent has its own retrieval query and prompt template.</li><li><b>Tools:</b> agents call search (keyword and meaning, filtered by GBU) and write results back.</li><li><b>Fan out, fan in:</b> five at once; the draft is ready when the last one is.</li><li><b>Memory:</b> summary, sections and chats live in PostgreSQL, so any step can resume.</li><li><b>People in the loop:</b> feedback starts a rewrite with the draft and its chunks.</li></ul></div>
-      <div class="panel"><h3>Why fixed routing, not a free planner</h3><p>Every RFP needs the same five sections, so a planner call would add cost and a new way to fail. Each agent is a queue job, so it retries, rate-limits and scales on its own.</p><h4>Would add next (not built)</h4><p style="margin:0">A requirement checker that marks which section answers each RFP requirement, and a citation check that flags any sentence no retrieved chunk supports.</p></div>
+      <div class="panel"><h3>Why fixed routing, not a free planner</h3><p>Every RFP needs the same five sections, so a planner call would add cost and a new way to fail. Each agent is a queue job, so it retries, rate-limits and scales on its own.</p></div>
     </div>
     <details><summary>Each agent: input, tool and model, output</summary><div><table class="stack"><thead><tr><th>Agent</th><th>Input</th><th>Tool and model</th><th>Output</th></tr></thead><tbody>
       <tr><td>Summary, map</td><td>Chunks of one file, in batches</td><td>Map prompt, OpenAI model</td><td>One summary per file</td></tr>
@@ -1818,11 +1820,6 @@ section = runner.guarded(GenerationService.generate,
         <label for="gq" class="note" style="display:block;margin:0 0 6px">Filter the glossary</label>
         <input id="gq" type="search" placeholder="Try LoRA, GBU, fan-out…">
         <div class="gl" id="gl2"></div>
-      </div>
-      <div class="panel">
-        <h3>Practice questions</h3>
-        <p class="note" style="margin-top:0">The questions an interviewer is likely to ask, with my answers.</p>
-        <details><summary>All questions and answers</summary><div class="qlist" id="qlist"></div></details>
       </div>
     </div>
   </div>
@@ -2669,7 +2666,7 @@ const seg = (el, fn) => el.addEventListener('click', e => { const b = e.target.c
 
 /* ---------- timing strip ---------- */
 const T = [['Intro', 2, 'var(--mute)'], ['Part 1 talk', 26, 'var(--red)'], ['Part 1 Q&A', 17, '#b81d18'], ['Part 2 talk', 27, 'var(--blue)'], ['Part 2 Q&A', 17, '#0846c4'], ['Close', 1, 'var(--mute)']];
-$('#timing').innerHTML = T.map(([n, m, c]) => `<div style="flex:${m};background:${c}" title="${n}: ${m} min">${m > 10 ? `${n} · ${m}′` : ''}</div>`).join('');
+$('#timing') && ($('#timing').innerHTML = T.map(([n, m, c]) => `<div style="flex:${m};background:${c}" title="${n}: ${m} min">${m > 10 ? `${n} · ${m}′` : ''}</div>`).join(''));
 
 /* ---------- route bar, progress, scene picking ---------- */
 const links = $$('#route a'), route = $('#route'), prog = $('#prog');
@@ -3016,7 +3013,7 @@ const Q2 = [['Walk me through one RFP.', 'Upload; the API queues a job. Workers 
   stage.addEventListener('pointercancel', () => { down = false; });
   box.classList.add('p1'); groups(); paint();
 })();
-$('#qlist').innerHTML = [['Part 1 · the paper', Q1], ['Part 2 · the project', Q2]].map(([h, qs]) => `<h3>${h}</h3>` + qs.map((q, i) => `<div><b>Q${i + 1}. ${esc(q[0])}</b>${esc(q[1])}</div>`).join('')).join('');
+$('#qlist') && ($('#qlist').innerHTML = [['Part 1 · the paper', Q1], ['Part 2 · the project', Q2]].map(([h, qs]) => `<h3>${h}</h3>` + qs.map((q, i) => `<div><b>Q${i + 1}. ${esc(q[0])}</b>${esc(q[1])}</div>`).join('')).join(''));
 
 /* glossary */
 const GL = [['Agent', 'Software that uses a model to do multi-step work, often with tools'], ['SLM / LLM', 'Small / large language model; small means it runs on a consumer device'], ['Parameters', 'The learned numbers inside a model'], ['Token', 'A piece of a word; cost and speed are counted per token'], ['Distillation', 'Training a small student to copy a big teacher'], ['Pruning', 'Cutting the least useful parts of a model, then retraining briefly'], ['Quantisation', 'Storing numbers with fewer bits to save memory and time'], ['LoRA / QLoRA', 'Cheap tuning of a small add-on; QLoRA does it on a 4-bit model'], ['Mamba', 'A layer that keeps running notes instead of re-reading everything'], ['Mixture of experts', 'Many expert blocks, only a few used per word'], ['Test-time compute', 'More effort when answering: retries, checks, reasoning'], ['Router / checker', 'Picks the model per call / judges an answer and accepts or escalates'], ['Heterogeneous agent', 'An agent that uses models of different sizes'], ['Scaling laws', 'Same recipe, bigger models and more data do better'], ['Semantic hub', 'A shared space in big models linking ideas across languages and topics'], ['Edge', "Running on the user's own device, not in the cloud"], ['RFP', "A client's document asking vendors to bid"], ['GBU', 'The business unit a bid belongs to, such as hydrogen plant services'], ['Chunk', 'A short piece of a document, about 1,000 tokens'], ['Vector', 'Numbers capturing what a chunk means; similar meanings sit close'], ['Hybrid search', 'Keyword and meaning search together, merged with RRF'], ['Map, then reduce', 'Summarise each file, then summarise the summaries'], ['Queue and worker', 'A to-do list of jobs, and the background programs that do them'], ['SSE', 'Server-sent events: the server pushes updates to the open tab'], ['Trace ID', 'One ID that follows a request through every step'], ['Guard check', 'A test on what goes into or comes out of a model'], ['Private endpoint', 'A private network door to a service, off the public internet'], ['Fan-out', 'Starting several jobs at once from one step']];
@@ -3036,7 +3033,7 @@ $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
 }));
 
 /* soft tilt on cards that hold figures */
-for (const el of $$('.kpis>div,.facts>div,.ticket,.to')) {
+for (const el of $$('.kpis>div,.facts>div,.tk-head,.to')) {
   if (RM || matchMedia('(hover: none)').matches) break;
   el.classList.add('tilt');
   el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 6 + 'deg'); el.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 6 + 'deg'); });
