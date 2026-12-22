@@ -932,6 +932,25 @@ html.no3d .stage{display:none}html.no3d .head{grid-template-columns:1fr}html.no3
 @media(prefers-reduced-motion:reduce){.sec-open .sec-b{animation:none}}
 .menu-all{display:flex;gap:8px;justify-content:flex-end;padding:0 0 10px}
 .menu-all button{min-height:32px;height:32px;padding:0 12px;font-size:12.5px;font-weight:500;background:var(--tint);border-radius:99px}
+
+/* section numbers, previous/next links, card hover */
+.sno{display:inline-grid;place-items:center;min-width:2.6em;height:22px;padding:0 7px;margin-right:2px;border-radius:99px;font:700 12px/1 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff;background:var(--acc);letter-spacing:.02em}
+.pager-wrap{margin-top:clamp(28px,4vw,48px)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--rule);padding-top:18px}
+.pager a{display:block;padding:12px 16px;border-radius:14px;text-decoration:none;color:var(--ink);border:1px solid transparent;transition:background .25s,border-color .25s,transform .25s var(--ease)}
+.pager a small{display:block;font-size:12px;font-weight:600;color:var(--accT);letter-spacing:.02em}
+.pager a b{display:block;font-size:15.5px;font-weight:600;line-height:1.3;margin-top:2px}
+.pager .pg-prev b::before{content:"← ";color:var(--mute)}
+.pager .pg-next{text-align:right}.pager .pg-next b::after{content:" →";color:var(--mute)}
+.pager a:hover,.pager a:focus-visible{background:var(--tint);border-color:var(--rule)}
+.pager .pg-prev:hover{transform:translateX(-2px)}.pager .pg-next:hover{transform:translateX(2px)}
+.sec-collapsed .pager-wrap{margin-top:14px}
+@media(max-width:600px){.pager{grid-template-columns:1fr}.pager .pg-next{text-align:left}}
+@media(hover:hover){
+ .reason,.kpis>div,.facts>div,.g3>.panel,.g4>.panel,.tl-c,.round{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+ .reason:hover,.kpis>div:hover,.facts>div:hover,.g3>.panel:hover,.g4>.panel:hover,.tl-c:hover{transform:translateY(-3px);box-shadow:0 1px 0 var(--rule),0 22px 44px -26px rgba(10,20,40,.38)}
+}
+@media(prefers-reduced-motion:reduce){.pager a,.reason,.kpis>div,.facts>div,.g3>.panel,.g4>.panel,.tl-c{transition:none!important;transform:none!important}}
 /* interlude */
 .inter{min-height:76vh;display:grid;align-items:center}
 .inter .wrap{width:100%}
@@ -1198,7 +1217,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
   <div class="th-menu" id="thMenu" role="menu" aria-label="Theme"><small>Theme</small><button type="button" role="menuitemradio" data-t="claude"><i class="sw sw-claude"></i>Claude</button><button type="button" role="menuitemradio" data-t="warm"><i class="sw sw-warm"></i>Warm light</button><button type="button" role="menuitemradio" data-t="dark"><i class="sw sw-dark"></i>Dark</button></div>
   <div id="menu" role="dialog" aria-label="All sections">
     <div class="menu-all"><button type="button" id="secAllHide">Collapse all sections</button><button type="button" id="secAllShow">Expand all</button></div>
-    <nav id="route" aria-label="Sections"><div class="col"><h4>Part 1 · The paper</h4><a class="r" href="#top" data-n="1">Start</a><a class="r" href="#paper" data-n="2">Paper</a><a class="r" href="#basics" data-n="3">Basics</a><a class="r" href="#claim" data-n="4">Claim</a><a class="r" href="#reasons" data-n="5">Reasons</a><a class="r" href="#models" data-n="6">Models</a><a class="r" href="#critics" data-n="7">Critics</a><a class="r" href="#recipe" data-n="8">Recipe</a><a class="r" href="#evidence" data-n="9">Evidence</a><a class="r" href="#verdict" data-n="10">My take</a><a class="r" href="#latest" data-n="11">Latest</a><a class="r" href="#trend" data-n="12">Industry</a></div><div class="col"><h4>Part 2 · The project</h4><a class="b" href="#project" data-n="1">Project</a><a class="b" href="#journey" data-n="2">Journey</a><a class="b" href="#run" data-n="3">Try the app</a><a class="b" href="#agents" data-n="4">Agents</a><a class="b" href="#bids" data-n="5">Past bids</a><a class="b" href="#azure" data-n="6">Azure</a><a class="b" href="#evals" data-n="7">Evals</a><a class="b" href="#uptime" data-n="8">Uptime</a><a class="b" href="#sdk" data-n="9">SDK</a><a class="b" href="#results" data-n="11">Results</a></div></nav>
+    <nav id="route" aria-label="Sections"><div class="col"><h4>Part 1 · The paper</h4><a class="r" href="#top" data-n="">Start</a><a class="r" href="#paper" data-n="1">Paper</a><a class="r" href="#basics" data-n="2">Basics</a><a class="r" href="#claim" data-n="3">Claim</a><a class="r" href="#reasons" data-n="4">Reasons</a><a class="r" href="#models" data-n="5">Models</a><a class="r" href="#critics" data-n="6">Critics</a><a class="r" href="#recipe" data-n="7">Method</a><a class="r" href="#evidence" data-n="8">Evidence</a><a class="r" href="#verdict" data-n="9">My view</a><a class="r" href="#latest" data-n="10">Latest</a><a class="r" href="#trend" data-n="11">Industry</a></div><div class="col"><h4>Part 2 · The project</h4><a class="b" href="#project" data-n="1">Project</a><a class="b" href="#why" data-n="2">Why it exists</a><a class="b" href="#journey" data-n="3">Journey</a><a class="b" href="#run" data-n="4">Try the app</a><a class="b" href="#agents" data-n="5">Agents</a><a class="b" href="#bids" data-n="6">Past bids</a><a class="b" href="#azure" data-n="7">Azure</a><a class="b" href="#evals" data-n="8">Evals</a><a class="b" href="#uptime" data-n="9">Uptime</a><a class="b" href="#sdk" data-n="10">SDK</a><a class="b" href="#results" data-n="11">Results</a></div></nav>
   </div>
 </header>
 
@@ -1212,7 +1231,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
       <p class="lede">Part 1 is NVIDIA's paper arguing that AI agents should mostly use small models. Part 2 is the RFP system I'll walk through, which drafts proposals from a company's past bids. Each part stands on its own.</p>
       <div class="tickets">
         <div class="ticket p1"><a class="tk-head" href="#paper"><span class="dot">1</span><span><small>Part 1 · about 45 min</small><b>Small Language Models are the Future of Agentic AI</b><small>NVIDIA Research and Georgia Tech · latest version, 22 Sep 2026</small></span><span aria-hidden="true">→</span></a><ol class="agenda"><li><a href="#paper"><span>1.1</span>The paper in one line</a></li><li><a href="#basics"><span>1.2</span>One request, five model calls</a></li><li><a href="#claim"><span>1.3</span>The claim: small models by default</a></li><li><a href="#reasons"><span>1.4</span>The seven reasons</a></li><li><a href="#models"><span>1.5</span>The small models it cites</a></li><li><a href="#critics"><span>1.6</span>Three objections and the answers</a></li><li><a href="#recipe"><span>1.7</span>The six-step method</a></li><li><a href="#evidence"><span>1.8</span>Their evidence: three estimates</a></li><li><a href="#verdict"><span>1.9</span>My view: the future, if used well</a></li><li><a href="#latest"><span>1.10</span>Latest version and the research around it</a></li><li><a href="#trend"><span>1.11</span>Industry is moving the same way</a></li></ol></div>
-        <div class="ticket p2"><a class="tk-head" href="#project"><span class="dot">2</span><span><small>Part 2 · about 45 min</small><b>RFP Automation, and the SDK under it</b><small>In production · proposals in 2 weeks instead of 4</small></span><span aria-hidden="true">→</span></a><ol class="agenda"><li><a href="#project"><span>2.1</span>What it does, and the results</a></li><li><a href="#why"><span>2.2</span>Why it exists</a></li><li><a href="#journey"><span>2.3</span>One RFP, from upload to draft</a></li><li><a href="#run"><span>2.4</span>Use the app, start to finish</a></li><li><a href="#agents"><span>2.5</span>How the agents fit together</a></li><li><a href="#bids"><span>2.6</span>Past bids, filed by business unit</a></li><li><a href="#azure"><span>2.7</span>The Azure architecture</a></li><li><a href="#evals"><span>2.8</span>How we check the quality</a></li><li><a href="#uptime"><span>2.9</span>How it stays up under load</a></li><li><a href="#sdk"><span>2.10</span>The guard and tracing SDK</a></li><li><a href="#results"><span>2.11</span>My part, and what changed</a></li></ol></div>
+        <div class="ticket p2"><a class="tk-head" href="#project"><span class="dot">2</span><span><small>Part 2 · about 45 min</small><b>RFP Automation, and the SDK under it</b><small>In production · proposals in 2 weeks instead of 4</small></span><span aria-hidden="true">→</span></a><ol class="agenda"><li><a href="#project"><span>2.1</span>What it does, and the results</a></li><li><a href="#why"><span>2.2</span>Why it exists</a></li><li><a href="#journey"><span>2.3</span>One RFP, from upload to draft</a></li><li><a href="#run"><span>2.4</span>Use the app, start to finish</a></li><li><a href="#agents"><span>2.5</span>How the agents fit together</a></li><li><a href="#bids"><span>2.6</span>Past bids, filed by business unit</a></li><li><a href="#azure"><span>2.7</span>The Azure architecture</a></li><li><a href="#evals"><span>2.8</span>How we check the quality</a></li><li><a href="#uptime"><span>2.9</span>How it stays up under load</a></li><li><a href="#sdk"><span>2.10</span>The guard and tracing SDK</a></li><li><a href="#results"><span>2.11</span>Results, and what I learned</a></li></ol></div>
       </div>
     </div>
     <div class="stage" data-stage="hero" aria-hidden="true"></div>
@@ -1222,7 +1241,7 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
 <!-- PART 1 OPENER -->
 <section id="paper" class="band inter p1">
   <div class="wrap">
-    <div class="stn"><i></i>Part 1 · The paper</div>
+    <div class="stn"><i></i><span class="sno">1.1</span>Part 1 · The paper</div>
     <div class="head"><div>
     <h2>Most of what an agent asks a model is a small job.</h2>
     <p class="lede">The paper's point is simple: send those small jobs to small models tuned for them, and keep the big model for the few calls that really need it. The rest of Part 1 covers their argument, their six-step method, and where I think the evidence is weak.</p>
@@ -1235,12 +1254,14 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
     </div>
     <p class="note" style="margin-top:14px">Claims taken from the paper carry a small <span class="pc-i" aria-hidden="true" style="opacity:1">i</span>. Point at the <i>i</i> to see the paragraph a claim comes from; click it to open the paper at that page, with the paragraph marked. The PDF is the paper's latest version (v3, 22 September 2026), shared under CC BY 4.0.</p>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><span></span><a class="pg-next" href="#basics"><small>Next · 1.2</small><b>One request, five model calls</b></a></nav></div>
 </section>
 
 <!-- BASICS -->
 <section id="basics" class="band p1">
   <div class="wrap">
-    <div class="stn"><i></i>Background</div>
+    <div class="stn"><i></i><span class="sno">1.2</span>Background</div>
     <div class="head"><div>
     <h2>One request, five model calls</h2>
     <p class="lede">Take a simple request: "Book me a cab to the airport for my 7 AM flight." An agent breaks it into five steps. Switch the routing to see how many of them really need a large model.</p>
@@ -1280,12 +1301,14 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
       </div>
     </div>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#paper"><small>Previous · 1.1</small><b>The paper in one line</b></a><a class="pg-next" href="#claim"><small>Next · 1.3</small><b>The claim: small models by default</b></a></nav></div>
 </section>
 
 <!-- CLAIM -->
 <section id="claim" class="band p1">
   <div class="wrap">
-    <div class="stn"><i></i>The claim</div>
+    <div class="stn"><i></i><span class="sno">1.3</span>The claim</div>
     <div class="head"><div>
     <h2>The claim: use small models by default</h2>
     <p class="lede">The authors make three claims about small models. If all three hold, they say, small models should do most of the work inside agents.</p>
@@ -1310,12 +1333,14 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
       </div>
     </div>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#basics"><small>Previous · 1.2</small><b>One request, five model calls</b></a><a class="pg-next" href="#reasons"><small>Next · 1.4</small><b>The seven reasons</b></a></nav></div>
 </section>
 
 <!-- REASONS -->
 <section id="reasons" class="band p1">
   <div class="wrap">
-    <div class="stn"><i></i>The arguments</div>
+    <div class="stn"><i></i><span class="sno">1.4</span>The arguments</div>
     <div class="head"><div>
     <h2>The seven reasons they give</h2>
     <p class="lede">The paper numbers them A1 to A7. I group them into four, which is easier to remember and easier to say out loud. Tap a group to focus on it.</p>
@@ -1335,12 +1360,14 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
       </div>
     </div>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#claim"><small>Previous · 1.3</small><b>The claim: small models by default</b></a><a class="pg-next" href="#models"><small>Next · 1.5</small><b>The small models it cites</b></a></nav></div>
 </section>
 
 <!-- MODELS -->
 <section id="models" class="band p1">
   <div class="wrap">
-    <div class="stn"><i></i>The evidence they cite</div>
+    <div class="stn"><i></i><span class="sno">1.5</span>The evidence they cite</div>
     <div class="head"><div>
     <h2>The small models the paper points to</h2>
     <p class="lede">Each row shows a small model (red) and the bigger model it matched or beat on a benchmark (grey). The scale is logarithmic, so each grid line is about three times bigger than the last. Tap a row for the detail.</p>
@@ -1351,12 +1378,14 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
       <p class="note">Also cited without a size to compare: Nemotron-H (2 to 9B) matched dense 30B models at about a tenth of the compute; DeepSeek-R1-Distill 7B beat mid-2024 Claude 3.5 Sonnet and GPT-4o on reasoning; xLAM-2-8B topped tool calling, ahead of GPT-4o and Claude 3.5. Most of these are benchmark results, not agent results: benchmarks are short and clean, agent work is long and messy.</p>
     </div>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#reasons"><small>Previous · 1.4</small><b>The seven reasons</b></a><a class="pg-next" href="#critics"><small>Next · 1.6</small><b>Three objections and the answers</b></a></nav></div>
 </section>
 
 <!-- CRITICS -->
 <section id="critics" class="band p1">
   <div class="wrap">
-    <div class="stn"><i></i>Pushback</div>
+    <div class="stn"><i></i><span class="sno">1.6</span>Pushback</div>
     <div class="head"><div>
     <h2>Three objections, and how the authors answer</h2>
     <p class="lede">The paper raises these itself. The second one is the one I'd push hardest on.</p>
@@ -1370,12 +1399,14 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
       <div class="tint"><h4>Little press</h4>Far less marketing. Like electric cars around 2015: fine for daily trips, but stations, habits and adverts pointed the other way.</div>
     </div>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#models"><small>Previous · 1.5</small><b>The small models it cites</b></a><a class="pg-next" href="#recipe"><small>Next · 1.7</small><b>The six-step method</b></a></nav></div>
 </section>
 
 <!-- RECIPE -->
 <section id="recipe" class="band p1">
   <div class="wrap">
-    <div class="stn"><i></i>The method</div>
+    <div class="stn"><i></i><span class="sno">1.7</span>The method</div>
     <div class="head"><div>
     <h2>Their six-step method</h2>
     <p class="lede">This is the part to know well. It runs as a loop: after step 6 you go back to step 2 with fresh data. Tap a step or press play. The expense-claims example is made up.</p>
@@ -1386,12 +1417,14 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
     </div>
     <p class="note">The expense-claims agent is a made-up example to explain the steps. Before switching any job: test the tuned model on held-out real calls against the big model and finance's final answers, and switch only when it matches.</p>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#critics"><small>Previous · 1.6</small><b>Three objections and the answers</b></a><a class="pg-next" href="#evidence"><small>Next · 1.8</small><b>Their evidence: three estimates</b></a></nav></div>
 </section>
 
 <!-- EVIDENCE -->
 <section id="evidence" class="band p1">
   <div class="wrap">
-    <div class="stn"><i></i>Does it hold up?</div>
+    <div class="stn"><i></i><span class="sno">1.8</span>Does it hold up?</div>
     <div class="head"><div>
     <h2>Their evidence: three estimates</h2>
     <p class="lede">The authors looked at three open-source agents and guessed what share of each one's model calls a tuned small model could handle. They don't say how they got the numbers.</p>
@@ -1426,12 +1459,14 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
       </div>
     </div>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#recipe"><small>Previous · 1.7</small><b>The six-step method</b></a><a class="pg-next" href="#verdict"><small>Next · 1.9</small><b>My view: the future, if used well</b></a></nav></div>
 </section>
 
 <!-- VERDICT -->
 <section id="verdict" class="band p1">
   <div class="wrap">
-    <div class="stn"><i></i>My view</div>
+    <div class="stn"><i></i><span class="sno">1.9</span>My view</div>
     <div class="head"><div>
     <h2>Small models can be the future, if they're used well</h2>
     <p class="lede">I agree with the paper's direction. The paper itself has no experiments, but other published work backs the main pieces of its plan. The catch is the word "well": a router, a checker and a test set for each job.</p>
@@ -1442,12 +1477,14 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
     </div>
     <details><summary>Where the paper is still thin</summary><div><ul><li>No experiments of its own. The 40 to 70% figures are guesses.</li><li>Cost maths leaves out routers, retries, fallbacks, testing and running many models.</li><li>Little on failure: a confidently wrong small model needs a checker.</li><li>Ten specialists means ten things to retrain, version and watch.</li><li>Keeping logs to train on is a policy question in regulated work.</li><li>"Small" keeps moving: a 30B MoE using 3B per step is cheap per token but needs memory for all 30B.</li><li>"Agents break work into simple steps" assumes someone broke it down well.</li></ul></div></details>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#evidence"><small>Previous · 1.8</small><b>Their evidence: three estimates</b></a><a class="pg-next" href="#latest"><small>Next · 1.10</small><b>Latest version and the research around it</b></a></nav></div>
 </section>
 
 <!-- TALK -->
 <section id="latest" class="band p1">
 <div class="wrap">
-  <div class="stn"><i></i>What has happened since</div>
+  <div class="stn"><i></i><span class="sno">1.10</span>What has happened since</div>
   <h2>The latest version of the paper, and the research around it</h2>
   <p class="lede">This page follows the paper&#x27;s latest version, posted on 22 September 2026. Around it: six papers that test or build on the same idea, each dated by when it appeared on arXiv.</p>
   <ol class="tl tl-lead">
@@ -1464,10 +1501,12 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
   </ol>
   <p class="note">Figures are the authors' own claims; most are single benchmarks, not agents in production.</p>
 </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#verdict"><small>Previous · 1.9</small><b>My view: the future, if used well</b></a><a class="pg-next" href="#trend"><small>Next · 1.11</small><b>Industry is moving the same way</b></a></nav></div>
 </section>
 <section id="trend" class="band p1">
 <div class="wrap">
-  <div class="stn"><i></i>Industry trend</div>
+  <div class="stn"><i></i><span class="sno">1.11</span>Industry trend</div>
   <h2>Industry is moving the same way</h2>
   <p class="lede">Beyond research papers: what analysts, consultancies and model makers have said or launched on small models. NTT DATA is the clearest example, selling its parent NTT's one-GPU model, tsuzumi 2.</p>
   <ol class="tl tl-ind">
@@ -1482,13 +1521,15 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
   </ol>
   <p class="note">Claims about model quality are the companies' own.</p>
 </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#latest"><small>Previous · 1.10</small><b>Latest version and the research around it</b></a><a class="pg-next" href="#project"><small>Next · 2.1</small><b>What it does, and the results</b></a></nav></div>
 </section>
 
 
 <!-- PART 2 OPENER -->
 <section id="project" class="band inter p2">
   <div class="wrap">
-    <div class="stn"><i></i>Part 2 · The project</div>
+    <div class="stn"><i></i><span class="sno">2.1</span>Part 2 · The project</div>
     <div class="head"><div>
     <h2>RFP Automation drafts a proposal from past bids</h2>
     <p class="lede">You upload the files of a new RFP. The system reads them, writes a summary, and drafts five sections from the company's earlier bids: cover letter, executive summary, scope of work, execution plan and key-personnel CVs. People then review and finish each one.</p>
@@ -1501,12 +1542,14 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
     </div>
     
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#trend"><small>Previous · 1.11</small><b>Industry is moving the same way</b></a><a class="pg-next" href="#why"><small>Next · 2.2</small><b>Why it exists</b></a></nav></div>
 </section>
 
 <section id="why" class="band p2">
   <div class="wrap grid g2" style="align-items:start">
     <div class="panel">
-      <div class="stn"><i></i>Why it exists</div>
+      <div class="stn"><i></i><span class="sno">2.2</span>Why it exists</div>
       <h3>Every bid rewrote answers the company had already written</h3>
       <p>A big RFP is often a hundred-plus pages of requirements, forms and scoring rules, with a deadline. The team dug through old proposals, copied pieces, rewrote them for this client and waited on experts to sign off: about four weeks per proposal.</p>
       <p style="margin:0">Most of that time was searching and first drafts, not the thinking that wins bids. The system does the searching and the drafts; people keep the judgement.</p>
@@ -1516,13 +1559,15 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
       <ul><li>Cut four weeks to two.</li><li>Draft the five main sections from past bids.</li><li>Take any file the client sends: PDF, Word, Excel, text.</li><li>Stay up with many users at once.</li><li>Keep each client's data apart and trace every request.</li><li>Leave people in charge: review, feedback, teammates.</li></ul>
     </div>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#project"><small>Previous · 2.1</small><b>What it does, and the results</b></a><a class="pg-next" href="#journey"><small>Next · 2.3</small><b>One RFP, from upload to draft</b></a></nav></div>
 </section>
 
 <!-- JOURNEY -->
 <section id="journey" class="band p2">
   <div class="wrap jgrid">
     <div class="jleft">
-      <div class="stn"><i></i>In plain words</div>
+      <div class="stn"><i></i><span class="sno">2.3</span>In plain words</div>
       <h2>One RFP, from upload to draft</h2>
       <p class="lede">Eleven steps. As you scroll, the picture on the right follows the file, one scene per step, with the track along the bottom showing where it is.</p>
     <ol class="line panel" id="jline">
@@ -1541,12 +1586,14 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
     </div>
     <div class="jright"><div class="stage" data-stage="journey" aria-hidden="true"></div></div>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#why"><small>Previous · 2.2</small><b>Why it exists</b></a><a class="pg-next" href="#run"><small>Next · 2.4</small><b>Use the app, start to finish</b></a></nav></div>
 </section>
 
 <!-- LIVE RUN -->
 <section id="run" class="band p2">
   <div class="wrap">
-    <div class="stn"><i></i>Try it</div>
+    <div class="stn"><i></i><span class="sno">2.4</span>Try it</div>
     <h2>Use the app, start to finish</h2>
     <p class="lede">A working mock of the RFP app. Upload files, watch the summary appear and the five sections write themselves, give feedback, pull in a colleague, then do a final edit and download the proposal. Switch to <b>Load past bids</b> to run the ingestion pipeline, the one-off job that fills the search index every few months.</p>
     <div class="lg" id="app-lg"><div class="card simwin" id="rfpApp">
@@ -1610,12 +1657,14 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
   <li><b>Mocked here:</b> the text is a made-up sample, the timings are sped up, and nothing leaves your browser.</li></ul></div></details>
 </div>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#journey"><small>Previous · 2.3</small><b>One RFP, from upload to draft</b></a><a class="pg-next" href="#agents"><small>Next · 2.5</small><b>How the agents fit together</b></a></nav></div>
 </section>
 
 <!-- AGENTS -->
 <section id="agents" class="band p2">
   <div class="wrap">
-    <div class="stn"><i></i>Agentic architecture</div>
+    <div class="stn"><i></i><span class="sno">2.5</span>Agentic architecture</div>
     <h2>How the agents fit together</h2>
     <p class="lede">One coordinator and a fixed set of specialists. Each specialist writes one section with its own search and its own prompt, and people review every draft. Press play to follow one proposal.</p>
     <div class="panel">
@@ -1635,12 +1684,14 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
       <tr><td>People</td><td>The draft</td><td>Section chat, @mentions</td><td>Feedback, then a final section</td></tr>
     </tbody></table></div></details>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#run"><small>Previous · 2.4</small><b>Use the app, start to finish</b></a><a class="pg-next" href="#bids"><small>Next · 2.6</small><b>Past bids, filed by business unit</b></a></nav></div>
 </section>
 
 <!-- PAST BIDS -->
 <section id="bids" class="band p2">
   <div class="wrap">
-    <div class="stn"><i></i>Historical data</div>
+    <div class="stn"><i></i><span class="sno">2.6</span>Historical data</div>
     <div class="head"><div>
     <h2>Past bids go in as pairs, filed by business unit</h2>
     <p class="lede">Each past bid is stored as two files, the RFP and our response, and tagged with its business unit (GBU). A search then only opens the right drawer.</p>
@@ -1676,12 +1727,14 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
       <p class="note">How the pair earns its keep: match the new need against RFP halves, then pull the response half of the same bid as evidence. A GBU with few past bids gives thin results.</p></div>
     </div>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#agents"><small>Previous · 2.5</small><b>How the agents fit together</b></a><a class="pg-next" href="#azure"><small>Next · 2.7</small><b>The Azure architecture</b></a></nav></div>
 </section>
 
 <!-- AZURE -->
 <section id="azure" class="band p2">
   <div class="wrap">
-    <div class="stn"><i></i>Azure architecture</div>
+    <div class="stn"><i></i><span class="sno">2.7</span>Azure architecture</div>
     <h2>The Azure setup, layer by layer</h2>
     <p class="lede">Three views of the same system, each behind its own button: end to end, high level and low level. Open one, pick a flow and press play to follow it step by step. Then the same setup as six layers, browser at the top and models at the bottom.</p>
     <p class="note">Azure services use Microsoft's official Azure architecture icons. Parts that aren't Azure services (the bid team, my SDK, the code inside the API and workers) keep simple drawn icons.</p>
@@ -1709,12 +1762,14 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
       </div>
     </div>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#bids"><small>Previous · 2.6</small><b>Past bids, filed by business unit</b></a><a class="pg-next" href="#evals"><small>Next · 2.8</small><b>How we check the quality</b></a></nav></div>
 </section>
 
 <!-- EVALS -->
 <section id="evals" class="band p2">
   <div class="wrap">
-    <div class="stn"><i></i>Evaluation</div>
+    <div class="stn"><i></i><span class="sno">2.8</span>Evaluation</div>
     <div class="head"><div>
     <h2>How we check the quality</h2>
     <p class="lede">Four checks, each run at a different time: when a past bid is loaded, when search changes, on every draft, and every few weeks.</p>
@@ -1735,12 +1790,14 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
       <p class="note">When a drift line moves: load newer past bids for that GBU, retune the section's query, refresh the golden set.</p>
     </div>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#azure"><small>Previous · 2.7</small><b>The Azure architecture</b></a><a class="pg-next" href="#uptime"><small>Next · 2.9</small><b>How it stays up under load</b></a></nav></div>
 </section>
 
 <!-- UPTIME -->
 <section id="uptime" class="band p2">
   <div class="wrap">
-    <div class="stn"><i></i>Reliability</div>
+    <div class="stn"><i></i><span class="sno">2.9</span>Reliability</div>
     <div class="head"><div>
     <h2>How it stays up under load</h2>
     <p class="lede">Retries happen in two separate places, so one failure never turns into a flood of repeat calls. Connections are capped and reused.</p>
@@ -1767,12 +1824,14 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
       </div>
     </div>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#evals"><small>Previous · 2.8</small><b>How we check the quality</b></a><a class="pg-next" href="#sdk"><small>Next · 2.10</small><b>The guard and tracing SDK</b></a></nav></div>
 </section>
 
 <!-- SDK -->
 <section id="sdk" class="band p2">
   <div class="wrap">
-    <div class="stn"><i></i>Built by me</div>
+    <div class="stn"><i></i><span class="sno">2.10</span>Built by me</div>
     <div class="head"><div>
     <h2>The guard and tracing SDK I built</h2>
     <p class="lede">One Python package that adds safety checks, tracing and cost tracking to any AI app. A team wraps its model call in one line and sets the rest in config.</p>
@@ -1802,6 +1861,8 @@ section = runner.guarded(GenerationService.generate,
       <div class="tint"><h4>How</h4>One entry point, <code>runner.guarded()</code>. Every check follows the same steps; checks report, policy decides. MLflow inside a private network. Every check wrapped.</div>
     </div>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#uptime"><small>Previous · 2.9</small><b>How it stays up under load</b></a><a class="pg-next" href="#results"><small>Next · 2.11</small><b>Results, and what I learned</b></a></nav></div>
 </section>
 
 
@@ -1809,8 +1870,8 @@ section = runner.guarded(GenerationService.generate,
 <!-- RESULTS -->
 <section id="results" class="band p2">
   <div class="wrap">
-    <div class="stn"><i></i>Ownership and results</div>
-    <h2>My part, and what changed</h2>
+    <div class="stn"><i></i><span class="sno">2.11</span>Results</div>
+    <h2>Results, and what I learned</h2>
     <div>
       <div>
         <div class="kpis" style="margin-top:0"><div><div class="big">50%</div><small>less time per proposal</small></div><div><div class="big">~$1M</div><small>first scope</small></div><div><div class="big">$5M+</div><small>pipeline forecast, not booked</small></div></div>
@@ -1821,6 +1882,8 @@ section = runner.guarded(GenerationService.generate,
       </div>
     </div>
   </div>
+
+  <div class="wrap pager-wrap"><nav class="pager" aria-label="Previous and next section"><a class="pg-prev" href="#sdk"><small>Previous · 2.10</small><b>The guard and tracing SDK</b></a><span></span></nav></div>
 </section>
 
 <!-- QA -->

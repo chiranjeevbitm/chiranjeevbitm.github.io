@@ -47,6 +47,10 @@ one screen, the six-layer stack, evaluation, reliability and the guard and
 tracing SDK. At the end, a deck of cards behind a "Learn with cards" button,
 a glossary and practice questions.
 
+**Themes and navigation.** A theme menu in the header switches between Claude (cream and terracotta with serif headings), Warm light and Dark; the 3D scenes follow the theme. Every section carries its agenda number (1.1 to 2.11), ends with previous and next links, and can be folded to its heading.
+
+**3D.** Scenes render with filmic tone mapping, a studio environment for reflections, physical materials and soft shadows.
+
 **Links open on the page.** Links to papers and websites open in a large
 window over the page, with a close button and a "New tab" button. arXiv
 abstract pages can't be shown inside other pages, so those open the paper's
