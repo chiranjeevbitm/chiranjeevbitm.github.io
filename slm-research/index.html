@@ -1862,15 +1862,22 @@ if (DIAG) {
   try { const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info'); dg.dataset.gpu = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); } catch (e) { dg.dataset.gpu = '?'; }
 }
 const T = THREE, V3 = T.Vector3, PI = Math.PI;
-const RED = 0xe6261f, BLUE = 0x0a5cff, AMBER = 0xffb400, GREEN = 0x00a05a, INK = 0x1c222b, STEEL = 0x3b4552, WHITE = 0xffffff, PAPER = 0xf9fafb, SILVER = 0xc9d1db, LINE = 0xb9c2cd;
+/* colour management: every hex colour here is sRGB, so convert it to linear; the renderer outputs sRGB through filmic tone mapping */
+{ const sh = T.Color.prototype.setHex, ss = T.Color.prototype.setStyle;
+  T.Color.prototype.setHex = function (h) { sh.call(this, h); return this.convertSRGBToLinear(); };
+  T.Color.prototype.setStyle = function (v) { ss.call(this, v); return this.convertSRGBToLinear(); }; }
+renderer.outputEncoding = T.sRGBEncoding;
+renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = .9;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+let RED = 0xe5484d, BLUE = 0x3b6cf6, AMBER = 0xf2a93b, GREEN = 0x1f9d63, INK = 0x222a36, STEEL = 0x4a5566, WHITE = 0xffffff, PAPER = 0xfbfbfa, SILVER = 0xcfd5dd, LINE = 0xc3cad3;
 
 /* ---------- helpers ---------- */
-const mat = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: o.r ?? .5, metalness: o.m ?? .05, emissive: o.e ?? 0, emissiveIntensity: o.ei ?? 1, transparent: !!o.t, opacity: o.o ?? 1, envMapIntensity: o.env ?? .45 });
+const mat = (c, o = {}) => { const ro = o.r ?? .5, me = o.m ?? .05; return new T.MeshPhysicalMaterial({ color: c, roughness: ro, metalness: me, emissive: o.e ?? 0, emissiveIntensity: o.ei ?? 1, transparent: !!o.t, opacity: o.o ?? 1, envMapIntensity: (o.env ?? .45) * 1.25, clearcoat: o.cc ?? (me < .5 && ro < .8 ? .3 : 0), clearcoatRoughness: .32, sheen: 0 }); };
 const at = (o, x = 0, y = 0, z = 0) => { o.position.set(x, y, z); return o; };
 const box = (w, h, d, m) => new T.Mesh(new T.BoxGeometry(w, h, d), m);
 const cyl = (a, b, h, m, s = 32) => new T.Mesh(new T.CylinderGeometry(a, b, h, s), m);
-const sphere = (r, m) => new T.Mesh(new T.SphereGeometry(r, 24, 16), m);
-const tor = (r, t, m, arc = PI * 2) => new T.Mesh(new T.TorusGeometry(r, t, 12, 64, arc), m);
+const sphere = (r, m) => new T.Mesh(new T.SphereGeometry(r, 40, 28), m);
+const tor = (r, t, m, arc = PI * 2) => new T.Mesh(new T.TorusGeometry(r, t, 16, 96, arc), m);
 function rr(w, h, r) {
   const s = new T.Shape(), x = -w / 2, y = -h / 2; r = Math.max(.001, Math.min(r, w / 2, h / 2));
   s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r);
@@ -1879,7 +1886,7 @@ function rr(w, h, r) {
 }
 function rbox(w, h, d, r, m) {
   const b = Math.min(r * .6, d * .3);
-  const g = new T.ExtrudeGeometry(rr(w - 2 * b, h - 2 * b, r - b), { depth: Math.max(.001, d - 2 * b), bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 8 });
+  const g = new T.ExtrudeGeometry(rr(w - 2 * b, h - 2 * b, r - b), { depth: Math.max(.001, d - 2 * b), bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 4, curveSegments: 12 });
   g.translate(0, 0, -(d - 2 * b) / 2);
   return new T.Mesh(g, m);
 }
@@ -1890,14 +1897,14 @@ const ease = k => k < .5 ? 2 * k * k : 1 - ((-2 * k + 2) ** 2) / 2;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const damp = (c, t, r, dt) => t + (c - t) * Math.exp(-r * dt);
 
-const shTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(10,20,40,.32)'); g.addColorStop(1, 'rgba(10,20,40,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new T.CanvasTexture(c); })();
-const shadow = (w, d) => { const m = new T.Mesh(new T.PlaneGeometry(w, d), new T.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false })); m.rotation.x = -PI / 2; m.position.y = .004; return m; };
+const shTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(10,20,40,.32)'); g.addColorStop(1, 'rgba(10,20,40,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); const tx = new T.CanvasTexture(c); tx.encoding = T.sRGBEncoding; return tx; })();
+const shadow = (w, d) => { const m = new T.Mesh(new T.PlaneGeometry(w, d), new T.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false, toneMapped: false })); m.rotation.x = -PI / 2; m.position.y = .004; return m; };
 
 function pill(x, w, h) { const r = h / 2; x.beginPath(); x.moveTo(r, 0); x.lineTo(w - r, 0); x.arc(w - r, r, r, -PI / 2, PI / 2); x.lineTo(r, h); x.arc(r, r, r, PI / 2, PI * 1.5); x.closePath(); }
 /* a crisp text tag that always faces the camera */
 function label(text, o = {}) {
   const c = document.createElement('canvas'), x = c.getContext('2d');
-  const sp = new T.Sprite(new T.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false }));
+  const sp = new T.Sprite(new T.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false }));
   REG.push(sp);
   sp.renderOrder = 10;
   sp.setText = (t, fg) => {
@@ -1908,7 +1915,7 @@ function label(text, o = {}) {
     if (o.border !== null) { x.lineWidth = 3; x.strokeStyle = o.border || 'rgba(16,19,24,.10)'; x.stroke(); }
     x.fillStyle = fg || o.fg || '#14181f'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, w / 2, h / 2 + 2);
     if (sp.material.map) sp.material.map.dispose();
-    const tex = new T.CanvasTexture(c); tex.minFilter = T.LinearFilter; tex.generateMipmaps = false;
+    const tex = new T.CanvasTexture(c); tex.minFilter = T.LinearFilter; tex.generateMipmaps = false; tex.encoding = T.sRGBEncoding; tex.anisotropy = 4;
     sp.material.map = tex; sp.material.needsUpdate = true;
     const H = o.h || .3; sp.userData.base = [H * w / h, H]; sp.scale.set(H * w / h, H, 1);
   };
@@ -2550,15 +2557,17 @@ defs.sdk = S => {
   } };
 };
 
-/* ---------- studio light: a soft gradient room for gentle reflections ---------- */
+/* ---------- studio light: a grey room with softbox panels, for clean reflections (after three.js RoomEnvironment, MIT) ---------- */
 let ENV = null;
 try {
-  const pm = new T.PMREMGenerator(renderer), es = new T.Scene(), g = new T.SphereGeometry(10, 32, 16), pos = g.attributes.position, cols = [];
-  const lo = new T.Color(0x9aa6b5), hi = new T.Color(0xffffff), c = new T.Color();
-  for (let i = 0; i < pos.count; i++) { const k = (pos.getY(i) / 10 + 1) / 2; c.copy(lo).lerp(hi, k); cols.push(c.r, c.g, c.b); }
-  g.setAttribute('color', new T.Float32BufferAttribute(cols, 3));
-  es.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
-  const panel = new T.Mesh(new T.PlaneGeometry(7, 3), new T.MeshBasicMaterial({ color: 0xffffff, side: T.DoubleSide })); panel.position.set(2, 7, 5); panel.lookAt(0, 0, 0); es.add(panel);
+  const pm = new T.PMREMGenerator(renderer), es = new T.Scene(), bx = new T.BoxGeometry();
+  const roomM = new T.MeshStandardMaterial({ side: T.BackSide, color: 0x9da3ab, roughness: 1 }), boxM = new T.MeshStandardMaterial({ color: 0xb8bec6, roughness: 1 });
+  const pl = new T.PointLight(0xffffff, 5, 28, 2); pl.position.set(.418, 16.199, .3); es.add(pl);
+  const room = new T.Mesh(bx, roomM); room.position.set(-.757, 13.219, .717); room.scale.set(31.713, 28.305, 28.591); es.add(room);
+  [[-10.906, 2.009, 1.846, -.521, 2.181, 1.243, .9], [-5.607, -.754, -.758, .4, .7, .8, 0], [6.167, .857, 7.803, -.6, 1.7, .5, 0], [-2.017, .018, 6.124, 0, 3.1, 1.5, 1.1], [-2.6, 1.6, -5.4, 0, 1.4, 1.4, 0]].forEach(([x, y, z, ry, sx, sy, sz]) => { const m = new T.Mesh(bx, boxM); m.position.set(x, y, z); m.rotation.y = ry; m.scale.set(sx || 2.5, sy, sz || 2); es.add(m); });
+  const soft = (k, x, y, z, sx, sy, sz) => { const m = new T.MeshBasicMaterial(); m.color.setScalar(k); const o = new T.Mesh(bx, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); es.add(o); };
+  soft(50, -16.116, 14.37, 8.208, .1, 2.428, 2.739); soft(50, -16.109, 18.021, -8.207, .1, 2.425, 2.751); soft(17, 14.904, 12.198, -1.832, .15, 4.265, 6.331);
+  soft(43, -.462, 8.89, 14.52, 4.38, 5.441, .088); soft(20, 3.235, 11.486, -12.541, 2.5, 2, .1); soft(100, 0, 20, 0, 1, .1, 1);
   ENV = pm.fromScene(es, .04).texture; pm.dispose();
 } catch (e) { ENV = null; }
 /* ---------- stage manager ---------- */
@@ -2566,14 +2575,20 @@ const stages = [...document.querySelectorAll('.stage[data-stage]')].map(el => ({
 function build(st) {
   const scene = new T.Scene(), turn = new T.Group(), root = new T.Group(); scene.add(turn); turn.add(root);
   if (ENV) scene.environment = ENV;
-  scene.add(new T.HemisphereLight(0xffffff, 0x9aa6b5, ENV ? .8 : .95));
-  const d = new T.DirectionalLight(0xfff7ef, .8); d.position.set(4, 7, 5); scene.add(d);
-  const f = new T.DirectionalLight(0xffffff, .3); f.position.set(-5, 2, -3); scene.add(f);
-  const rim = new T.DirectionalLight(0xbcd0ff, .55); rim.position.set(1, 1.2, -7); scene.add(rim);
+  scene.add(new T.HemisphereLight(0xffffff, 0xb9c2cf, ENV ? .18 : .9));
+  const d = new T.DirectionalLight(0xfff4e8, ENV ? .85 : .9); d.position.set(2.5, 10, 3.5); d.castShadow = true;
+  d.shadow.mapSize.set(512, 512); d.shadow.bias = -.0004; d.shadow.normalBias = .025;
+  Object.assign(d.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: .5, far: 30 }); scene.add(d, d.target);
+  const f = new T.DirectionalLight(0xffffff, .22); f.position.set(-5, 2.5, -2); scene.add(f);
+  const rim = new T.DirectionalLight(0xc9d8ff, .45); rim.position.set(1, 1.6, -7); scene.add(rim);
+  const floor = new T.Mesh(new T.PlaneGeometry(40, 40), new T.ShadowMaterial({ opacity: .16 })); floor.rotation.x = -PI / 2; floor.position.y = .002; floor.receiveShadow = true; scene.add(floor);
   const cam = new T.PerspectiveCamera(30, 1.5, .1, 100);
   REG = [];
   const s = defs[st.name]({ scene, root, cam });
   st.s = { scene, root, turn, cam, labels: REG, dir: new V3(...s.pos).sub(new V3(...s.look)).normalize(), ...s };
+  /* the key light follows the scene; solid objects cast and take soft shadows */
+  d.target.position.set(s.look[0], 0, s.look[2]); d.position.set(s.look[0] + 2.5, 10, s.look[2] + 3.5);
+  root.traverse(o => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial && !o.material.transparent) { o.castShadow = true; o.receiveShadow = true; } });
   live[st.name] = st.s;
 }
 /* drag a stage sideways to turn its scene */
