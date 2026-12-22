@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var t;try{t=localStorage.getItem("slm-theme")}catch(e){}if(!/^(claude|warm|dark)$/.test(t||""))t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"claude";document.documentElement.setAttribute("data-theme",t)})();</script>
 <title>SLM research</title>
 <meta name="claude:search" content="An interactive 3D prep page for a 90-minute interview round, laid out as a metro route: Part 1 explains NVIDIA's position paper on small language models for AI agents, Part 2 walks through an RFP automation system on Azure. Small 3D objects sit beside each section and act out its content (a GPU rack against small chips, a balance scale, a filing cabinet, a shield), with simulators, charts, a layered architecture stack and a practice question deck. Also known as a study guide, talk track or scrollytelling explainer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -698,6 +699,33 @@
 --redT:light-dark(#d01e17,#ff6b64);--blueT:light-dark(#0a55eb,#7eaaff);
 --acc:var(--red);--accT:var(--redT);--ease:cubic-bezier(.2,.8,.2,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* ---------- themes: Claude, Warm light, Dark ---------- */
+@font-face{font-family:"Fraunces";src:url("../assets/fonts/fraunces-latin-full-normal.woff2") format("woff2");font-weight:300 900;font-display:swap}
+:root[data-theme=claude],:root[data-theme=warm]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=claude]{--bg:#faf9f5;--card:#ffffff;--ink:#1f1e1c;--mute:#6b675e;--tint:#f3f1ea;--tint2:#ebe8de;--rule:#e5e1d6;
+ --red:#d97757;--redT:#b25230;--blue:#4f7fbf;--blueT:#2f5f9b;--amber:#e0a458;--green:#5f8a45}
+:root[data-theme=warm]{--bg:#fbf7f1;--card:#fffdf9;--ink:#231d17;--mute:#6f6457;--tint:#f6efe5;--tint2:#eee4d6;--rule:#e8ddcd;
+ --red:#e0533a;--redT:#c23a20;--blue:#2f63d6;--blueT:#2453bb;--amber:#f0a63a;--green:#2e8b57}
+:root[data-theme=dark]{--bg:#0e1116;--card:#151a21;--tint:#181e27;--tint2:#212935;--rule:#2b3440}
+:root[data-theme=claude] h1,:root[data-theme=claude] h2,:root[data-theme=claude] .ticket b{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.015em;font-variation-settings:"opsz" 96}
+:root[data-theme=claude] h3{font-family:"Fraunces",Georgia,serif;font-weight:600}
+html{transition:background-color .4s}
+body{transition:background-color .4s,color .4s}
+/* theme button and menu */
+.th-btn{display:flex;align-items:center;gap:7px;min-height:36px;height:36px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:450;background:transparent;border:1px solid light-dark(color-mix(in srgb,var(--rule) 80%,transparent),rgba(255,255,255,.12));color:var(--ink);cursor:pointer}
+.th-btn:hover{background:var(--tint)}
+.th-btn .sw,.th-menu .sw{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sw-claude{background:conic-gradient(#d97757 0 50%,#faf9f5 0)}.sw-warm{background:conic-gradient(#e0533a 0 50%,#fbf7f1 0)}.sw-dark{background:conic-gradient(#3b6cf6 0 50%,#0e1116 0)}
+.th-menu{pointer-events:auto;position:absolute;top:70px;right:max(2vw,12px);width:220px;padding:6px;border-radius:16px;background:var(--card);border:1px solid var(--rule);box-shadow:0 24px 60px -24px rgba(10,20,40,.45);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s;z-index:30}
+@media(min-width:1104px){.th-menu{right:calc(50% - 540px)}}
+.th-menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s var(--ease)}
+.th-menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:0 12px;border-radius:10px;background:transparent;border:0;color:var(--ink);font:500 14px/1 Figtree,system-ui,sans-serif;cursor:pointer;text-align:left}
+.th-menu button:hover{background:var(--tint)}
+.th-menu button[aria-checked=true]{background:var(--tint2)}
+.th-menu button[aria-checked=true]::after{content:"";margin-left:auto;width:8px;height:4px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg) translateY(-2px)}
+.th-menu small{display:block;padding:6px 12px 4px;font-size:11.5px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+@media(max-width:760px){.th-btn .t{display:none}.th-btn{padding:0 10px}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -1163,9 +1191,11 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
     <a class="brand" href="#top"><i aria-hidden="true"><b></b><b></b></i><span class="t">SLM research</span></a>
     <nav class="parts" aria-label="Parts"><span class="ind" aria-hidden="true"></span><a href="#paper" data-p="1" style="--c:var(--red)"><span class="d"></span>1<span class="t">&nbsp;· Paper</span></a><a href="#project" data-p="2" style="--c:var(--blue)"><span class="d"></span>2<span class="t">&nbsp;· Project</span></a></nav>
     <div class="crumb" aria-live="polite"><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="crumb">Start</span></div>
+    <button type="button" class="th-btn" id="thBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="thMenu" title="Theme"><i class="sw" id="thSw"></i><span class="t" id="thName">Theme</span></button>
     <button id="menuBtn" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"><b></b><b></b></i><span class="t">Sections</span></button>
     <div id="prog"></div>
   </div>
+  <div class="th-menu" id="thMenu" role="menu" aria-label="Theme"><small>Theme</small><button type="button" role="menuitemradio" data-t="claude"><i class="sw sw-claude"></i>Claude</button><button type="button" role="menuitemradio" data-t="warm"><i class="sw sw-warm"></i>Warm light</button><button type="button" role="menuitemradio" data-t="dark"><i class="sw sw-dark"></i>Dark</button></div>
   <div id="menu" role="dialog" aria-label="All sections">
     <div class="menu-all"><button type="button" id="secAllHide">Collapse all sections</button><button type="button" id="secAllShow">Expand all</button></div>
     <nav id="route" aria-label="Sections"><div class="col"><h4>Part 1 · The paper</h4><a class="r" href="#top" data-n="1">Start</a><a class="r" href="#paper" data-n="2">Paper</a><a class="r" href="#basics" data-n="3">Basics</a><a class="r" href="#claim" data-n="4">Claim</a><a class="r" href="#reasons" data-n="5">Reasons</a><a class="r" href="#models" data-n="6">Models</a><a class="r" href="#critics" data-n="7">Critics</a><a class="r" href="#recipe" data-n="8">Recipe</a><a class="r" href="#evidence" data-n="9">Evidence</a><a class="r" href="#verdict" data-n="10">My take</a><a class="r" href="#latest" data-n="11">Latest</a><a class="r" href="#trend" data-n="12">Industry</a></div><div class="col"><h4>Part 2 · The project</h4><a class="b" href="#project" data-n="1">Project</a><a class="b" href="#journey" data-n="2">Journey</a><a class="b" href="#run" data-n="3">Try the app</a><a class="b" href="#agents" data-n="4">Agents</a><a class="b" href="#bids" data-n="5">Past bids</a><a class="b" href="#azure" data-n="6">Azure</a><a class="b" href="#evals" data-n="7">Evals</a><a class="b" href="#uptime" data-n="8">Uptime</a><a class="b" href="#sdk" data-n="9">SDK</a><a class="b" href="#results" data-n="11">Results</a></div></nav>
@@ -1869,7 +1899,15 @@ const T = THREE, V3 = T.Vector3, PI = Math.PI;
 renderer.outputEncoding = T.sRGBEncoding;
 renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = .9;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
-let RED = 0xe5484d, BLUE = 0x3b6cf6, AMBER = 0xf2a93b, GREEN = 0x1f9d63, INK = 0x222a36, STEEL = 0x4a5566, WHITE = 0xffffff, PAPER = 0xfbfbfa, SILVER = 0xcfd5dd, LINE = 0xc3cad3;
+let RED = 0xe5484d, BLUE = 0x3b6cf6, AMBER = 0xf2a93b, GREEN = 0x1f9d63, INK = 0x222a36, STEEL = 0x4a5566, WHITE = 0xffffff, PAPER = 0xfbfbfa, SILVER = 0xcfd5dd, LINE = 0xc3cad3, PLINTH = 0xe9edf2;
+/* each theme has its own 3D palette */
+const PAL = {
+  claude: { RED: 0xd97757, BLUE: 0x5b84c4, AMBER: 0xe3a857, GREEN: 0x6f9a52, INK: 0x2c2a26, STEEL: 0x5a554d, PAPER: 0xfdfcf8, SILVER: 0xd8d3c7, LINE: 0xcfc9bb, PLINTH: 0xeeebe2, X: .92 },
+  warm: { RED: 0xe0533a, BLUE: 0x3d6fd6, AMBER: 0xf0a63a, GREEN: 0x2e9a62, INK: 0x2b251e, STEEL: 0x5b5148, PAPER: 0xfffcf6, SILVER: 0xdcd3c6, LINE: 0xd5cabb, PLINTH: 0xf0e9de, X: .92 },
+  dark: { RED: 0xe5484d, BLUE: 0x3b6cf6, AMBER: 0xf2a93b, GREEN: 0x1f9d63, INK: 0x222a36, STEEL: 0x4a5566, PAPER: 0xfbfbfa, SILVER: 0xcfd5dd, LINE: 0xc3cad3, PLINTH: 0xe9edf2, X: .98 }
+};
+const applyPal = () => { const p = PAL[document.documentElement.getAttribute('data-theme')] || PAL.claude; ({ RED, BLUE, AMBER, GREEN, INK, STEEL, PAPER, SILVER, LINE, PLINTH } = p); renderer.toneMappingExposure = p.X; };
+applyPal();
 
 /* ---------- helpers ---------- */
 const mat = (c, o = {}) => { const ro = o.r ?? .5, me = o.m ?? .05; return new T.MeshPhysicalMaterial({ color: c, roughness: ro, metalness: me, emissive: o.e ?? 0, emissiveIntensity: o.ei ?? 1, transparent: !!o.t, opacity: o.o ?? 1, envMapIntensity: (o.env ?? .45) * 1.25, clearcoat: o.cc ?? (me < .5 && ro < .8 ? .3 : 0), clearcoatRoughness: .32, sheen: 0 }); };
@@ -1926,7 +1964,7 @@ const dark = { bg: '#14181f', fg: '#ffffff', border: 'rgba(255,255,255,.28)' };
 let REG = [];
 
 /* ---------- objects ---------- */
-function plinth(w, d, c = 0xe9edf2) {
+function plinth(w, d, c = PLINTH) {
   const g = new T.Group();
   g.add(at(flat(w, d, .07, Math.min(w, d) * .12, mat(c, { r: .85, env: .25 })), 0, .035, 0));
   g.add(at(flat(w - .12, d - .12, .012, Math.min(w, d) * .1, mat(0xffffff, { r: .9, env: .2 })), 0, .076, 0));
@@ -2572,6 +2610,11 @@ try {
 } catch (e) { ENV = null; }
 /* ---------- stage manager ---------- */
 const stages = [...document.querySelectorAll('.stage[data-stage]')].map(el => ({ el, name: el.dataset.stage, s: null, yaw: 0, vy: 0 }));
+/* a theme change rebuilds every scene in the new palette (scenes rebuild lazily as they come into view) */
+addEventListener('slm-theme', () => {
+  applyPal();
+  stages.forEach(st => { if (!st.s) return; st.s.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) [].concat(m).forEach(x => { if (x.map) x.map.dispose(); x.dispose(); }); }); st.s = null; delete live[st.name]; });
+});
 function build(st) {
   const scene = new T.Scene(), turn = new T.Group(), root = new T.Group(); scene.add(turn); turn.add(root);
   if (ENV) scene.environment = ENV;
@@ -3513,6 +3556,23 @@ if(FX)requestAnimationFrame(loop);
   /* jumping to a section opens it */
   document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);
     secs.forEach(function(x){if(x.sec.id===id&&x.sec.classList.contains('sec-collapsed'))x.set(false)})},true);
+})();
+</script>
+<script>
+/* Theme menu: Claude, Warm light, Dark. Remembered on this device; the 3D scenes follow. */
+(function(){
+  var btn=document.getElementById('thBtn'),menu=document.getElementById('thMenu');if(!btn||!menu)return;
+  var NAMES={claude:'Claude',warm:'Warm light',dark:'Dark'};
+  function cur(){return document.documentElement.getAttribute('data-theme')||'claude'}
+  function sync(){var t=cur();document.getElementById('thName').textContent=NAMES[t];document.getElementById('thSw').className='sw sw-'+t;
+    [].forEach.call(menu.querySelectorAll('[data-t]'),function(b){b.setAttribute('aria-checked',String(b.getAttribute('data-t')===t))})}
+  function open(on){menu.classList.toggle('open',on);btn.setAttribute('aria-expanded',String(on));if(on){var c=menu.querySelector('[aria-checked=true]');c&&c.focus()}}
+  function set(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('slm-theme',t)}catch(e){}sync();dispatchEvent(new CustomEvent('slm-theme',{detail:t}))}
+  btn.addEventListener('click',function(e){e.stopPropagation();open(!menu.classList.contains('open'))});
+  menu.addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;set(b.getAttribute('data-t'));open(false);btn.focus()});
+  document.addEventListener('click',function(e){if(menu.classList.contains('open')&&!menu.contains(e.target))open(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){open(false);btn.focus()}});
+  sync();
 })();
 </script>
 <script src="paper-links.js" defer></script>
