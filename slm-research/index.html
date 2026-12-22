@@ -951,6 +951,37 @@ html.no3d .stage{display:none}html.no3d .head{grid-template-columns:1fr}html.no3
  .reason:hover,.kpis>div:hover,.facts>div:hover,.g3>.panel:hover,.g4>.panel:hover,.tl-c:hover{transform:translateY(-3px);box-shadow:0 1px 0 var(--rule),0 22px 44px -26px rgba(10,20,40,.38)}
 }
 @media(prefers-reduced-motion:reduce){.pager a,.reason,.kpis>div,.facts>div,.g3>.panel,.g4>.panel,.tl-c{transition:none!important;transform:none!important}}
+
+/* agent run timeline */
+.runlens{margin-top:20px}
+.rl-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.rl-head h3{margin:0}
+.rl-key{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.rl-key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.k-sum::before,.rl-bar.rl-sum{background:color-mix(in srgb,var(--blue) 55%,var(--card))}
+.k-srch::before,.rl-bar.rl-srch{background:var(--amber)}
+.k-llm::before,.rl-bar.rl-llm{background:var(--acc)}
+.k-ppl::before,.rl-bar.rl-ppl{background:var(--green)}
+.rl-grid{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr);row-gap:8px;align-items:center;padding:28px 0 26px}
+.rl-name{font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:10px}
+.rl-track{position:relative;height:22px;border-radius:7px;background:var(--tint)}
+.rl-bar{position:absolute;top:3px;bottom:3px;display:block;height:auto;margin:0;border-radius:5px;transform-origin:left center;transform:scaleX(0);transition:transform .7s var(--ease)}
+.rl-bar.on{transform:scaleX(1)}
+.rl-bar em{position:absolute;right:6px;top:50%;transform:translateY(-50%);font:600 10.5px/1 Figtree,sans-serif;font-style:normal;color:#fff;white-space:nowrap}
+.rl-axis{grid-column:2;position:relative;height:16px;font-size:11px;color:var(--mute)}
+.rl-axis span{position:absolute;transform:translateX(-50%)}
+.rl-ready{position:absolute;top:0;bottom:18px;width:0;border-left:2px dashed var(--acc);opacity:0;transition:opacity .4s .9s}
+.rl-ready.on{opacity:1}
+.rl-ready b{position:absolute;top:4px;right:8px;font-size:11.5px;color:var(--accT);white-space:nowrap;background:var(--card);padding:0 4px;border-radius:4px}
+@media(max-width:600px){.rl-grid{grid-template-columns:96px minmax(0,1fr)}.rl-name{font-size:12px}.rl-bar em{display:none}}
+@media(prefers-reduced-motion:reduce){.rl-bar{transition:none}.rl-ready{transition:none}}
+/* small motion details */
+button:active,.btn:active{transform:scale(.97)}
+#top{position:relative;isolation:isolate}
+#top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--gx,30%) var(--gy,40%),color-mix(in srgb,var(--acc) 10%,transparent),transparent 70%);transition:background .2s}
+#top h1 .w{display:inline-block;opacity:0;transform:translateY(.35em);animation:wIn .7s var(--ease) forwards;animation-delay:calc(var(--i) * 70ms + 120ms)}
+@keyframes wIn{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#top h1 .w{animation:none;opacity:1;transform:none}#top::before{display:none}}
 /* interlude */
 .inter{min-height:76vh;display:grid;align-items:center}
 .inter .wrap{width:100%}
@@ -1670,6 +1701,11 @@ footer{padding:40px max(5vw,16px) 60px;color:var(--mute);font-size:14.5px}
     <div class="panel">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><p id="agcap" style="margin:0;font-weight:600">Press play to follow one proposal.</p><button class="pri" id="agplay">Play</button></div>
       <div class="scroll"><svg id="agsvg" viewBox="0 0 960 312" style="min-width:680px" role="img" aria-label="Agent graph: map, reduce, coordinator, five writers, search, refine, people"></svg></div><p class="hint-sw">On a phone the graph scrolls sideways, and it follows along when you press Play.</p>
+    </div>
+    <div class="panel runlens" id="runlens">
+      <div class="rl-head"><h3>One run, call by call</h3><div class="rl-key"><span class="k-sum">summary</span><span class="k-srch">search</span><span class="k-llm">model call</span><span class="k-ppl">people</span></div></div>
+      <div class="rl-grid" id="rlGrid" aria-label="Timeline of one proposal: summaries, then five section writers in parallel; the draft is ready when the slowest finishes"></div>
+      <p class="note">Illustrative timings, to show the shape of a run: five writers start together, and the draft is ready when the slowest one finishes.</p>
     </div>
     <div class="grid g2" style="margin-top:20px">
       <div class="panel"><h3>What makes it agentic</h3><ul><li><b>Specialists:</b> each section agent has its own retrieval query and prompt template.</li><li><b>Tools:</b> agents call search (keyword and meaning, filtered by GBU) and write results back.</li><li><b>Fan out, fan in:</b> five at once; the draft is ready when the last one is.</li><li><b>Memory:</b> summary, sections and chats live in PostgreSQL, so any step can resume.</li><li><b>People in the loop:</b> feedback starts a rewrite with the draft and its chunks.</li></ul></div>
@@ -3636,6 +3672,38 @@ if(FX)requestAnimationFrame(loop);
   document.addEventListener('click',function(e){if(menu.classList.contains('open')&&!menu.contains(e.target))open(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){open(false);btn.focus()}});
   sync();
+})();
+</script>
+<script>
+/* Agent run timeline: bars grow in when the panel comes into view */
+(function(){
+  var g=document.getElementById('rlGrid');if(!g)return;
+  var T=72, rows=[['Read and split',[['sum',0,8,'']]],['Summary: map',[['sum',8,20,'5 files']]],['Summary: reduce',[['sum',20,27,'']]],['Coordinator',[['sum',27,28,'']]],
+    ['Cover letter',[['srch',28,31,''],['llm',31,52,'21 s']]],['Exec summary',[['srch',28,30,''],['llm',30,47,'17 s']]],['Scope of work',[['srch',28,32,''],['llm',32,66,'34 s']]],
+    ['Execution plan',[['srch',28,31,''],['llm',31,59,'28 s']]],['Key personnel',[['srch',28,30,''],['llm',30,50,'20 s']]],['People review',[['ppl',66,72,'']]]];
+  var pct=function(v){return (v/T*100).toFixed(2)+'%'};
+  g.innerHTML=rows.map(function(r){return '<div class="rl-name">'+r[0]+'</div><div class="rl-track">'+r[1].map(function(b,i){return '<i class="rl-bar rl-'+b[0]+'" style="left:'+pct(b[1])+';width:'+pct(b[2]-b[1])+';transition-delay:'+(b[1]/T*1.1).toFixed(2)+'s">'+(b[3]?'<em>'+b[3]+'</em>':'')+'</i>'}).join('')+'</div>'}).join('')
+    +'<div class="rl-axis">'+[0,15,30,45,60].map(function(v){return '<span style="left:'+pct(v)+'">'+v+' s</span>'}).join('')+'</div>';
+  var tr=g.querySelector('.rl-track'),ready=document.createElement('div');ready.className='rl-ready';ready.innerHTML='<b>Draft ready: the slowest writer</b>';g.appendChild(ready);
+  function place(){var t=g.querySelectorAll('.rl-track')[0];if(!t)return;ready.style.left=(t.offsetLeft+t.offsetWidth*66/T)+'px'}
+  place();addEventListener('resize',place);
+  var go=function(){g.querySelectorAll('.rl-bar').forEach(function(b){b.classList.add('on')});ready.classList.add('on')};
+  if(!('IntersectionObserver' in window))return go();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){go();io.disconnect()}})},{threshold:.35});io.observe(g);
+})();
+/* KPI numbers count up the first time they appear (single numbers only, like 99.97% or $5M+) */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var els=[].slice.call(document.querySelectorAll('.kpis .big')).filter(function(e){var t=e.textContent.trim(),m=t.match(/^[^\d]*([\d.,]+)[^\d]*$/);return m&&(parseFloat(m[1])>=10||m[1].indexOf('.')>=0)});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,t=el.textContent.trim(),m=t.match(/^([^\d]*)([\d.,]+)([^\d]*)$/),end=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,t0=performance.now(),D=1100;
+    (function f(now){var k=Math.max(0,Math.min(1,(now-t0)/D)),v=end*(1-Math.pow(1-k,3));el.textContent=m[1]+v.toFixed(dec)+m[3];if(k<1)requestAnimationFrame(f);else el.textContent=t})(t0)})},{threshold:.6});
+  els.forEach(function(e){io.observe(e)});
+})();
+/* Opening screen: the title arrives word by word; a soft glow follows the pointer */
+(function(){
+  var top=document.getElementById('top'),h=top&&top.querySelector('h1');if(!h)return;
+  if(!h.querySelector('.w')){var words=h.textContent.trim().split(/\s+/);h.setAttribute('aria-label',h.textContent.trim());h.innerHTML=words.map(function(w,i){return '<span class="w" aria-hidden="true" style="--i:'+i+'">'+w.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>'}).join(' ')}
+  if(matchMedia('(hover: hover)').matches)top.addEventListener('pointermove',function(e){var r=top.getBoundingClientRect();top.style.setProperty('--gx',(e.clientX-r.left)+'px');top.style.setProperty('--gy',(e.clientY-r.top)+'px')},{passive:true});
 })();
 </script>
 <script src="paper-links.js" defer></script>
