@@ -33,7 +33,15 @@ switches between trips, and the link can open one directly:
 
 Each trip is one object in the script (`NEP`, `DAR`): copy `T`, route `R`,
 stops `S`, warnings `W`, `days`, places `Z`, videos `YT`, checklist `C`, sources
-`SRC`, budget `bill`, photos `IMG`. To add a trip, make another object, list it
+`SRC`, budget `bill`, photos `IMG`. Hotels sit in `H`, one group per
+town, with price, distance, rating, parking and links; a hotel chosen on the page
+feeds the budget.
+Hotel phones are in `ph`, with `pv` saying how well the number was matched (3
+own site, 2 two places, 1 one place, 0 listings differ, 4 OYO call centre).
+A hotel's `y` is `[YouTube id, still, kind, channel, unsure]`: the still is one of YouTube's
+own (`hqdefault`, `hq1` to `hq3`), and kind is 1 visitor's video, 2 slideshow, 3 hotel's film.
+Places take `ph` and `r` too, and `E` holds the help numbers.
+To add a trip, make another object, list it
 in `TRIPS`, and put its photos in a new folder under `assets/travel/`. The first
 trip in `TRIPS` opens by default. To drop a trip, delete its line from `TRIPS`.
 
