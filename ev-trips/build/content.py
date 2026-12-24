@@ -14,7 +14,7 @@ T['lepakshi'] = dict(name='Lepakshi and Nandi Hills', tag='First drive', days=1,
   ('nandibull','Lepakshi Nandi','Lepakshi',.5,'A single-block Nandi about 4.5 metres high, sitting beside the road facing the temple.','Best photographed in the evening.'),
   ('penukonda','Penukonda Fort','Penukonda',2.5,'The second capital of Vijayanagara, about 45 minutes further north. Quiet, rocky and mostly empty.','Add this only if you start early.')],
  stay=['Do it as a day trip. If you want a night away, the resorts around Nandi Hills and Devanahalli are close to the Shell chargers on the airport road.'],
- plan=[('Day 1',['Leave by 5:00 for sunrise at Nandi Hills','Bhoga Nandeeshwara, then breakfast on NH44','Lepakshi temple and the Nandi by 11:30','Lunch, then charge at Bagepalli on the way home'])],
+ plan=[('Day 1',['Leave by 5:00 for sunrise at Nandi Hills','Bhoga Nandeeshwara, then breakfast on NH44','Lepakshi temple and the Nandi by 11:30','Lunch, then home; top up at Bagepalli if you are under 40%'])],
  warn=['Fast chargers on this stretch are single sites, not clusters. The whole return trip needs only one short stop, so keep 35% in hand when you reach Bagepalli.'])
 
 T['mysuru'] = dict(name='Mysuru and Srirangapatna', tag='First drive', days=2, season='All year; October for Dasara',
@@ -45,7 +45,7 @@ T['chikkamagaluru'] = dict(name='Chikkamagaluru with Belur and Halebidu', tag='H
   ('bababudan','Baba Budangiri','Baba Budangiri',2,'The ridge where coffee is said to have been first planted in India.','Same road and same booking as Mullayanagiri.'),
   ('kemmannugundi','Kemmannugundi and Hebbe Falls','Kemmannugundi',4,'Old royal hill station with rose gardens, and a jeep ride down to the falls.','Rough road. Keep a full day and at least 60%.')],
  stay=['Hotel Aadrika, Chikkamagaluru: Jio-bp 60 kW on site','Gateway by Taj, Chikkamagaluru: Tata Power 25 kW on site','Estate homestays: ask for a 15 A socket near the parking'],
- plan=[('Day 1',['Leave at 6:00, breakfast and charge at Yediyur','Shravanabelagola or straight to Belur','Halebidu, then reach the hills by evening']),('Day 2',['Mullayanagiri and Baba Budangiri in the morning slot','Estate walk, coffee, slow evening']),('Day 3',['Charge at Aadrika, drive home by NH75'])],
+ plan=[('Day 1',['Leave at 6:00, breakfast at Yediyur, charge near Channarayapatna','Shravanabelagola or straight to Belur','Halebidu, then reach the hills by evening']),('Day 2',['Mullayanagiri and Baba Budangiri in the morning slot','Estate walk, coffee, slow evening']),('Day 3',['Drive home by NH75, charge near Channarayapatna'])],
  warn=['Only one 60 kW site is inside Chikkamagaluru town. Top up at Hassan on the way in so that you never depend on it.'])
 
 T['coorg'] = dict(name='Coorg (Madikeri)', tag='Hills', days=3, season='October to March',
@@ -76,7 +76,7 @@ T['wayanad'] = dict(name='Wayanad', tag='Hills', days=3, season='October to May'
   ('banasura','Banasura Sagar Dam','Banasura Sagar Dam',2,'India\'s largest earthen dam, with green islands in the reservoir.','Good for the last hour of light.'),
   ('chembra','Chembra Peak','Chembra Peak',4,'The heart-shaped lake trek. Access is by forest permit and the summit has been closed.','Ask the forest office the evening before.')],
  stay=['Konfudha Resort, Kalpetta: ChargeMOD 30 kW on site','Issacs Centre Square, Sulthan Bathery: Zeon 24 kW on site','Hotel Saugandhika, Meenangadi: Tata Power 60 kW on site'],
- plan=[('Day 1',['Leave at 6:00, charge near Mysuru','Cross Bandipur by early afternoon','Charge at Sulthan Bathery, sleep around Kalpetta']),('Day 2',['Edakkal at 8:30','Pookode Lake and the Vythiri viewpoints','Banasura Sagar for sunset']),('Day 3',['Leave after breakfast, forest gate well before evening'])],
+ plan=[('Day 1',['Leave at 6:00, charge at Channapatna','Cross Bandipur by early afternoon','Charge at Sulthan Bathery, sleep around Kalpetta']),('Day 2',['Edakkal at 8:30','Pookode Lake and the Vythiri viewpoints','Banasura Sagar for sunset']),('Day 3',['Leave after breakfast, forest gate well before evening'])],
  warn=['The road through Bandipur is shut at night. Reports give 21:00 to 06:00, and one says 20:30. Be through by 19:30.','Kerala\'s charging apps are ChargeMOD and GO EC. Install both and load a little money first.'])
 
 T['ooty'] = dict(name='Ooty and Coonoor', tag='Hills', days=3, season='October to June',
@@ -93,7 +93,7 @@ T['ooty'] = dict(name='Ooty and Coonoor', tag='Hills', days=3, season='October t
   ('nmr','Nilgiri Mountain Railway','Nilgiri Mountain Railway',2,'The UNESCO-listed toy train. The Ooty to Coonoor section runs through tea and tunnels.','Book ahead and leave the car on a charger.'),
   ('coonoor','Coonoor','Coonoor',3,'Quieter than Ooty: Sim\'s Park, Dolphin\'s Nose and tea factories.','20 km from Ooty, all downhill.')],
  stay=['Savoy (IHCL), Ooty: Tata Power 50 kW on site','Sterling Ooty Fern Hill: Tata Power 60 kW on site','Hotel Gem Park, Ooty: Zeon 24 kW on site','Gateway Coonoor: Tata Power 30 kW on site'],
- plan=[('Day 1',['Leave at 6:00, charge near Mysuru','Top up at Gundlupet or Bandipur','Climb through Gudalur, reach Ooty by 17:00']),('Day 2',['Doddabetta at 8:00, Botanical Gardens','Toy train to Coonoor and back']),('Day 3',['Pykara, down through Gudalur and Mudumalai','Forest gate before evening, home at night'])],
+ plan=[('Day 1',['Leave at 6:00, charge near Mysuru','Bandipur, then up the ghat','Climb through Gudalur, reach Ooty by 17:00']),('Day 2',['Doddabetta at 8:00, Botanical Gardens','Toy train to Coonoor and back']),('Day 3',['Pykara, down through Gudalur and Mudumalai','Forest gate before evening, home at night'])],
  warn=['You need a free Nilgiris e-pass (epass.tnega.org) before you reach the check post.','Take the Gudalur road. The Masinagudi to Ooty road (Kalhatty ghat) is reported closed to vehicles from outside the district.','The road through Bandipur is shut at night. Be through by 19:30.'])
 
 T['puducherry'] = dict(name='Puducherry with Tiruvannamalai and Gingee', tag='Coast', days=3, season='October to March',
@@ -121,7 +121,7 @@ T['hampi'] = dict(name='Hampi', tag='Heritage', days=3, season='November to Febr
   ('anegundi','Anegundi','Anegundi',3,'The older village across the river, with Anjanadri hill on its edge.','Coracles cross when the river is low.'),
   ('daroji','Daroji Bear Sanctuary','Daroji Sloth Bear Sanctuary',3,'Watch wild sloth bears come down the rocks around 15:00.','15 km from Kamalapur.')],
  stay=['Royal Orchid Central Kireeti, Hosapete: Jio-bp 60 kW on site','Maitri Heritage Resort, NH50 before Hosapete: Zeon x TATA.ev 120 kW on site','Evolve Back Kamalapura Palace and Vijayshree Resort: hotel chargers listed on Statiq'],
- plan=[('Day 1',['Leave at 6:00, charge at Chitradurga','Fort, lunch','Hosapete by 16:00, sunset from Hemakuta hill']),('Day 2',['Vittala Temple at opening time','Royal Enclosure, Lotus Mahal, Queen\'s Bath','Daroji bears in the afternoon']),('Day 3',['Sunrise on Matanga hill','Charge at Hosapete, drive home'])],
+ plan=[('Day 1',['Leave at 6:00, charge between Sira and Hiriyur','Chitradurga Fort, lunch','Hosapete by 16:00, sunset from Hemakuta hill']),('Day 2',['Vittala Temple at opening time','Royal Enclosure, Lotus Mahal, Queen\'s Bath','Daroji bears in the afternoon']),('Day 3',['Sunrise on Matanga hill','Drive home, charge between Hiriyur and Sira'])],
  warn=['Between Chitradurga and Hosapete (over 120 km) count on two sites. Be at 65% or more as you leave Chitradurga.','Ruins are spread over many kilometres. Hire a cycle or scooter and rest the car.'])
 
 T['munnar'] = dict(name='Munnar', tag='Hills', days=4, season='September to January, April and May',
@@ -136,7 +136,7 @@ T['munnar'] = dict(name='Munnar', tag='Hills', days=4, season='September to Janu
   ('mattupetty','Mattupetty Dam','Mattupetty Dam',1.5,'Boats on a lake between tea hills.','On the Top Station road.'),
   ('topstation','Top Station','Top Station',2,'A ledge 32 km out, looking down into Tamil Nadu.','Go for sunrise.')],
  stay=['Eastend Hotel, Munnar: ChargeMOD 30 kW on site','Hill View area, Munnar: GO EC 90 kW nearby'],
- plan=[('Day 1',['Leave at 5:30, charge near Salem','Sleep at Udumalpet or Palani']),('Day 2',['Top up at Udumalpet, climb through Chinnar and Marayur','Munnar by afternoon']),('Day 3',['Top Station at sunrise, Mattupetty','Eravikulam slot']),('Day 4',['Charge to 80%, start down early, home by night'])],
+ plan=[('Day 1',['Leave at 5:30, charge near Sankagiri','Sleep at Udumalpet or Palani']),('Day 2',['Top up at Udumalpet, climb through Chinnar and Marayur','Munnar by afternoon']),('Day 3',['Top Station at sunrise, Mattupetty','Eravikulam slot']),('Day 4',['Charge to 80%, start down early, home by night'])],
  warn=['The last 85 km climb over 1,500 m with no charger at all. Leave Udumalpet at 80%.','Eravikulam is usually shut in February and March. If you go in January, go early in the month.'])
 
 T['gokarna'] = dict(name='Gokarna and Murudeshwar', tag='Coast', days=4, season='November to February',
@@ -152,7 +152,7 @@ T['gokarna'] = dict(name='Gokarna and Murudeshwar', tag='Coast', days=4, season=
   ('murudeshwar','Murudeshwar','Murudeshwar',2.5,'A 37-metre Shiva beside the sea and a 20-storey gopura with a lift.','Pairs with the 60 kW chargers at Honnavar.'),
   ('jog','Jog Falls','Jog Falls',2.5,'The Sharavathi drops 253 m in four streams.','Best from August to December.')],
  stay=['Hotel Ankola International, Ankola: 60 kW listed on site','Sagar Residency, Honnavar: Jio-bp 60 kW on site','Shreekumar Residency, Honnavar: ChargeZone 60 kW on site','In Gokarna itself, choose a stay that confirms a 15 A socket on the phone'],
- plan=[('Day 1',['Leave at 5:00, charge at Chitradurga','Charge at Hubballi before the forest','Gokarna by 17:30']),('Day 2',['Temple at dawn, Om to Paradise on foot']),('Day 3',['Mirjan Fort, Murudeshwar, charge at Honnavar']),('Day 4',['Charge at Ankola or Honnavar, home by NH48'])],
+ plan=[('Day 1',['Leave at 5:00, charge near Hiriyur','Charge at Hubballi before the forest','Gokarna by 17:30']),('Day 2',['Temple at dawn, Om to Paradise on foot']),('Day 3',['Mirjan Fort, Murudeshwar, charge at Honnavar']),('Day 4',['Charge at Ankola or Honnavar, home by NH48'])],
  warn=['This is the thinnest route here. From Hubballi to the coast there is one 30 kW charger, at Yellapur. Leave Hubballi at 80%.','Gokarna town has no fast charger in our data. The nearest are at Ankola and Honnavar.'])
 
 T['goa'] = dict(name='Goa', tag='Coast', days=4, season='November to February',
@@ -170,7 +170,7 @@ T['goa'] = dict(name='Goa', tag='Coast', days=4, season='November to February',
   ('chapora','Chapora Fort','Chapora Fort',1,'The Dil Chahta Hai wall, above Vagator.','A short, dusty climb.'),
   ('palolem','Palolem Beach','Palolem Beach',4,'A clean crescent in the far south.','70 km from Panaji. Plan the charge in Benaulim or Verna.')],
  stay=['Royal Orchid Beach Resort, Utorda: Jio-bp 60 kW on site','Fortune Resort, Benaulim: ChargeZone 30 kW on site','The Westin Goa, Anjuna: ChargeZone 30 kW on site'],
- plan=[('Day 1',['Leave at 5:00, charge at Chitradurga','Charge at Hubballi or Dharwad','Down the ghat before dark, Panaji by 19:00']),('Day 2',['Fontainhas, Old Goa','Fort Aguada at sunset']),('Day 3',['South Goa beaches, charge at Verna or Utorda']),('Day 4',['Leave at 6:00, climb the ghat, charge at Dharwad, home by night'])],
+ plan=[('Day 1',['Leave at 5:00, charge near Hiriyur','Charge at Hubballi or Dharwad','Down the ghat before dark, Panaji by 19:00']),('Day 2',['Fontainhas, Old Goa','Fort Aguada at sunset']),('Day 3',['South Goa beaches, charge at Verna or Utorda']),('Day 4',['Leave at 6:00, climb the ghat, charge at Dharwad, home by night'])],
  warn=['Goa\'s public chargers are patchy: in March 2026 only 59 of 87 oil-company stations were working. Charge when you can, not when you must.','Check the Anmod ghat (NH748) before you leave, especially after rain. Chorla ghat through Belagavi is the alternative.'])
 
 T['rameswaram'] = dict(name='Rameswaram and Dhanushkodi', tag='Coast', days=4, season='October to March',
@@ -184,7 +184,7 @@ T['rameswaram'] = dict(name='Rameswaram and Dhanushkodi', tag='Coast', days=4, s
   ('ramanathaswamy','Ramanathaswamy Temple','Ramanathaswamy Temple',2.5,'The longest temple corridor in the world and 22 sacred wells.','Carry dry clothes if you bathe at the wells.'),
   ('dhanushkodi','Dhanushkodi and Arichal Munai','Dhanushkodi',3,'A town erased by the 1964 cyclone, and a road that ends between two seas.','Entry closes around 17:00. An e-pass was announced, so ask at your hotel.')],
  stay=['Vinayaga by Poppys, Rameswaram: Zeon 120 kW on site','Hotel Star Palace, Rameswaram: Zeon 22 kW AC on site','Courtyard by Marriott, Madurai: ChargeZone charger listed on site'],
- plan=[('Day 1',['Leave at 6:00, charge near Salem and at Karur','Madurai by 16:00, Meenakshi Temple at night']),('Day 2',['Charge at Paramakudi or Ramanathapuram','Pamban Bridge, Ramanathaswamy Temple']),('Day 3',['Dhanushkodi at sunrise','Slow afternoon, charge to 80%']),('Day 4',['Leave at 5:00, home by night'])],
+ plan=[('Day 1',['Leave at 6:00, charge near Namakkal and at Madurai','Madurai by 16:00, Meenakshi Temple at night']),('Day 2',['Charge at Paramakudi or Ramanathapuram','Pamban Bridge, Ramanathaswamy Temple']),('Day 3',['Dhanushkodi at sunrise','Slow afternoon, charge to 80%']),('Day 4',['Leave at 5:00, home by night'])],
  warn=['Rameswaram island has two fast-charging sites in our data. Charge at Paramakudi or Ramanathapuram before the bridge.'])
 
 T['kanyakumari'] = dict(name='Kanyakumari with Madurai', tag='Long drive', days=5, season='October to March',
@@ -200,7 +200,7 @@ T['kanyakumari'] = dict(name='Kanyakumari with Madurai', tag='Long drive', days=
   ('sunrise','Kanyakumari sunrise','Kanyakumari',1.5,'Sunrise and sunset over the sea from the same town.','On a full-moon evening you can see the sun set as the moon rises.'),
   ('vattakottai','Vattakottai Fort','Vattakottai Fort',1,'An 18th-century sea fort with a very quiet rampart.','7 km from the cape.')],
  stay=['Regency by GRT, Tirunelveli: Zeon 50 kW on site','Courtyard by Marriott, Madurai: ChargeZone charger listed on site','In Kanyakumari, charge at Thovalai (120 kW) before you check in'],
- plan=[('Day 1',['Leave at 6:00, charge near Salem and at Karur','Madurai by 16:00, temple at night']),('Day 2',['Charge at Madurai, then Tirunelveli','Sunset at the cape']),('Day 3',['Sunrise, first ferry, Suchindram']),('Day 4',['Padmanabhapuram, drive to Madurai or Dindigul']),('Day 5',['Home'])],
+ plan=[('Day 1',['Leave at 6:00, charge near Namakkal','Madurai by 16:00, temple at night']),('Day 2',['Charge at Madurai, then Tirunelveli','Sunset at the cape']),('Day 3',['Sunrise, first ferry, Suchindram']),('Day 4',['Padmanabhapuram, drive to Madurai or Dindigul']),('Day 5',['Home'])],
  warn=['From Madurai to Tirunelveli (over 150 km) there are only two or three sites. Leave Madurai at 80%.'])
 
 T['varkala'] = dict(name='Varkala with Kochi and Alappuzha', tag='Long drive', days=6, season='November to February',
@@ -216,7 +216,7 @@ T['varkala'] = dict(name='Varkala with Kochi and Alappuzha', tag='Long drive', d
   ('jatayu','Jatayu Earth\'s Center','Jatayu Earth\'s Center Nature Park',3,'The world\'s largest bird sculpture, on a rock reached by cable car.','30 km inland from Varkala.'),
   ('varkala','Varkala Cliff','Varkala',4,'Cafes on a red laterite cliff with the beach below.','Come down for the Papanasam side at sunrise.')],
  stay=['Crowne Plaza Kochi, Maradu: GO EC 80 kW on site','Cassia Regency, Alappuzha: GO EC 30 kW on site, Zeon 60 kW nearby','In Varkala, KVE Charge (60 kW) is a short drive from the cliff'],
- plan=[('Day 1',['Leave at 5:30, charge near Salem and Avinashi','Thrissur or Kochi by evening']),('Day 2',['Fort Kochi']),('Day 3',['Alappuzha backwaters']),('Day 4',['Down the coast through Kollam to Varkala']),('Day 5',['Beach day, Jatayu if you feel like it']),('Day 6',['Long drive home, or break it at Coimbatore'])],
+ plan=[('Day 1',['Leave at 5:30, charge near Sankagiri and at Walayar','Thrissur or Kochi by evening']),('Day 2',['Fort Kochi']),('Day 3',['Alappuzha backwaters']),('Day 4',['Down the coast through Kollam to Varkala']),('Day 5',['Beach day, Jatayu if you feel like it']),('Day 6',['Long drive home, or break it at Coimbatore'])],
  warn=['NH66 in Kerala has long stretches under construction. Distances are short but average speeds are low.','Install ChargeMOD and GO EC before you cross the border.'])
 
 # ---------------------------------------------------------------- second set, December 2026
@@ -246,7 +246,7 @@ T['tirupati'] = dict(name='Tirupati and Srikalahasti', tag='Temple town', days=2
   ('tiruchanur','Padmavathi Temple, Tiruchanur','Padmavathi Temple',1,'The goddess Padmavathi\'s own temple. Tradition says a Tirumala visit is complete only after this.','Dawn is calmest.'),
   ('srikalahasti','Srikalahasti','Srikalahasteeswara temple',2,'The Vayu linga, where the lamp flickers with no wind, beside the Swarnamukhi river.','37 km from Tirupati. Kalamkari artists work in the lanes nearby.')],
  stay=['Fortune Select Grand Ridge, Tirupati: 120 kW on site','Marasa Sarovar Premiere, Tirupati: Statiq 120 kW on site','TTD rooms on Tirumala: book on the official site and leave the car charged, there is no fast charger on the hill to count on'],
- plan=[('Day 1',['Leave at 5:30, Mulbagal dosa and a charge near Kolar','Kurudumale or Kanipakam, then Tirupati by early afternoon','Kapila Theertham, or drive up for an evening slot']),('Day 2',['Tirumala darshan at your booked time','Tiruchanur, or Srikalahasti if you are done by noon','Charge at Tirupati and drive home'])],
+ plan=[('Day 1',['Leave at 5:30, Mulbagal dosa and a charge near Kolar','Kurudumale or Kanipakam, then Tirupati by early afternoon','Kapila Theertham, or drive up for an evening slot']),('Day 2',['Tirumala darshan at your booked time','Tiruchanur, or Srikalahasti if you are done by noon','Drive home, charge at Chittoor'])],
  warn=['The two ghat roads are one-way, usually open from 3:00 to midnight. Cars are checked at Alipiri, and coming down faster than the fixed minimum time (guides say 40 minutes) gets you fined, so let regeneration do the work.','No alcohol, meat or tobacco may go up the hill, not even in the boot.','Friday evening to Sunday and all long holidays are very crowded.'])
 
 T['gandikota'] = dict(name='Gandikota and Belum Caves', tag='Adventure', days=2, season='November to February',
@@ -275,7 +275,7 @@ T['agumbe'] = dict(name='Agumbe and Sringeri', tag='Hills', days=3, season='Octo
   ('agumbe','Agumbe Sunset Point','Agumbe',2,'One of the wettest places in India, and the plains and the sea at your feet at sunset.','Clearest from November to January.'),
   ('sringeri','Sringeri Sharada Peetham','Sringeri',2.5,'Shankaracharya\'s first matha, the Vidyashankara temple with its zodiac pillars, and tame fish in the Tunga.','Morning darshan 6:00 to 14:00, evening from 17:00. 28 km from Agumbe.')],
  stay=['Hotel Medha Grand, Thirthahalli: 180 kW on site, the most useful room on this trip','Harsha The Fern, Shivamogga: 120 kW on site, for a slower first day','Home stays in and around Agumbe: ask for a 15 A socket and pay for the units'],
- plan=[('Day 1',['Leave at 5:30, breakfast at Kyathsandra','Amruthapura, lunch and a charge at Shivamogga','Tyavarekoppa or straight on to Thirthahalli, sunset at Agumbe']),('Day 2',['Kundadri at sunrise, then Sringeri','Falls or Kavaledurga in the afternoon','Night charge at Thirthahalli']),('Day 3',['Sakrebailu elephants at 8:30','Charge at Shivamogga and drive home'])],
+ plan=[('Day 1',['Leave at 5:30, breakfast at Kyathsandra','Amruthapura, lunch and a charge at Shivamogga','Tyavarekoppa or straight on to Thirthahalli, sunset at Agumbe']),('Day 2',['Kundadri at sunrise, then Sringeri','Falls or Kavaledurga in the afternoon','Night charge at Thirthahalli']),('Day 3',['Sakrebailu elephants at 8:30','Drive home, charge after Tarikere'])],
  warn=['Agumbe village itself has no fast charger. Arrive with 60% and use Thirthahalli, 32 km back.','From June to September it rains for days, there are leeches, and the ghat can close after landslides. Heavy vehicles are banned then, cars are not.','The forest road is dark and narrow. Finish driving by 18:30.'])
 
 T['mahabalipuram'] = dict(name='Kanchipuram and Mahabalipuram', tag='Coast', days=3, season='November to February',
@@ -292,7 +292,7 @@ T['mahabalipuram'] = dict(name='Kanchipuram and Mahabalipuram', tag='Coast', day
   ('shoretemple','Shore Temple','Shore Temple',1.5,'Two spires against the Bay of Bengal, standing since about 700 CE.','6:00 to 18:00. Sunrise is the moment.'),
   ('crocbank','Madras Crocodile Bank','Madras Crocodile Bank Trust',2,'Thousands of crocodiles, some very large, and serious conservation work.','9:00 to 17:00. Closed on Mondays.')],
  stay=['Four Points by Sheraton, Mahabalipuram: 60 kW on site','Radisson Blu Temple Bay, Mahabalipuram: Zeon charger on site','Regency by GRT, Kanchipuram: Zeon charger on site'],
- plan=[('Day 1',['Leave at 5:30, charge at Vaniyambadi, early biryani at Ambur','Vellore Fort or the Golden Temple','Kanchipuram temples from 16:00, night there']),('Day 2',['Silk weavers in the morning','Mahabalipuram by noon, the rathas and the penance rock in the evening']),('Day 3',['Sunrise at the Shore Temple','Crocodile Bank or DakshinaChitra, then home'])],
+ plan=[('Day 1',['Leave at 5:30, early biryani at Ambur','Vellore Fort or the Golden Temple, then charge','Kanchipuram temples from 16:00, night there']),('Day 2',['Silk weavers in the morning','Mahabalipuram by noon, the rathas and the penance rock in the evening']),('Day 3',['Sunrise at the Shore Temple','Crocodile Bank or DakshinaChitra, then home'])],
  warn=['Temples here close from about 12:30 to 16:00. Plan driving, lunch and charging for those hours.','The new expressway from Hoskote is open only in part, about 100 km. The route on this page uses the old highway, where the chargers are.','October to early December is cyclone season on this coast.'])
 
 T['udupi'] = dict(name='Udupi and the coast', tag='Coast', days=3, season='October to February',
@@ -310,7 +310,7 @@ T['udupi'] = dict(name='Udupi and the coast', tag='Coast', days=3, season='Octob
   ('stmary','St Mary\'s Islands','St. Mary\'s Islands',3,'Columns of basalt from the time Madagascar split from India. Boats leave from Malpe.','October to May, about 9:00 to 17:00, if the sea is calm.'),
   ('manipal','Hasta Shilpa Heritage Village','Manipal',2,'Whole old houses, saved and rebuilt in a garden near Manipal.','10:00 to 17:00, last ticket about 15:00, closed on Mondays.')],
  stay=['Country Inn & Suites, Manipal: 120 kW on site','Shambhavi Hotel, Manipal: Zeon 120 kW on site','Hotel Samrat Grand, Sakleshpur: Zeon 24 kW, if you want to break the drive before the ghat'],
- plan=[('Day 1',['Leave at 5:30, breakfast and charge at Yediyur','Top up at Hassan, Manjarabad Fort, down the ghat before 14:00','Coast road with a stop at Kaup for sunset']),('Day 2',['Krishna Matha early, island by the first boat','Heritage Village after lunch, Malpe in the evening']),('Day 3',['Home by Karkala and Moodabidri, or straight up the ghat','Charge at Hassan'])],
+ plan=[('Day 1',['Leave at 5:30, breakfast at Yediyur, charge near Channarayapatna','Manjarabad Fort, down the ghat before 14:00','Coast road with a stop at Kaup for sunset']),('Day 2',['Krishna Matha early, island by the first boat','Heritage Village after lunch, Malpe in the evening']),('Day 3',['Home by Karkala and Moodabidri, or straight up the ghat','Charge at Hassan'])],
  warn=['The Shiradi Ghat road is wide and new except for a 26 km two-lane concrete part between Maranahalli and Addahole. In the monsoon it can close after landslides: check before you leave.','Climbing home up the ghat costs about 10% more battery than coming down. Start the climb with at least 60%.'])
 
 T['badami'] = dict(name='Badami, Aihole and Pattadakal', tag='History', days=4, season='October to February',
@@ -328,7 +328,7 @@ T['badami'] = dict(name='Badami, Aihole and Pattadakal', tag='History', days=4, 
   ('bhutanatha','Agastya Lake and Bhutanatha','Bhutanatha group of temples, Badami',1.5,'Temples at the edge of a green lake under the cliffs.','Sunset from the lake steps.'),
   ('kudalasangama','Kudalasangama','Kudalasangama',1.5,'Where the Krishna and Malaprabha meet, and where Basavanna spent his last years.','About 60 km from Badami. Combine with Ilkal.')],
  stay=['Hotel Badami Court, Station Road: a 7 kW charging point is listed there, about 7 hours from 20 to 80%. Phone to check that it works','The Heritage Resort, Badami: booking sites tag it with car charging, but no power is given','Hosapete for the first night if you leave late: 120 kW chargers in town'],
- plan=[('Day 1',['Leave at 5:00, charge at Chitradurga','Lunch and charge to 80% at Hosapete','Badami by evening, sunset at the lake']),('Day 2',['Caves at opening time, north fort','Banashankari for lunch, Mahakuta']),('Day 3',['Pattadakal and Aihole','Kudalasangama or the Ilkal weavers']),('Day 4',['Leave at 6:00, charge at Hosapete and Chitradurga, home by evening'])],
+ plan=[('Day 1',['Leave at 5:00, charge between Sira and Hiriyur','Lunch and charge to 80% at Hosapete','Badami by evening, sunset at the lake']),('Day 2',['Caves at opening time, north fort','Banashankari for lunch, Mahakuta']),('Day 3',['Pattadakal and Aihole','Kudalasangama or the Ilkal weavers']),('Day 4',['Leave at 6:00, charge at Hosapete and near Hiriyur, home by evening'])],
  warn=['This is the thinnest road for charging in the guide. Badami has no fast charger that I could confirm. The nearest is a single 30 kW unit at Kaladagi, about 35 km away, and one of its guns was reported faulty. Leave Hosapete at 80% and book a room where you can plug in.','April and May pass 40°C. The rock gives the heat back until night.'])
 
 T['kodaikanal'] = dict(name='Kodaikanal', tag='Hills', days=3, season='September to May',
@@ -345,7 +345,7 @@ T['kodaikanal'] = dict(name='Kodaikanal', tag='Hills', days=3, season='September
   ('berijam','Berijam Lake','Berijam Lake',3,'A silent lake inside the forest. Only a few vehicles go in each day.','Needs a forest-department permit. About 9:00 to 15:00, and not on every weekday.'),
   ('poombarai','Poombarai','Poombarai',2,'Terraced fields of garlic and carrot, and an old Murugan temple.','The most beautiful drive from Kodaikanal, 18 km each way.')],
  stay=['Green Pastures by Hill Country, Kodaikanal: Zeon 60 kW, the only fast charger up in the hills','Kodai Resort, JC Residency, Great Trails by GRT and The Kodaikanal Club: slow chargers of 7 to 22 kW, ideal overnight'],
- plan=[('Day 1',['Leave at 5:00, breakfast and charge near Omalur','Dindigul biryani for lunch','Charge at Batlagundu, climb in daylight']),('Day 2',['Lake at dawn, Coaker\'s Walk, Pillar Rocks','Poombarai and Mannavanur in the afternoon']),('Day 3',['Coffee, cheese and chocolate, then roll down with regeneration','Charge at Dindigul, home by night'])],
+ plan=[('Day 1',['Leave at 5:00, breakfast and charge near Namakkal','Dindigul biryani for lunch','Charge at Dindigul, climb in daylight']),('Day 2',['Lake at dawn, Coaker\'s Walk, Pillar Rocks','Poombarai and Mannavanur in the afternoon']),('Day 3',['Coffee, cheese and chocolate, then roll down with regeneration','Charge at Salem, home by night'])],
  warn=['Every visiting car needs a free e-pass from epass.tnega.org. The High Court limits cars to 4,000 a day, 6,000 at weekends, and has asked for priority for electric cars. Get it before you leave.','The climb from Batlagundu gains 1,750 metres in 60 km and uses about 25% of the battery. Start it with 70%.','Single-use plastic bottles are banned in the hills.'])
 
 T['thanjavur'] = dict(name='Thanjavur and Chettinad', tag='History', days=4, season='November to February',
@@ -364,7 +364,7 @@ T['thanjavur'] = dict(name='Thanjavur and Chettinad', tag='History', days=4, sea
   ('thirumayam','Thirumayam Fort','Thirumayam Fort',1.25,'A ring fort of 1687 with two rock-cut temples at its foot.','The sun is fierce on top, go late.'),
   ('kanadukathan','Chettinad mansions, Kanadukathan','Kanadukathan Palace',2.5,'Streets of merchant houses with Burma teak, Belgian glass and egg-white plaster.','Several open 9:00 to 17:00 for a small fee.')],
  stay=['Hotel NN Palace, Thanjavur: Zeon 120 kW on site','Hotel Grand Ashok, Thanjavur: Zeon 120 kW on site','Hotel Malar, Karaikudi: 120 kW on site','Visalam or Chidambara Vilas, for a night in a real mansion: ask about a 15 A socket'],
- plan=[('Day 1',['Leave at 5:00, charge near Salem','Srirangam by late afternoon, Rockfort at sunset','Night at Trichy or Thanjavur']),('Day 2',['Big Temple at 6:00, palace and bronzes','Darasuram and the bronze makers, Big Temple again after dark']),('Day 3',['Sittanavasal and Thirumayam','Chettinad lunch, mansions and tiles']),('Day 4',['Antique lane at Karaikudi, then home by Trichy with two charges'])],
+ plan=[('Day 1',['Leave at 5:00, charge near Namakkal','Srirangam by late afternoon, Rockfort at sunset','Night at Trichy or Thanjavur']),('Day 2',['Big Temple at 6:00, palace and bronzes','Darasuram and the bronze makers, Big Temple again after dark']),('Day 3',['Sittanavasal and Thirumayam','Chettinad lunch, mansions and tiles']),('Day 4',['Antique lane at Karaikudi, then home by Trichy with two charges'])],
  warn=['Between Thanjavur and Karaikudi, about 100 km, there is little on the road except Thirumayam. Leave Thanjavur at 70% or more.','Temples close from about 12:30 to 16:00.','Pongal, in the middle of January, is lovely in the villages and hard for rooms.'])
 
 T['hyderabad'] = dict(name='Hyderabad', tag='Big city', days=4, season='November to February',
@@ -383,7 +383,7 @@ T['hyderabad'] = dict(name='Hyderabad', tag='Big city', days=4, season='November
   ('golconda','Golconda Fort','Golconda',3,'Clap at the gate and be heard at the top. The Koh-i-Noor came through here.','9:00 to 17:00. The sound and light show starts at 18:30 from November to February.'),
   ('qutbshahi','Qutb Shahi Tombs','Qutb Shahi tombs',1.5,'Onion domes in a restored garden, a kilometre from Golconda.','About 9:30 to 16:30. Do it before the fort.')],
  stay=['City hotels: pick one near Hitec City, Banjara Hills or Shamshabad and ask for parking with a charger. The city has dozens of fast chargers, so it need not be on site','Kurnool, if you want to split the drive: several 120 to 360 kW chargers near the town'],
- plan=[('Day 1',['Leave at 5:00, breakfast at Bagepalli','Charge near Anantapur or Gooty, lunch and Alampur at Kurnool','Reach the city by 18:00']),('Day 2',['Old city on foot: Charminar, Laad Bazaar, Chowmahalla','Salar Jung, then biryani']),('Day 3',['Qutb Shahi tombs and Golconda, with the evening show']),('Day 4',['Statue of Equality on the way out','Home with charges at Kurnool and Anantapur'])],
+ plan=[('Day 1',['Leave at 5:00, breakfast at Bagepalli','Charge at Penukonda, lunch and Alampur at Kurnool','Reach the city by 18:00']),('Day 2',['Old city on foot: Charminar, Laad Bazaar, Chowmahalla','Salar Jung, then biryani']),('Day 3',['Qutb Shahi tombs and Golconda, with the evening show']),('Day 4',['Statue of Equality on the way out','Home with charges at Kurnool and Penukonda'])],
  warn=['It is 570 km. Split it with a night at Kurnool if you are alone at the wheel.','NH44 tempts you to drive at 110. At that speed the range drops by about a quarter and you gain nothing, because you charge once more.','From March to June it is above 40°C, and the air conditioning takes its share.'])
 
 ALIAS = {   # places without an article of their own: which article to link to
