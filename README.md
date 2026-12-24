@@ -21,7 +21,7 @@ the first commands.
 | Arogya Rx website | https://chiranjeevbitm.github.io/arogya-rx/ | Bilingual landing page with the clickable clinic app (sample data) |
 | Arogya Rx clinic demo | https://chiranjeevbitm.github.io/arogya-rx/demo/ | Interactive pitch demo: OPD queue, prescriptions, intake, letterhead, pricing |
 | I.T. Memorial Hospital pitch | https://chiranjeevbitm.github.io/it-memorial-hospital/ | Animated proposal (three.js) with light, warm and dark themes: ABDM-compliant HMIS, patient data security, WhatsApp and Google growth, AI co-pilot, ROI calculator, pricing and healthcare portfolio |
-| Recent travel plan | https://chiranjeevbitm.github.io/recent-travel-plan.html | The latest trip options, in Hindi and English: day plan, places, photos, videos, budget and packing list. Now: Nepal or Darjeeling from Muzaffarpur, 25 to 28 December 2026 |
+| Recent travel plan | https://chiranjeevbitm.github.io/recent-travel-plan.html | The latest trip options, in Hindi and English: day plan, places, photos, videos, budget and packing list. Now: Darjeeling or Nepal from Muzaffarpur, 25 to 28 December 2026 |
 | SLM research | https://chiranjeevbitm.github.io/slm-research/ | Interview prep in two parts: NVIDIA's paper *Small Language Models are the Future of Agentic AI*, with every claim linked to its paragraph in the paper, and the RFP Automation system on Azure with its architecture diagrams |
 
 ## Recent travel plan (`/recent-travel-plan.html`)

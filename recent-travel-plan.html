@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>मेरी अगली यात्रा: नेपाल या दार्जिलिंग, 25 से 28 दिसंबर 2026</title>
-<meta name="description" content="मुज़फ़्फ़रपुर से नेपाल या दार्जिलिंग: दिन का प्लान, घूमने की जगहें, समय, खर्च और फ़ोटो।">
+<title>मेरी अगली यात्रा: दार्जिलिंग या नेपाल, 25 से 28 दिसंबर 2026</title>
+<meta name="description" content="मुज़फ़्फ़रपुर से दार्जिलिंग या नेपाल: दिन का प्लान, घूमने की जगहें, समय, खर्च और फ़ोटो।">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14262b">
-<meta property="og:title" content="अगली यात्रा: नेपाल या दार्जिलिंग, 25 से 28 दिसंबर 2026">
+<meta property="og:title" content="अगली यात्रा: दार्जिलिंग या नेपाल, 25 से 28 दिसंबर 2026">
 <meta property="og:description" content="दिन का प्लान, घूमने की जगहें, फ़ोटो, वीडियो और बजट">
-<meta property="og:image" content="https://chiranjeevbitm.github.io/assets/travel/nepal-2026/daman.webp">
+<meta property="og:image" content="https://chiranjeevbitm.github.io/assets/travel/darjeeling-2026/darjeeling.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 60V28a20 20 0 0 1 40 0v32z' fill='%23fff' stroke='%2314262b' stroke-width='3'/%3E%3Cpath d='M12 30v-2a20 20 0 0 1 40 0v2z' fill='%23f7b500' stroke='%2314262b' stroke-width='3'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Yatra One";src:url("assets/fonts/yatra-one-devanagari-400-normal.woff2") format("woff2");font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
@@ -618,16 +618,16 @@ function all(){document.documentElement.lang=L;document.querySelectorAll('[data-
  drawDay();drawPlaces();drawFilm();money();drawList();scrub();layout()}
 $('#lang').onclick=()=>{L=L==='hi'?'en':'hi';localStorage.setItem('tp-lang',L);all()};
 
-/* trips in the dropdown. The first one opens by default; #darjeeling in the link opens that trip */
-const TRIPS={nepal:NEP,darjeeling:DAR};
+/* trips in the dropdown. The first one opens by default; #nepal in the link opens that trip */
+const TRIPS={darjeeling:DAR,nepal:NEP};
 const key=k=>trip==='nepal'?k:k+'-'+trip, keep=(k,v)=>localStorage.setItem(key(k),v), kept=k=>localStorage.getItem(key(k));
 function load(id){const n=B&&B.n;trip=TRIPS[id]?id:Object.keys(TRIPS)[0];TR=TRIPS[trip];({IMG,CLIPS,R,S,W,Z,YT,C,SRC,VO,HO}=TR);
  cancelAnimationFrame(anim);slopes=slope(R);plan=kept('tp-plan')||'A';dayI=0;B=Object.assign({n:4,v:'own',h:'mid'},JSON.parse(kept('tp-b')||'{}'));if(n)B.n=n;K=JSON.parse(kept('tp-c')||'{}');
- localStorage.setItem('tp-trip',trip);drawRoute();$('#scrub').value=pos(TR.start);all()}
+ drawRoute();$('#scrub').value=pos(TR.start);all()}
 const fromLink=()=>TRIPS[location.hash.slice(1)]?location.hash.slice(1):null;
-$('#trip').onchange=e=>{history.replaceState(null,'','#'+e.target.value);load(e.target.value)};
+$('#trip').onchange=e=>{localStorage.setItem('tp-pick',e.target.value);history.replaceState(null,'','#'+e.target.value);load(e.target.value)};
 addEventListener('hashchange',()=>{const h=fromLink();if(h&&h!==trip)load(h)});
-load(fromLink()||localStorage.getItem('tp-trip'));
+load(fromLink()||localStorage.getItem('tp-pick'));
 </script>
 </body>
 </html>
