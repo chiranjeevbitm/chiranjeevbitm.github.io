@@ -32,7 +32,9 @@ switches between trips, and the link can open one directly:
 
 Each trip is one object in the script (`NEP`, `DAR`): copy `T`, route `R`,
 stops `S`, warnings `W`, `days`, places `Z`, videos `YT`, checklist `C`, sources
-`SRC`, budget `bill`, photos `IMG`. To add a trip, make another object, list it
+`SRC`, budget `bill`, photos `IMG`. Hotels sit in `H`, one group per
+town, with price, distance, rating, parking and links; a hotel chosen on the page
+feeds the budget. To add a trip, make another object, list it
 in `TRIPS`, and put its photos in a new folder under `assets/travel/`. The first
 trip in `TRIPS` opens by default. To drop a trip, delete its line from `TRIPS`.
 
