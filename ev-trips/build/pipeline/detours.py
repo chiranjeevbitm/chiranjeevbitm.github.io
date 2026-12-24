@@ -7,8 +7,12 @@ M = np.array([108.4, 110.6]); N = len(nx); ok0 = nx != 0
 o = np.lexsort((L, b, a)); a, b, L = a[o], b[o], L[o]; u = np.r_[True, (a[1:] != a[:-1]) | (b[1:] != b[:-1])]; a, b, L = a[u], b[u], L[u]/1000+1e-4
 A = sp.csr_matrix((L, (a, b)), shape=(N, N)); A = A.maximum(A.T)
 nc, lab = cg.connected_components(A, directed=False); ok = np.nonzero((lab == np.bincount(lab).argmax()) & ok0)[0]; T = cKDTree(np.c_[nx[ok], ny[ok]]*M)
-ids = list(dict.fromkeys(i for l in ON.values() for i in l)); assert not set(ids)-set(F), set(ids)-set(F)
-q = np.array([[F[i][3], F[i][2]] for i in ids])*M; d0, n0 = T.query(q); D = {}
+assert not {i for l in ON.values() for i in l}-set(F)
+XY = {i: (F[i][3], F[i][2]) for i in F}; ON = {t: list(l) for t, l in ON.items()}
+for t, v in json.load(open(f'{W}/data.json'))['T'].items():       # the main places too, as 'p:<id>' (build_data.py writes data.json, so run it before and after)
+    for p in v['places']: XY['p:'+p['id']] = (p['lon'], p['lat']); ON[t].append('p:'+p['id'])
+ids = list(dict.fromkeys(i for l in ON.values() for i in l))
+q = np.array([XY[i] for i in ids])*M; d0, n0 = T.query(q); D = {}
 snap = {}
 for t, r in R.items():
     p = np.array(r['xy'])*M; dd, j = T.query(p); snap[t] = (ok[j], dd)

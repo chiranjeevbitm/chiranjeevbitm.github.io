@@ -18,6 +18,9 @@ const C = c => new T.Color(c);
 // a painted board, for places without a photo
 function sign(t){ const c = document.createElement('canvas'); c.width = 705; c.height = 465; const x = c.getContext('2d'); x.fillStyle = '#1b4a42'; x.fillRect(0, 0, 705, 465); x.strokeStyle = '#f7b500'; x.lineWidth = 10; x.strokeRect(22, 22, 661, 421); x.fillStyle = '#fbfdfc'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '68px "Yatra One", serif'; const L = ['']; for(const w of t.split(' ')){ if(x.measureText(L.at(-1)+w).width > 570 && L.at(-1)) L.push(''); L[L.length-1] += w+' '; } L.forEach((l, i) => x.fillText(l.trim(), 352, 232+(i-(L.length-1)/2)*84)); const q = new T.CanvasTexture(c); q.colorSpace = T.SRGBColorSpace; return q; }
 
+// the brown sign Indian highways use for sights
+function brown(a, b){ const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#6f3414'; x.fillRect(0, 0, 512, 256); x.strokeStyle = '#fff'; x.lineWidth = 7; x.strokeRect(12, 12, 488, 232); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; let f = 52, L; do { x.font = `700 ${f}px Mukta, sans-serif`; L = ['']; for(const w of a.split(' ')){ if(x.measureText(L.at(-1)+w).width > 450 && L.at(-1)) L.push(''); L[L.length-1] += w+' '; } f -= 5; } while(L.length > 2 && f > 28); L = L.slice(0, 3); const h = f+9; L.forEach((l, i) => x.fillText(l.trim(), 256, 104+(i-(L.length-1)/2)*h)); x.font = '400 38px Mukta, sans-serif'; x.fillText(b, 256, 210); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; }
+
 export async function createWorld(canvas, labelBox, {photo, onTick = () => {}, onPick = () => {}, onStop = () => {}, calm = false} = {}){
   const want = new URLSearchParams(location.search).get('quality'), small = want ? want === 'low' : matchMedia('(max-width:760px)').matches || (navigator.hardwareConcurrency||8) <= 4;   // ?quality=high or low
   const R = new T.WebGLRenderer({canvas, antialias:false, powerPreference:'high-performance'});
@@ -68,14 +71,14 @@ export async function createWorld(canvas, labelBox, {photo, onTick = () => {}, o
   // everything that belongs to one drive
   const drive = new T.Group(); scene.add(drive); drive.visible = false;
   const {mat, kinds, card} = look, prop = mat.prop;
-  const G = {post:M.charger().scale(MET, MET, MET), stone:M.kmStone().scale(MET*1.5, MET*1.5, MET*1.5), tower:M.gopuram().scale(MET, MET, MET), pole:M.pole().scale(MET, MET, MET), lamp:M.lampPost().scale(MET, MET, MET), bulb:new T.BoxGeometry(.2, .012, .08).translate(-1.9*MET, 7.62*MET, 0), pool:new T.PlaneGeometry(5.4, 5.4).rotateX(-Math.PI/2).translate(-2.4*MET, .13, 0), tank:M.tank().scale(MET, MET, MET), parapet:M.parapet(), gable:M.gable(), gend:M.gableEnd(), rock:M.boulder(1, small ? 3 : 5), rock2:M.boulder(9, small ? 3 : 5), hedge:M.hedge(), box:new T.BoxGeometry(1, 1, 1).translate(0, .5, 0)};
+  const G = {find:M.merge([[M.rbox(1.98, 1.02, .06, .05), '#e9ebe6', 0, 1.27, 0], ...[-.62, .62].map(x => [M.cyl(.035, .04, 1.5, 10), '#8b9294', x, .6, -.05])]), face:new T.PlaneGeometry(1.9, .95), post:M.charger().scale(MET, MET, MET), stone:M.kmStone().scale(MET*1.5, MET*1.5, MET*1.5), tower:M.gopuram().scale(MET, MET, MET), pole:M.pole().scale(MET, MET, MET), lamp:M.lampPost().scale(MET, MET, MET), bulb:new T.BoxGeometry(.2, .012, .08).translate(-1.9*MET, 7.62*MET, 0), pool:new T.PlaneGeometry(5.4, 5.4).rotateX(-Math.PI/2).translate(-2.4*MET, .13, 0), tank:M.tank().scale(MET, MET, MET), parapet:M.parapet(), gable:M.gable(), gend:M.gableEnd(), rock:M.boulder(1, small ? 3 : 5), rock2:M.boulder(9, small ? 3 : 5), hedge:M.hedge(), box:new T.BoxGeometry(1, 1, 1).translate(0, .5, 0)};
   const station = M.station(); for(const k in station) station[k].scale(MET, MET, MET);
   const lit = new T.MeshBasicMaterial({color:C('#cfe6ff').multiplyScalar(1.1)}), shiny = look.haze(new T.MeshStandardMaterial({vertexColors:true, roughness:.1, metalness:.1}), 'shiny'), wire = new T.LineBasicMaterial({color:'#16181a', transparent:true, opacity:.55});
   const car = curvv(small ? 0 : 1); car.mats.forEach((m, i) => look.haze(m, 'car'+i)); car.scale.setScalar(MET); drive.add(car);
   // oncoming traffic: lorries, buses, autos, other cars
   const traffic = []; { const mk = ([a, b]) => { const g = new T.Group(), o = new T.Mesh(a, prop); o.castShadow = true; g.add(o, new T.Mesh(b, shiny)); return g; }, list = [mk(M.lorry()), mk(M.bus()), mk(M.auto()), mk(M.lorry('#b8322a', '#d9d2bf'))]; if(!small) list.push(mk(M.bus('#1f5f8b', '#e9e6dc')), mk(M.auto()), mk(M.lorry('#e0a51f', '#2f6a4a'))); for(const c of small ? ['#e6e6e2'] : ['#e9e9e5', '#5a5f63', '#8a1f22']){ const k = curvv(0, c); k.mats.forEach((m, i) => look.haze(m, 'tc'+i)); list.push(k); }
     list.forEach((g, i) => { g.scale.setScalar(MET); drive.add(g); traffic.push({g, km:-99, v:.55+rnd(i)*.35, i}); }); }
-  let trip = null, back = false, P = null, Y = null, Br = null, N = 0, KM = 0, items = [], chunks = new Map(), queue = [], hash = null, extra = null, boards = [];
+  let trip = null, back = false, P = null, Y = null, Br = null, N = 0, KM = 0, items = [], chunks = new Map(), queue = [], hash = null, extra = null, boards = [], signs = [];
 
   // points every 0.1 km, softened, so the road has no kinks
   function trace(id, rev){
@@ -165,7 +168,7 @@ export async function createWorld(canvas, labelBox, {photo, onTick = () => {}, o
   // things to see along the road
   function build(p){
     chunks.forEach(drop); chunks.clear(); if(extra){ drive.remove(extra); extra.traverse(o => { if(o.isInstancedMesh) o.dispose(); else if(o.userData.own) o.geometry.dispose(); }); }
-    boards.forEach(b => b.tex?.dispose()); boards = [];
+    boards.forEach(b => b.tex?.dispose()); boards = []; signs.forEach(s => s.tex.dispose()); signs = [];
     trace(p.id, p.back); trip = p.id; back = p.back; extra = new T.Group(); drive.add(extra);
     const t = TRIPS[p.id], flip = km => p.back ? t.km-km : km; towns = t.towns.map(x => flip(x[0])).filter(k => k > 2); busy = p.stops.map(s => [s.km, s.side === 'L' ? -1 : 1, 1.35]);
     const s2 = ribbon(1.33, 0, mat.road, .6/5.33); s2.userData.own = true; s2.renderOrder = 1; extra.add(s2);
@@ -181,6 +184,12 @@ export async function createWorld(canvas, labelBox, {photo, onTick = () => {}, o
       fr.castShadow = fr.receiveShadow = true; fr.userData.own = pic.userData.own = true; pic.position.set(0, 3.1, .09); o.add(fr, pic); o.position.set(w.x, y, w.z); extra.add(o); boards.push({km, o, pic, id:q.id, side:s, place:q}); busy.push([km-.55, s, 1.75]);
       items.push({t:'p', km, side:s < 0 ? 'L' : 'R', at:v3().set(w.x, y+5.4, w.z), a:q.n, b:q.off > 1.5 ? `${Math.round(q.off)} km off the road` : '', ref:q}); }
     towns.forEach((k, i) => { if(i%2 === 0) busy.push([k+1.75, 1, .9]); }); roadside();
+    // brown tourist signs for the small stops, the chosen ones larger
+    signs = []; const taken = [...boards.map(b => b.km), ...p.stops.map(s => s.km)];
+    for(const o of p.options||[]){ if(o.main || o.there && !p.mine.has(o.key)) continue; let km = clamp(o.km, 1.2, KM-1), n = 0; while(taken.some(k => Math.abs(k-km) < .75) && n++ < 14) km += (km > KM/2 ? -.8 : .8); if(km < 1 || km > KM-.6) continue; taken.push(km);
+      const s = o.side === 'L' ? -1 : 1, on = p.mine.has(o.key), z = on ? 1.35 : 1, w = where(km, s*2.55), y = ground(w.x, w.z)[0], g = new T.Group(), post = new T.Mesh(G.find, prop), tex = brown(o.n, o.x <= 1 ? 'on your way' : `${o.x} km`), f = new T.Mesh(G.face, new T.MeshStandardMaterial({map:tex, roughness:.55}));
+      post.castShadow = true; f.position.set(0, 1.27, .045); g.add(post, f); g.scale.setScalar(z); f.userData.own = true; g.position.set(w.x, y-.05, w.z); extra.add(face(g, w)); g.rotation.y += Math.PI; f.geometry = G.face.clone(); signs.push({...o, at:km, tex}); busy.push([km, s, .5]);
+      items.push({t:'f', km, side:o.side, at:v3().set(w.x, y+2.0*z, w.z), a:o.n, b:on ? 'your stop' : o.x <= 1 ? 'on your way' : `${o.x} km extra`, ref:o, on}); }
     labels.forEach(l => l.el.remove()); labels.clear(); st8.km = 0; st8.lane = 0; first = true; stream8(); }
   // crash barriers on bends and drops, power line with sagging wires
   function roadside(){
@@ -198,7 +207,7 @@ export async function createWorld(canvas, labelBox, {photo, onTick = () => {}, o
 
   // labels are HTML so they stay sharp and can be clicked
   const labels = new Map(), used = [];
-  function label(it, key, cls){ let l = labels.get(key); if(!l){ const el = document.createElement(it.t === 'k' || it.t === 't' ? 'span' : 'button'); el.className = 'lb lb-'+(cls||it.t); if(it.a){ const b = document.createElement('b'); b.textContent = it.a; el.append(b); } if(it.b||it.side && 'cps'.includes(it.t)){ const s = document.createElement('small'); s.textContent = [it.b, it.side && 'cps'.includes(it.t) ? (it.side === 'L' ? 'left' : 'right') : ''].filter(Boolean).join(', '); el.append(s); } if(el.tagName === 'BUTTON'){ el.type = 'button'; el.tabIndex = -1; el.onclick = () => onPick(it); } labelBox.append(el); l = {el, w:el.offsetWidth, h:el.offsetHeight, on:false}; labels.set(key, l); } return l; }
+  function label(it, key, cls){ let l = labels.get(key); if(!l){ const el = document.createElement(it.t === 'k' || it.t === 't' ? 'span' : 'button'); el.className = 'lb lb-'+(cls||it.t); if(it.a){ const b = document.createElement('b'); b.textContent = it.a; el.append(b); } if(it.b||it.side && 'cpsf'.includes(it.t)){ const s = document.createElement('small'); s.textContent = [it.b, it.side && 'cpsf'.includes(it.t) ? (it.side === 'L' ? 'left' : 'right') : ''].filter(Boolean).join(', '); el.append(s); } if(el.tagName === 'BUTTON'){ el.type = 'button'; el.tabIndex = -1; el.onclick = () => onPick(it); } labelBox.append(el); l = {el, w:el.offsetWidth, h:el.offsetHeight, on:false}; labels.set(key, l); } return l; }
   function place(it, key, cls, at){
     tmp.copy(at||it.at).project(cam); const l = label(it, key, cls), x = (tmp.x+1)/2*W, y = (1-tmp.y)/2*HGT; let ok = tmp.z < 1 && x > -20 && x < W+20 && y > 20 && y < HGT-safe;
     const r = [clamp(x-l.w/2, 6, W-l.w-6), y-l.h-6]; if(ok) for(const u of used) if(r[0] < u[2]+4 && r[0]+l.w > u[0]-4 && r[1] < u[3]+3 && r[1]+l.h > u[1]-3){ ok = false; break; }
@@ -243,7 +252,7 @@ export async function createWorld(canvas, labelBox, {photo, onTick = () => {}, o
       const e2 = first ? 1 : 1-Math.exp(-dt*(dive > 0 ? 2.4 : 5)); dive = Math.max(0, dive-dt*.5); camP.lerp(a1, e2); camT.lerp(a2, e2); first = false;
       sun.castShadow = true; { const c = tmp.set(car.position.x+hx*13, car.position.y, car.position.z+hz*13), tx = 52/sun.shadow.mapSize.x*8; c.x = Math.round(c.x/tx)*tx; c.z = Math.round(c.z/tx)*tx; sun.target.position.copy(c); sun.position.copy(c).addScaledVector(sunDir, 95); }
       for(const b of boards){ const dk = b.km-km; if(dk < 30 && dk > -4){ b.o.rotation.y = Math.atan2(cam.position.x-b.o.position.x, cam.position.z-b.o.position.z); if(!b.tex){ const u = photo(b.id); b.tex = {dispose(){}}; const board = () => { b.tex = sign(b.place.n); b.pic.material.map = b.tex; b.pic.material.color.set('#fff'); b.pic.material.needsUpdate = true; }; if(!u) board(); else new T.TextureLoader().load(u, t => { t.colorSpace = T.SRGBColorSpace; const r = t.image.width/t.image.height, w = 4.7/3.1; if(r > w){ t.repeat.x = w/r; t.offset.x = (1-w/r)/2; } else { t.repeat.y = r/w; t.offset.y = (1-r/w)/2; } b.tex = t; b.pic.material.map = t; b.pic.material.color.set('#fff'); b.pic.material.needsUpdate = true; }, undefined, board); } } }
-      const show = items.filter(i => i.km > km-.4 && i.km < km+({c:7, k:4, t:16, p:15, s:22})[i.t]).sort((a, b) => 'spt k c'.indexOf(a.t)-'spt k c'.indexOf(b.t)||a.km-b.km); let nc = 0; for(const i of show){ if(i.t === 'c' && ++nc > (small ? 3 : 5)) continue; place(i, i.t+items.indexOf(i)); }
+      const show = items.filter(i => i.km > km-.4 && i.km < km+({c:7, k:4, t:16, p:15, s:22, f:i.on ? 14 : 8})[i.t]).sort((a, b) => 'sptfk c'.indexOf(a.t)-'sptfk c'.indexOf(b.t)||a.km-b.km); let nc = 0; for(const i of show){ if(i.t === 'c' && ++nc > (small ? 3 : 5)) continue; place(i, i.t+items.indexOf(i)); }
     }
     cam.position.copy(camP); cam.lookAt(camT); cam.updateMatrixWorld(); sea.position.x = camP.x; sea.position.z = camP.z;
     for(const [k, l] of labels) if(l.on && l.seen !== tick){ l.on = false; l.el.classList.remove('on'); }
@@ -266,6 +275,6 @@ export async function createWorld(canvas, labelBox, {photo, onTick = () => {}, o
     go(m){ if(m === mode) return; mode = m; yaw = pitch = 0; zoom = 1; dive = m === 'drive' ? 2 : 1; if(m === 'drive'){ where(st8.km, 0, car.position); stream(true); if(calm) first = true; } else first = calm; },
     seek(km){ st8.km = clamp(km, 0, KM); if(st8.stop){ st8.stop = null; onStop(null); } st8.v = 0; st8.done = P0.stops.find(s => Math.abs(s.km-st8.km) < .1)?.i ?? null; if(mode === 'drive'){ const p0 = car.position.clone(); where(st8.km, 0, car.position); if(p0.distanceTo(car.position) > 60){ stream(true); first = true; } } },
     play(v){ st8.playing = v; if(v && st8.km >= KM-.1){ this.seek(0); } }, speed(v){ st8.speed = v; }, view(v){ view = v; yaw = pitch = 0; zoom = 1; }, safe(v){ safe = v; }, turn(y, p){ yaw += y; pitch = clamp(pitch+p, -.28, .9); },
-    zoom(f){ zoom = clamp(zoom*f, .45, 2.4); }, boards:() => boards, shot(){ look.render(cam, 0, mode === 'drive'); return canvas.toDataURL('image/png'); }
+    zoom(f){ zoom = clamp(zoom*f, .45, 2.4); }, boards:() => boards, finds:() => signs, shot(){ look.render(cam, 0, mode === 'drive'); return canvas.toDataURL('image/png'); }
   };
 }

@@ -19,19 +19,21 @@ export function geo(id){              // decoded road: points every 0.5 km
 export const at = (arr, km) => { const f = Math.max(0, Math.min(arr.length-1.0001, km*2)), i = f|0; return arr[i] + (arr[i+1]-arr[i])*(f-i); };
 
 // running total of battery % used from the start, for one direction and one full-charge range
-function usage(id, back, range){
+function usage(id, back, range, extra = []){
   const g = geo(id), u = new Float64Array(g.n);
   for(let i = 1; i < g.n; i++){
     const a = back ? g.n-i : i-1, b = back ? g.n-1-i : i, dz = g.z[b]-g.z[a];
     u[i] = u[i-1] + (0.5*CAP/range + (dz > 0 ? dz*UP : dz*DOWN)/1000)/CAP*100;
   }
+  // detours: the extra kilometres are spent where you leave the road
+  for(const {km, add} of extra) if(add > 0) for(let i = Math.max(1, Math.ceil(km*2)); i < g.n; i++) u[i] += add*100/range;
   return u;
 }
 const power = (soc, kw) => Math.min((kw||25)*.93, soc < 35 ? 58 : 58-(soc-35)*20/45);   // fits 10-80% in about 47 min on a fast unit
 export function minutes(from, to, kw){ let m = 0; for(let s = from; s < to; s++) m += CAP/100/power(s, kw)*60; return m; }
 
-export function plan(id, {back = false, range = 400, start = 80} = {}){
-  const t = TRIPS[id], K = t.km, u = usage(id, back, range), use = (a, b) => at(u, b)-at(u, a);
+export function plan(id, {back = false, range = 400, start = 80, extra = []} = {}){
+  const t = TRIPS[id], K = t.km, u = usage(id, back, range, extra), use = (a, b) => at(u, b)-at(u, a);
   const all = t.near.map(([km, off, side, i]) => ({km:back ? K-km : km, off, side:back ? (side === 'L' ? 'R' : 'L') : side, ...charger(i)})).sort((a, b) => a.km-b.km);
   const by = (c, r) => all.filter(o => o.i !== c.i && Math.abs(o.km-c.km) <= r);
   const destNear = t.near.some(n => K-n[0] < 15) || t.dest.some(d => d[0] <= 32);
@@ -41,8 +43,8 @@ export function plan(id, {back = false, range = 400, start = 80} = {}){
   const c = all.filter(x => x.kw >= 24 && x.km > 5 && x.km < K-3);
   const run = floor => {
     const best = c.map(() => ({cost:Infinity}));
-    const stopCost = (x, arr) => 12 + minutes(arr, CEIL, x.kw) + x.off*3 + (x.side === 'R' ? 6 : 0) + (x.guns === 1 ? 9 : 0) + [55, 24, 6, 0][Math.min(3, by(x, 15).length)] + Math.max(0, 3-by(x, 45).length)*30;
-    const last = a => weak ? Math.max(0, 45-a)*1.6 : Math.max(0, 28-a)*.5;
+    const stopCost = (x, arr) => 12 + minutes(arr, CEIL, x.kw) + x.off*3 + (x.side === 'R' ? 6 : 0) + (x.guns === 1 ? 9 : 0) + [55, 24, 6, 0][Math.min(3, by(x, 15).length)]*(arr >= 45 ? .5 : 1) + Math.max(0, 3-by(x, 45).length)*30;
+    const last = a => weak ? (local.size ? Math.max(0, 45-a)*2.2 : Math.max(0, 55-a)*7) : Math.max(0, 28-a)*.5;
     let end = {cost:Infinity};
     for(let i = 0; i <= c.length; i++){
       const to = i < c.length ? c[i].km : K, set = (cost, prev, arr) => { const o = i < c.length ? best[i] : end; if(cost < o.cost) Object.assign(o, {cost, prev, arr}); };
@@ -60,7 +62,7 @@ export function plan(id, {back = false, range = 400, start = 80} = {}){
   };
   let r = run(FLOOR), tight = false;
   if(!r){ r = run(10); tight = true; }
-  if(!r) return {ok:false, id, back, range, start, km:K, stops:[], all, use, soc:km => start-use(0, km)};
+  if(!r) return {ok:false, extra, id, back, range, start, km:K, stops:[], all, use, soc:km => start-use(0, km)};
   const {st} = r; let arrive = r.arrive;
   if(st.length){                      // the last stop only needs enough for the rest of the way
     const s = st[st.length-1], need = use(s.km, K)+FLOOR+(back ? 5 : 15);
@@ -84,6 +86,6 @@ export function plan(id, {back = false, range = 400, start = 80} = {}){
   }
   const soc = km => { let s = start, k = 0; for(const x of st){ if(x.km > km) break; s = x.leave; k = x.km; } return s-use(k, km); };
   const climb = (() => { const z = geo(id).z; let m = 0; for(let i = 1; i < z.length; i++) m += Math.max(0, back ? z[i-1]-z[i] : z[i]-z[i-1]); return m; })();
-  const drive = K/56*60 + climb/1000*22;
-  return {ok:true, tight, weak, id, back, range, start, km:K, stops:st, arrive, all, use, soc, climb, drive, charge:st.reduce((a, s) => a+s.minutes, 0)};
+  const more = extra.reduce((a, e) => a+e.add, 0), drive = K/56*60 + climb/1000*22 + more*1.5;
+  return {ok:true, extra, more, tight, weak, id, back, range, start, km:K, stops:st, arrive, all, use, soc, climb, drive, charge:st.reduce((a, s) => a+s.minutes, 0)};
 }

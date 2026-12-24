@@ -3,7 +3,7 @@ Needs EV_WORK with data.json, wiki.json, files.json and photos/ (made by pipelin
 import json, os, re
 from PIL import Image, ImageOps
 HERE = os.path.dirname(os.path.abspath(__file__)); W = os.environ.get('EV_WORK', HERE + '/work'); OUT = HERE + '/../photos'
-from content import T
+from content import T, ALIAS
 WIKI = json.load(open(f'{W}/wiki.json')); F = json.load(open(f'{W}/files.json'))
 OWN = json.load(open(f'{W}/pick.json')) if os.path.exists(f'{W}/pick.json') else {}     # place id -> Commons file name, where the article's picture is missing or poor; "" = no photo
 def std(x):     # Wikimedia asks for thumbnails in its standard widths, not originals
@@ -15,7 +15,7 @@ os.makedirs(OUT, exist_ok=True); ph = {}; miss = []; far = 0
 for t in T.values():
     for pid, name, art, *_ in t['places']:
         if pid in ph: continue
-        f = OWN.get(pid, (WIKI.get(art) or {}).get('img')); x = F.get(f) if f else None
+        f = OWN.get(pid, (WIKI.get(ALIAS.get(art, art)) or {}).get('img')); x = F.get(f) if f else None
         p = f"{W}/photos/{re.sub(r'[^A-Za-z0-9]+', '_', f)[:80]}.img" if f else ''
         if not x: miss.append(pid); continue
         if not os.path.exists(p):     # not downloaded yet: the browser loads it straight from Wikimedia

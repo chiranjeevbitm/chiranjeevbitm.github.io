@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EV trips from Bengaluru</title>
-<meta name="description" content="Fourteen electric road trips from Bengaluru in a Tata Curvv EV 55: a 3D drive along the real road, charging stops with backups, places, stays and Google Maps links.">
+<meta name="description" content="Twenty-four electric road trips from Bengaluru in a Tata Curvv EV 55: a 3D drive along the real road, charging stops with backups, places, stays and Google Maps links.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14262b">
 <meta property="og:title" content="EV trips from Bengaluru">
@@ -19,7 +19,7 @@
   <div class="stage"><canvas id="c" aria-label="3D view of the road. Drag to look around."></canvas><div id="labels"></div></div>
   <div class="bar">
     <label class="vh" for="trip">Choose a trip</label><select data-keep id="trip"></select>
-    <nav data-keep aria-label="On this page"><a href="#plan">Charging</a><a href="#road">Road</a><a href="#places">Places</a><a href="#maps">Google Maps</a></nav>
+    <nav data-keep aria-label="On this page"><a href="#plan">Charging</a><a href="#mine">Stops</a><a href="#road">Road</a><a href="#places">Places</a><a href="#maps">Google Maps</a></nav>
   </div>
   <div class="title">
     <h1 data-keep id="name">EV trips from Bengaluru</h1>
@@ -53,6 +53,8 @@
     <label>Full-charge range <output id="rv"></output><input type="range" id="range" min="300" max="440" step="10"></label>
     <label>Leave with <select id="start"><option value="80">80%</option><option value="100">100%</option></select></label>
     <label>Leave at <input type="time" id="time"></label>
+    <label>Stop driving by <select id="until"><option value="19">7 pm</option><option value="20">8 pm</option><option value="21">9 pm</option><option value="22">10 pm</option><option value="0">Drive through</option></select></label>
+    <label>Travel date <input type="date" id="date"></label>
   </form>
   <p class="sum" id="sum"></p>
   <p class="lede" id="note2"></p>
@@ -60,10 +62,29 @@
   <ol class="stops" id="stops"></ol>
 </section>
 
+<section id="mine" class="white">
+  <h2>Make it your trip</h2>
+  <p class="lede">Small places worth a stop, most of them only a few kilometres off the road. Each one you add changes the charging plan, the clock and the Google Maps links.</p>
+  <dl class="own" id="own"></dl>
+  <form class="set" id="like">
+    <div class="chips" id="kinds" role="group" aria-label="What you enjoy"></div>
+    <label>Extra driving <select id="far"><option value="3">Hardly any</option><option value="10">Up to 10 km a stop</option><option value="25">Up to 25 km a stop</option><option value="999">Any distance</option></select></label>
+    <button type="button" class="btn yes" id="pick">Pick stops for me</button><button type="button" class="link" id="clear">Remove all my stops</button>
+  </form>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="finds" id="finds"></div>
+</section>
+
+<section id="hours">
+  <h2 id="hoursh">Your day, hour by hour</h2>
+  <p class="lede" id="hoursl"></p>
+  <ol class="line" id="hl"></ol>
+</section>
+
 <section id="road" class="white">
   <h2>The road, km by km</h2>
   <p class="lede">What is on your left and what is on your right. Press any line to see it in 3D.</p>
-  <div class="seg" role="group" aria-label="Show" id="filt"><button type="button" data-f="all">Everything</button><button type="button" data-f="c">Chargers</button><button type="button" data-f="p">Places</button></div>
+  <div class="seg" role="group" aria-label="Show" id="filt"><button type="button" data-f="all">Everything</button><button type="button" data-f="c">Chargers</button><button type="button" data-f="p">Places</button><button type="button" data-f="w">Worth a stop</button></div>
   <div class="road" id="rd"></div>
 </section>
 
@@ -73,7 +94,7 @@
 </section>
 
 <section class="white two">
-  <div><h2>Day by day</h2><p class="lede">An unhurried version with nights on the way. The charging plan above is for driving straight through.</p><ol class="days" id="days"></ol></div>
+  <div><h2>Day by day</h2><p class="lede">The whole holiday, with time at the destination. The hour-by-hour plan above covers only the drive.</p><ol class="days" id="days"></ol></div>
   <div><h2>Where to sleep and charge</h2><ul class="plain" id="stay"></ul><h3 id="desth"></h3><ul class="plain ch" id="dest"></ul></div>
 </section>
 
@@ -84,7 +105,7 @@
   <p class="lede">Send one leg at a time to your phone, then let Android Auto or CarPlay show it on the car's screen. Each link starts from wherever you are.</p>
   <ol class="legs" id="legs"></ol>
   <div class="acts" id="files"></div>
-  <details><summary>Keep the whole trip in your own Google map</summary><ol class="how"><li>Download the KML file above.</li><li>On a computer, open <a href="https://www.google.com/mymaps" target="_blank" rel="noopener">Google My Maps</a> and choose Create a new map, then Import.</li><li>Pick the KML file. The road, every charger and every place appear as layers.</li><li>On the phone, open Google Maps, then Saved, then Maps, and tap the trip.</li></ol><p>My Maps shows the points and the line, but turn-by-turn still runs one destination at a time. The leg links above are quicker for driving. The GPX file is for apps such as OsmAnd.</p></details>
+  <details><summary>Keep the whole trip in your own Google map</summary><ol class="how"><li>Download the KML file above.</li><li>On a computer, open <a href="https://www.google.com/mymaps" target="_blank" rel="noopener">Google My Maps</a> and choose Create a new map, then Import.</li><li>Pick the KML file. The road, every charger, every place and every small stop appear as layers.</li><li>On the phone, open Google Maps, then Saved, then Maps, and tap the trip.</li></ol><p>My Maps shows the points and the line, but turn-by-turn still runs one destination at a time. The leg links above are quicker for driving. The GPX file is for apps such as OsmAnd.</p></details>
 </section>
 
 <section class="white two">
@@ -102,6 +123,7 @@
 <section class="dark" id="src">
   <h2>Sources and photo credits</h2>
   <div class="srcs" id="srcs"></div>
+  <details><summary>Hours, tickets and small places</summary><ul id="small"></ul></details>
   <details><summary>Photo credits</summary><ul id="creds"></ul></details>
   <p><a href="../recent-travel-plan.html#darjeeling">Darjeeling</a> and <a href="../recent-travel-plan.html#nepal">Nepal</a> trips are on the travel plan page.</p>
   <p>The car is my own drawing of the Curvv EV in Virtual Sunrise, not a Tata Motors file. 3D drawn with <a href="https://threejs.org">three.js</a>, trees grown with <a href="https://github.com/dgreenheck/ez-tree">ez-tree</a>.</p>

@@ -259,8 +259,8 @@ T['gandikota'] = dict(name='Gandikota and Belum Caves', tag='Adventure', days=2,
   ('belum','Belum Caves','Belum Caves',2,'The longest cave open to visitors on the Indian plains: about 1.5 km of lit passages.','Roughly 10:00 to 17:00, last entry near 16:30. It is hot and humid inside, carry water.'),
   ('tadipatri','Bugga Ramalingeswara Temple, Tadipatri','Bugga Ramalingeswara Temple',1.5,'Two late Vijayanagara temples with stone work as fine as jewellery, one on the river, one in the town.','Closed roughly 13:00 to 16:00.')],
  stay=['Haritha Resort, Gandikota (state tourism): basic rooms beside the fort. Ask for a 15 A socket when you book','Camps on the plateau: fun, but there is no charging','Proddatur and Tadipatri have plain town hotels and the nearest fast chargers'],
- plan=[('Day 1',['Leave at 5:30 and charge to 80% at Bagepalli, 100 km out','Kadiri temple, or the great banyan','Reach Gandikota by 15:00, sunset over the gorge']),('Day 2',['Sunrise, then the fort','Belum Caves at 10:00, Tadipatri after lunch','Home by Anantapur and NH44, which has far more fast chargers'])],
- warn=['From Bagepalli to Gandikota there is no dependable fast charger on the road: 177 km. Leave Bagepalli at 80% and hold 80 km/h.','Charge at Proddatur, about 30 km away, before you go home, or return by Tadipatri and Anantapur.','Do not drive the Kadiri and Muddanur stretches after dark: unlit, with tractors and animals.'])
+ plan=[('Day 1',['Leave at 5:30 and top up to 80% where the plan says, between Chikkaballapur and Bagepalli','Kadiri temple, or the great banyan','Reach Gandikota by 15:00, sunset over the gorge']),('Day 2',['Sunrise, then the fort','Belum Caves at 10:00, Tadipatri after lunch','Home by Anantapur and NH44, which has far more fast chargers'])],
+ warn=['The last fast charger I could confirm is at Bagepalli, 177 km before Gandikota. If you use more than planned on the way there, top up again. Hold 80 km/h after that.','Charge at Proddatur, about 30 km away, before you go home, or return by Tadipatri and Anantapur. Directories also list chargers at Kadiri, but I could not confirm their power, so treat them as a bonus.','Do not drive the Kadiri and Muddanur stretches after dark: unlit, with tractors and animals.'])
 
 T['agumbe'] = dict(name='Agumbe and Sringeri', tag='Hills', days=3, season='October to February',
  line='Rainforest, a hill of sunsets, an elephant camp and the Sharada temple on the Tunga.',
@@ -327,16 +327,16 @@ T['badami'] = dict(name='Badami, Aihole and Pattadakal', tag='History', days=4, 
   ('badamicaves','Badami Cave Temples','Badami cave temples',2.5,'Four caves cut into the red cliff in the 6th century, with an 18-armed dancing Shiva.','Go at opening time. Hold on to food and bags: the monkeys are bold.'),
   ('bhutanatha','Agastya Lake and Bhutanatha','Bhutanatha group of temples, Badami',1.5,'Temples at the edge of a green lake under the cliffs.','Sunset from the lake steps.'),
   ('kudalasangama','Kudalasangama','Kudalasangama',1.5,'Where the Krishna and Malaprabha meet, and where Basavanna spent his last years.','About 60 km from Badami. Combine with Ilkal.')],
- stay=['Hotels on Station Road and Ramdurg Road in Badami: none lists a fast charger, so ask for a 15 A socket and charge overnight','Hosapete for the first night if you leave late: 120 kW chargers in town'],
+ stay=['Hotel Badami Court, Station Road: a 7 kW charging point is listed there, about 7 hours from 20 to 80%. Phone to check that it works','The Heritage Resort, Badami: booking sites tag it with car charging, but no power is given','Hosapete for the first night if you leave late: 120 kW chargers in town'],
  plan=[('Day 1',['Leave at 5:00, charge at Chitradurga','Lunch and charge to 80% at Hosapete','Badami by evening, sunset at the lake']),('Day 2',['Caves at opening time, north fort','Banashankari for lunch, Mahakuta']),('Day 3',['Pattadakal and Aihole','Kudalasangama or the Ilkal weavers']),('Day 4',['Leave at 6:00, charge at Hosapete and Chitradurga, home by evening'])],
- warn=['This is the thinnest road for charging in the guide. Badami has no dependable fast charger; the nearest listed one is a single 30 kW unit about 35 km away. Leave Hosapete at 80%, and arrange a wall socket at your hotel before you travel.','April and May pass 40°C. The rock gives the heat back until night.'])
+ warn=['This is the thinnest road for charging in the guide. Badami has no fast charger that I could confirm. The nearest is a single 30 kW unit at Kaladagi, about 35 km away, and one of its guns was reported faulty. Leave Hosapete at 80% and book a room where you can plug in.','April and May pass 40°C. The rock gives the heat back until night.'])
 
 T['kodaikanal'] = dict(name='Kodaikanal', tag='Hills', days=3, season='September to May',
  line='A star-shaped lake at 2,100 metres, pine forests and cliffs that end in cloud.',
  why='The Salem and Dindigul highway has a 120 kW charger every few kilometres, with two more right before the climb.',
  places=[
   ('namakkal','Namakkal Fort','Namakkal Fort',1,'A fort on one smooth white rock in the middle of the town.','A quick climb while the car charges below.'),
-  ('dindigulfort','Dindigul Fort','Dindigul Fort',1.5,'A Madurai Nayak fort on a rock shaped like a pillow, with wide views.','Go before 10:00.'),
+  ('dindigul','Dindigul Fort','Dindigul Fort',1.5,'A Madurai Nayak fort on a rock shaped like a pillow, with wide views.','Go before 10:00.'),
   ('silvercascade','Silver Cascade','Silver Cascade Falls',.5,'A tall roadside fall, 8 km before the town.','Traffic jams here: park properly.'),
   ('kodailake','Kodaikanal Lake','Kodaikanal Lake',2,'A lake made in 1863. Row, cycle around it, or just walk the 5 km shore.','Before 8:00 the mist is on the water and the shore is yours.'),
   ('coakers','Coaker\'s Walk','Coaker\'s Walk',1,'A kilometre of path along the edge of the plains.','7:00 to 19:00. Clouds usually close in after 14:30.'),

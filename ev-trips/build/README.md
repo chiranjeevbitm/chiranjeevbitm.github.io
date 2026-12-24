@@ -5,12 +5,13 @@ The page itself needs no build step. These scripts only regenerate its data.
 | File | What it does |
 |---|---|
 | `content.py` | **Edit this.** Every trip: text, places, stays, day plan, warnings |
+| `finds.py` | **Edit this.** Small places and detours: `F` the places, `ON` which trip passes them, `OWN` eat, bring home, one small thing, half the time |
 | `chargers_extra.py` | **Edit this.** Chargers that Open Charge Map does not have yet |
 | `build_data.py` | Writes `../data.js`, `../terrain.png` and `../maps/*.kml, *.gpx` |
 | `make_photos.py` | Writes `../photos/*.webp` and `../photos.js` with credits |
 | `look/` | The one-off scripts that painted the textures and grew the trees in `../look/` |
-| `test_plan.mjs` | Checks every trip, both ways, at 400 and 360 km: never under 20%, never over 80%, at least three backups |
-| `work/` | Saved inputs: road shapes, charger export, article positions, photo credits |
+| `test_plan.mjs` | Checks every trip, both ways, at 400 and 360 km: never under 20%, never over 80%, at least three backups (two on the way to Gandikota with 360 km range). Also with stops added, and that the day by the clock makes sense. `-q` prints problems only |
+| `work/` | Saved inputs: road shapes, detour lengths, charger export, Zeon and Statiq station lists, article positions, photo credits |
 | `pipeline/` | The one-off scripts that made `work/` |
 
 ## Common jobs
@@ -21,6 +22,14 @@ Change text, a stay or a warning: edit `content.py`, then
 
 Add or correct a charger after a trip: add a line to `chargers_extra.py` (name,
 operator, town, kW, guns, position, page) and run the same two commands.
+
+Add a small stop or detour: add it to `F` in `finds.py` (name, kind, position,
+minutes, opening hours like `7-13,16-20`, closed weekdays with 0 for Sunday, why, what to do, tip)
+and its id to `ON` for each trip that passes it. Kinds: food, craft, view, temple, history, nature, fun.
+`build_data.py` works out the kilometre, the side and, until `pipeline/detours.py` has run,
+an estimate of the extra driving. Real extra kilometres need the road graph:
+`EV_WORK=<folder with graph.npz, routes.json, data.json> python3 pipeline/detours.py`,
+then copy `detours.json` to `work/` and build again. `FIX` corrects single values.
 
 Add a trip:
 
@@ -33,7 +42,9 @@ Add a trip:
    run `pipeline/wiki.py` to fetch its position and picture name into `work/wiki.json`.
 4. Run `build_data.py`, `make_photos.py` and `test_plan.mjs`.
 
-Fresh charger data: clone `https://github.com/openchargemap/ocm-export`, run
+   Give it an entry in `ON` and `OWN` in `finds.py` and in `const EV` of `../../recent-travel-plan.html`.
+
+Fresh charger data: `pipeline/statiq.py` reads Statiq's station pages (slowly, on purpose). clone `https://github.com/openchargemap/ocm-export`, run
 `pipeline/ocm.py <clone>` and copy `ocm.json` to `work/`.
 
 Python needs numpy, scipy, pillow, shapely and pyarrow.
@@ -66,10 +77,18 @@ as `<EV_WORK>/photos/<name>.img` (one at a time: Wikimedia limits downloads), pu
 - Not modelled: rain, headwind, full load, air conditioning in peak summer, speeds
   over 100 km/h. Lower the range slider for those.
 
+## Stops and the clock (`../day.js`)
+
+- The extra kilometres of each chosen stop are added to the battery plan where you leave the road.
+- Driving is 56 km/h on average, slower uphill; detours are at 40 km/h; each charge has 10 minutes to park and plug in.
+- When the next stretch would pass the hour you stop driving, the plan sleeps in the last town in reach.
+- Opening hours come from tourist pages and listings and do change.
+
 ## What to double-check on the ground
 
 - Chargers are listings, not live status. Listing dates run from 2024 to December 2026.
 - Left and right come from the charger's position beside the route line. On a
   divided highway a service road or U-turn can change which side you enter from.
 - Thin stretches: Udumalpet to Munnar, Hubballi to Gokarna, Chitradurga to
-  Hosapete, Krishnagiri to Tiruvannamalai, Madurai to Tirunelveli.
+  Hosapete, Krishnagiri to Tiruvannamalai, Madurai to Tirunelveli, Bagepalli to
+  Gandikota (177 km without a confirmed fast charger), Hosapete to Badami.
