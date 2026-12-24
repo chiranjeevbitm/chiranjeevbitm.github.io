@@ -40,6 +40,10 @@ Hotel phones are in `ph`, with `pv` saying how well the number was matched (3
 own site, 2 two places, 1 one place, 0 listings differ, 4 OYO call centre).
 A hotel's `y` is `[YouTube id, still, kind, channel, unsure]`: the still is one of YouTube's
 own (`hqdefault`, `hq1` to `hq3`), and kind is 1 visitor's video, 2 slideshow, 3 hotel's film.
+A hotel with `bk` is the booked one: it comes first and is chosen by default.
+`BOOK` holds the bookings and cab section at the top (`QUOTE` is the cab price used in the budget),
+and `ASK` replaces the phone questions. The page is public, so keep booking numbers,
+guest names and private phones out of it.
 Places take `ph` and `r` too, and `E` holds the help numbers.
 A trip can also offer route choices: `OP` lists them, `RT` gives the road for each, and
 `days` and `bill` get the chosen letter. `TOY` holds the toy train section. Its seat
