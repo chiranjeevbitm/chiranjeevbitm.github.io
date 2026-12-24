@@ -5,7 +5,7 @@ export const CAP = 55;               // kWh, Curvv EV 55
 const UP = 6.2, DOWN = 3.3;          // kWh per 1,000 m climbed, and won back per 1,000 m descended (about 2 tonnes loaded)
 export const FLOOR = 20, CEIL = 80;
 
-export const charger = i => { const c = CH[i]; return {i, name:c[0], op:c[1], kw:c[2], guns:c[3], ac:c[4], lat:c[5], lon:c[6], town:c[7], seen:c[8], src:c[9], url:c[10]}; };
+export const charger = i => { const c = CH[i]; return {i, name:c[0], op:c[1], kw:c[2], guns:c[3], ac:c[4], lat:c[5], lon:c[6], town:c[7], seen:c[8], src:c[9], url:c[10], price:c[11], sure:c[12], priced:c[13], pnote:c[14], rating:c[15], reviews:c[16]}; };
 
 export const crow = (a, b, c, d) => Math.hypot((c-a)*110.9, (d-b)*111.32*Math.cos(a*Math.PI/180));
 const cache = {};
@@ -32,6 +32,17 @@ function usage(id, back, range, extra = []){
 const power = (soc, kw) => Math.min((kw||25)*.93, soc < 35 ? 58 : 58-(soc-35)*20/45);   // fits 10-80% in about 47 min on a fast unit
 export function minutes(from, to, kw){ let m = 0; for(let s = from; s < to; s++) m += CAP/100/power(s, kw)*60; return m; }
 
+// ---- good and cheap chargers first
+export const units = (from, to) => (to-from)/100*CAP*1.05;             // kWh you pay for; about 5% is lost as heat on the way into the battery
+export const cost = (from, to, price) => units(from, to)*price;
+export const perHour = kw => units(20, 80)/1.05/minutes(20, 80, kw)*60; // kWh the Curvv takes in an hour at this charger, on average from 20 to 80%
+const GUESS = 24, CHEAP = 21, badly = c => c.reviews >= 5 && c.rating < 4;
+export const isGood = c => c.kw >= 50 && c.guns >= 2 && (c.off ?? 0) <= 3 && c.seen >= '2025-06' && !badly(c);
+export const isCheap = c => c.price > 0 && c.price <= CHEAP && !badly(c);
+export const rank = c => isGood(c) ? (isCheap(c) ? 0 : 1) : isCheap(c) ? 2 : 3;   // 0 good and cheap, 1 good, 2 cheap, 3 the rest
+// price and quality as minutes: four rupees saved are worth a minute, trouble at the charger costs time
+const worth = (c, kWh) => ((c.price || GUESS)-16)*kWh/4 + (c.price ? 0 : 6) + (isGood(c) ? 0 : 10) + (badly(c) ? 40 : 0) - (c.rating >= 4.4 && c.reviews >= 20 ? 6 : 0) - (c.guns >= 4 ? 4 : 0) + (c.op ? 0 : 6);
+
 export function plan(id, {back = false, range = 400, start = 80, extra = []} = {}){
   const t = TRIPS[id], K = t.km, u = usage(id, back, range, extra), use = (a, b) => at(u, b)-at(u, a);
   const all = t.near.map(([km, off, side, i]) => ({km:back ? K-km : km, off, side:back ? (side === 'L' ? 'R' : 'L') : side, ...charger(i)})).sort((a, b) => a.km-b.km);
@@ -43,7 +54,7 @@ export function plan(id, {back = false, range = 400, start = 80, extra = []} = {
   const c = all.filter(x => x.kw >= 24 && x.km > 5 && x.km < K-3);
   const run = floor => {
     const best = c.map(() => ({cost:Infinity}));
-    const stopCost = (x, arr) => 12 + minutes(arr, CEIL, x.kw) + x.off*3 + (x.side === 'R' ? 6 : 0) + (x.guns === 1 ? 9 : 0) + [55, 24, 6, 0][Math.min(3, by(x, 15).length)]*(arr >= 45 ? .5 : 1) + Math.max(0, 3-by(x, 45).length)*30;
+    const stopCost = (x, arr) => 22 + minutes(arr, CEIL, x.kw) + x.off*3 + (x.side === 'R' ? 6 : 0) + (x.guns === 1 ? 9 : 0) + [55, 24, 6, 0][Math.min(3, by(x, 15).length)]*(arr >= 45 ? .5 : 1) + Math.max(0, 3-by(x, 45).length)*70 + worth(x, units(arr, CEIL));
     const last = a => weak ? (local.size ? Math.max(0, 45-a)*2.2 : Math.max(0, 55-a)*7) : Math.max(0, 28-a)*.5;
     let end = {cost:Infinity};
     for(let i = 0; i <= c.length; i++){
@@ -79,13 +90,15 @@ export function plan(id, {back = false, range = 400, start = 80, extra = []} = {
         .sort((a, b) => a[1]-b[1]).slice(0, 4).map(([i, d]) => ({...charger(i), detour:d, gap:d, off:0, arrive:s.arrive-d*100/range})).filter(x => x.arrive >= 8);
       s.close += side.filter(x => x.detour <= 15).length; o.push(...side); o.sort((a, b) => Math.abs(a.gap)-Math.abs(b.gap));
     }
-    s.backups = o.slice(0, 4);
+    // which four: the nearest one always, then near, good and cheap ones. In the list the good and cheap come first
+    const dist = x => Math.abs(x.gap)+x.off*2, w = new Map(o.map(x => [x, dist(x)*1.1+worth(x, 25)*.5])), first = o[0];
+    s.backups = first ? [first, ...o.slice(1).sort((a, b) => w.get(a)-w.get(b)).slice(0, 3)].sort((a, b) => rank(a)-rank(b) || dist(a)-dist(b)) : [];
     s.strength = s.close >= 3 ? 'strong' : s.close >= 1 && o.length >= 3 ? 'good' : o.length >= 2 ? 'spread' : 'thin';
     if((s.close < 1 || weak) && s === st[st.length-1]){ s.leave = CEIL; arrive = s.leave-use(s.km, K); }   // nothing close by: fill to 80%
-    s.minutes = Math.round(minutes(s.arrive, s.leave, s.kw));
+    s.minutes = Math.round(minutes(s.arrive, s.leave, s.kw)); s.units = units(s.arrive, s.leave); s.cost = s.price ? s.units*s.price : null;
   }
   const soc = km => { let s = start, k = 0; for(const x of st){ if(x.km > km) break; s = x.leave; k = x.km; } return s-use(k, km); };
   const climb = (() => { const z = geo(id).z; let m = 0; for(let i = 1; i < z.length; i++) m += Math.max(0, back ? z[i-1]-z[i] : z[i]-z[i-1]); return m; })();
   const more = extra.reduce((a, e) => a+e.add, 0), drive = K/56*60 + climb/1000*22 + more*1.5;
-  return {ok:true, extra, more, tight, weak, id, back, range, start, km:K, stops:st, arrive, all, use, soc, climb, drive, charge:st.reduce((a, s) => a+s.minutes, 0)};
+  return {ok:true, extra, more, tight, weak, id, back, range, start, km:K, stops:st, arrive, all, use, soc, climb, drive, charge:st.reduce((a, s) => a+s.minutes, 0), units:st.reduce((a, s) => a+s.units, 0), cost:st.reduce((a, s) => a+(s.cost ?? s.units*GUESS), 0)};
 }

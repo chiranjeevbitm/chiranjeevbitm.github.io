@@ -60,7 +60,8 @@ the `#` to start driving at once. The travel page's dropdown lists the same trip
 
 - `index.html`, `style.css`, `app.js`: the page
 - `world.js`: the 3D map and drive
-- `planner.js`: battery model and choice of charging stops
+- `planner.js`: battery model and choice of charging stops, good and cheap chargers first
+- `build/prices.py`: price per kWh of each charging network, edit when prices change
 - `day.js`: small stops you can add, the hour-by-hour day, nights on the way
 - `data.js`, `terrain.png`, `maps/`, `photos.js`, `photos/`: generated, see below
 - `build/README.md`: how to add a trip, correct a charger, and what was assumed

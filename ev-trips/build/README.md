@@ -7,6 +7,7 @@ The page itself needs no build step. These scripts only regenerate its data.
 | `content.py` | **Edit this.** Every trip: text, places, stays, day plan, warnings |
 | `finds.py` | **Edit this.** Small places and detours: `F` the places, `ON` which trip passes them, `OWN` eat, bring home, one small thing, half the time |
 | `chargers_extra.py` | **Edit this.** Chargers that Open Charge Map does not have yet |
+| `prices.py` | **Edit this.** Price per kWh of each network (`NET`) and prices you saw yourself (`OWN`) |
 | `build_data.py` | Writes `../data.js`, `../terrain.png` and `../maps/*.kml, *.gpx` |
 | `make_photos.py` | Writes `../photos/*.webp` and `../photos.js` with credits |
 | `look/` | The one-off scripts that painted the textures and grew the trees in `../look/` |
@@ -15,6 +16,10 @@ The page itself needs no build step. These scripts only regenerate its data.
 | `pipeline/` | The one-off scripts that made `work/` |
 
 ## Common jobs
+
+Correct a price: change the network in `NET`, or add part of the charger's name to `OWN`, in
+`prices.py` and run the two commands below. Read all Statiq prices again: delete
+`work/statiq_price.json` and run `python3 pipeline/statiq_price.py` (slow on purpose, about ten minutes).
 
 Change text, a stay or a warning: edit `content.py`, then
 
@@ -73,6 +78,13 @@ as `<EV_WORK>/photos/<name>.img` (one at a time: Wikimedia limits downloads), pu
 - Charging follows CarDekho's test: 10 to 80% in about 47 minutes on a fast unit.
 - Stops are chosen for: arriving at 20% or more, several other chargers within
   15 km, being on the left side of the road, more than one gun, and high power.
+- Good and cheap chargers come first, after those safety rules. Good: 50 kW or more, two guns or more,
+  within 3 km of the road, not rated under 4 by five or more drivers. Cheap: up to ₹21 a kWh.
+  In the choice of stops ₹4 saved counts as one minute (`worth` in `planner.js`). Backups: the nearest one
+  is always in, the other three are the best mix of near, good and cheap; good and cheap are listed first.
+- A charger's price is, in this order: `OWN`, its Statiq page, its Open Charge Map listing (if from 2026, or
+  not cheaper than the network's usual price), the usual price in `NET`. ₹24 is assumed where none is known.
+- Cost counts 5% more energy than reaches the battery.
 - Where the destination has few chargers, the plan fills the last stop to 80%.
 - Not modelled: rain, headwind, full load, air conditioning in peak summer, speeds
   over 100 km/h. Lower the range slider for those.

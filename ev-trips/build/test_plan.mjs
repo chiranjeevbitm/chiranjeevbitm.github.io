@@ -1,10 +1,13 @@
-import {TRIPS, FINDS, CH} from '../data.js'; import {plan} from '../planner.js'; import {options, day, suggest, isOpen} from '../day.js';
+import {TRIPS, FINDS, CH} from '../data.js'; import {plan, rank} from '../planner.js'; import {options, day, suggest, isOpen} from '../day.js';
 // Roads where a stop has fewer than three other fast chargers in reach at 360 km. The page says so in its warnings.
 const THIN = {gandikota:2};
 let bad = 0; const fail = (...a) => { bad++; console.log('  !!', ...a); }, quiet = process.argv.includes('-q');
 const rules = (p, what) => {
   if(!p.ok || p.tight) return fail('no safe plan', what);
   for(const s of p.stops) if(s.arrive < 20-1e-6 || s.leave > 80 || s.backups.length < (p.range < 400 && THIN[p.id] || 3)) fail('rule broken', what, s.name, Math.round(s.arrive), s.backups.length);
+  for(const s of p.stops){ if(!(s.minutes > 0 && s.units > 0 && (s.price ? s.price >= 8 && s.price <= 40 && s.cost > 0 : s.cost === null))) fail('price or cost', what, s.name, s.price, s.cost);
+    if(s.backups.some((b, i) => i && rank(b) < rank(s.backups[i-1]))) fail('good and cheap backups are not first', what, s.name);
+    if(s.reviews >= 5 && s.rating < 4) fail('badly rated stop', what, s.name, s.rating); }
   if(p.arrive < 20-1e-6) fail('arrives low', what);
   if(Math.abs(p.soc(p.km)-p.arrive) > .6) fail('battery curve and plan differ', what, p.soc(p.km), p.arrive);
 };

@@ -2,7 +2,10 @@
 export const SRC = [
  ['Open Charge Map export', 'https://github.com/openchargemap/ocm-export', 'most chargers: position, power and guns. Export of 22 April 2026, licence CC BY 4.0. Each listing shows its own date.'],
  ['Zeon station pages', 'https://zeoncharging.com/', 'every Zeon station near these roads, read in December 2026.'],
- ['Statiq station pages', 'https://www.statiq.in/', '303 stations in the south, several operators, read in December 2026. Only public fast chargers used since October are shown.'],
+ ['Statiq station pages', 'https://www.statiq.in/', '303 stations in the south, several operators, read in December 2026: power, price of each gun, drivers\' ratings and whose charger it is. Only public fast chargers used since October are shown.'],
+ ['ONRA network prices', 'https://joinonra.com/networks/zeon', 'usual price per kWh of Zeon, Tata Power, ChargeZone, Shell, Relux, GO EC, Jio-bp and others, updated 20 December 2026. Used where a charger has no price of its own.'],
+ ['ChargeDekho prices', 'https://chargedekho.in/prices/', 'median price by network, 18 September 2026, and that BPCL\'s ₹14 is before GST.'],
+ ['Jio-bp pulse plans', 'https://www.jiobp.com/products-and-services/EV-charging', 'prepaid packs at ₹20.25 and ₹20.75 a kWh.'],
  ['Relux, Puducherry stations', 'https://reluxelectric.com/ev-charging-stations/puducherry', 'the Kalapet charger.'],
  ['Overture Maps, December 2026', 'https://overturemaps.org/', 'the road network behind every route and distance. Contains OpenStreetMap data, © OpenStreetMap contributors, ODbL.'],
  ['Terrain Tiles on AWS', 'https://registry.opendata.aws/terrain-tiles/', 'height of the road and the relief map.'],

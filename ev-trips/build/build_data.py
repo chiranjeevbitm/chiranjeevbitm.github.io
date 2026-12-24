@@ -6,9 +6,11 @@ from PIL import Image
 from content import T, ALIAS
 from finds import F as FINDS, ON, OWN, FIX
 from chargers_extra import L as EXTRA
+from prices import price, number, station, BANNER, NET
+money = lambda c: f'about ₹{c[11]:g} per kWh, ' if c[11] else ''
 W = os.environ.get('EV_WORK', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'work'))   # routes.json, ocm.json, wiki.json (see README.md)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-R = json.load(open(f'{W}/routes.json')); OCM = json.load(open(f'{W}/ocm.json')); WIKI = json.load(open(f'{W}/wiki.json')); DET = json.load(open(f'{W}/detours.json'))
+R = json.load(open(f'{W}/routes.json')); OCM = json.load(open(f'{W}/ocm.json')); WIKI = json.load(open(f'{W}/wiki.json')); DET = json.load(open(f'{W}/detours.json')); SP = json.load(open(f'{W}/statiq_price.json'))
 OPS = {3780:'ChargeMOD',3875:'GO EC',3539:'Zeon',3436:'Tata Power',3779:'Statiq',3818:'ChargeZone',3817:'Jio-bp pulse',3777:'Relux',3778:'Shell Recharge',3821:'EESL / ANERT',3850:'Bolt.Earth',3972:'Mahindra Charge_iN',3849:'Wheels Drive',3858:'Adani TotalEnergies',3860:'Joulepoint',3851:'Rebolt',3363:'Midgard',3838:'Vijaya Power',3848:'Renoch',3929:'Hydra Charging'}
 POS = {'Om Beach':(14.5489,74.3233),'Namakkal Fort':(11.2224,78.1654),'Chandramouleshwara Temple, Hubli':(15.3769,75.1164),'Mirjan Fort':(14.4893,74.4176),'Channapatna toys':(12.6518,77.2067),'Dindigul Fort':(10.3619,77.9644),'Top Station':(10.1234,77.2451),'Shettihalli Rosary Church':(12.8696,76.0181),'Vattakottai Fort':(8.1258,77.5649),'White Town, Puducherry':(11.9312,79.8330),'Magod Falls':(14.8497,74.7517),'Fontainhas, Goa':(15.4954,73.8313),'Jog Falls':(14.2282,74.8116),'Palolem Beach':(15.0083,74.0251),'Chitradurga Fort':(14.2160,76.3989),'Sankagiri Fort':(11.4797,77.8642),'Nilgiri Mountain Railway':(11.4053,76.6961),'Eravikulam National Park':(10.0784,77.0629),'Promenade Beach':(11.9299,79.8350),
  'Kolaramma Temple':(13.1384,78.1394),'Kurudumale':(13.2099,78.3698),'Kanipakam':(13.2771,79.0353),'Chandragiri Fort':(13.5829,79.3051),'Kadiri':(14.1097,78.1552),'Talakadu':(12.2000,77.0280),'Shivanasamudra Falls':(12.2879,77.1850),'Bhadra Dam':(13.7000,75.6400),'Sakrebailu Elephant Camp':(13.8408,75.5135),'Kavaledurga Fort':(13.7189,75.1218),'Agumbe':(13.4965,75.0808),'Sringeri':(13.4161,75.2515),
@@ -31,9 +33,10 @@ def add(c):
     p = np.array([c['lon'], c['lat']]) * M
     for o in C:
         d = math.hypot(*(np.array([o['lon'], o['lat']]) * M - p))
-        if d < .06 and (o['op'] == c['op'] or not o['op'] or not c['op']) or (d < .35 and o['op'] == c['op'] and c['op'] in ('Zeon', 'Statiq') and not c.get('own')):
+        if d < .06 and (o['op'] == c['op'] or o.get('via') == c['op'] or not o['op'] or not c['op']) or (d < .35 and c['op'] in (o['op'], o.get('via')) and c['op'] in ('Zeon', 'Statiq') and not c.get('own')):
             if (c['kw'] or 0) > (o['kw'] or 0): o['kw'] = c['kw']
             o['g'] = max(o['g'] or 0, c['g'] or 0) or None; o['ac'] = max(o['ac'], c['ac'])
+            if c.get('pl') and not o.get('pl'): o['pl'], o['pd'] = c['pl'], c['pd']
             o['v'] = max(o['v'], c['v']); return
     C.append(c)
 def clean(s):
@@ -57,7 +60,9 @@ for s in json.load(open(f'{W}/statiq.json')).values():
     dc = [c for c in s['ch'] if c[0] == 'DC' and (c[1] or 0) >= 24 and 'CCS' in c[3]]; last = max([c[4][6:] + '-' + c[4][3:5] for c in dc if c[4]] or [''])
     if not dc or s['acc'] != 'public' or last < '2026-10': continue        # nobody charged there in three months, or never
     b = s['n']; o = 'GLIDA' if 'GLIDA' in b else 'ChargeMOD' if 'chargemod' in b.lower() else 'Mahindra Charge_iN' if 'Charge_iN' in b or 'Mahindra' in b else 'Shell Recharge' if b.startswith('Shell') else 'Hydra Charging' if 'Hydra' in b else 'Tata Power' if b.startswith('Tata Power') else 'Statiq'
-    add(dict(n=nice(re.sub(r'(?i)^GLIDA |^chargeMOD \|? ?|^Shell Recharge |^Hydra Charging (Station )?', '', b)) or b, op=o, kw=round(max(c[1] for c in dc)), g=sum(c[2] for c in dc), ac=0, lat=round(s['la'], 5), lon=round(s['lo'], 5), t=s['city'] or '', v=last, src='web', u=f"https://www.statiq.in/x-ev-charging-station-id-{s['id']}", own=1))
+    q = SP.get(s['id']) or {}
+    if o == 'Statiq': o = BANNER.get(q.get('bn'), o)      # many stations in the Statiq app belong to someone else
+    add(dict(via='Statiq', pg=station(o, q.get('ch', [])), rt=float(q.get('rate') or s['rate'] or 0), nr=int(q.get('nrev') or s['nrev'] or 0), n=nice(re.sub(r'(?i)^GLIDA |^chargeMOD \|? ?|^Shell Recharge |^Hydra Charging (Station )?', '', b)) or b, op=o, kw=round(max(c[1] for c in dc)), g=sum(c[2] for c in dc), ac=0, lat=round(s['la'], 5), lon=round(s['lo'], 5), t=s['city'] or '', v=last, src='web', u=f"https://www.statiq.in/x-ev-charging-station-id-{s['id']}", own=1))
 print('Zeon and Statiq', len(C))
 for d in OCM:
     if d['StatusTypeID'] in (30, 100, 150, 200, 210): continue
@@ -66,7 +71,7 @@ for d in OCM:
     if not dc: continue
     ac = max([x.get('PowerKW') or 0 for x in cn if x.get('ConnectionTypeID') in (25, 1036)] or [0])
     add(dict(n=clean(a['Title']), op=OPS.get(d['OperatorID'], ''), kw=round(max(x['PowerKW'] for x in dc)), g=sum(x.get('Quantity') or 1 for x in dc), ac=round(ac),
-             lat=round(a['Latitude'], 5), lon=round(a['Longitude'], 5), t=(a.get('Town') or '').strip(), v=(d.get('DateLastVerified') or d.get('DateLastStatusUpdate') or '')[:7],
+             lat=round(a['Latitude'], 5), lon=round(a['Longitude'], 5), t=(a.get('Town') or '').strip(), v=(d.get('DateLastVerified') or d.get('DateLastStatusUpdate') or '')[:7], pl=number(d.get('UsageCost')), pd=(d.get('DateLastVerified') or '')[:7],
              src='ocm', u=f"https://openchargemap.org/site/poi/details/{d['ID']}"))
 for n, op, t, kw, g, (la, lo), u in EXTRA:
     add(dict(n=n, op=op, kw=kw, g=g, ac=0, lat=la, lon=lo, t=t, v='2026-12', src='web', u=u))
@@ -94,7 +99,7 @@ for k, t in sorted(T.items(), key=lambda x: R[x[0]]['km']):
     near.sort(); keep = []
     for x in near:
         grp = [y for y in near if abs(y[0] - x[0]) <= 3]
-        rank = sorted(grp, key=lambda y: (-(min(C[y[3]]['kw'] or 20, 70)) - 4 * min(C[y[3]]['g'] or 1, 4) + 14 * y[1]))
+        rank = sorted(grp, key=lambda y: (-(min(C[y[3]]['kw'] or 20, 70)) - 4 * min(C[y[3]]['g'] or 1, 4) + 14 * y[1] + 3 * ((price(C[y[3]])[0] or 23) - 16)))
         if x in rank[:6]: keep.append(x)
     near = keep; dest = sorted(dest)[:14]
     pl = []
@@ -115,7 +120,7 @@ for k, t in sorted(T.items(), key=lambda x: R[x[0]]['km']):
     print(f"{k:15} {km:5.0f} km  near {len(near):3}  dest {len(dest):2}  places " + ' '.join(f"{x['id']}@{x['km']:.0f}+{x['off']:.0f}" for x in pl))
 for i in sorted(side): ref(i)
 inv = sorted(used, key=used.get)
-CH = [[C[i]['n'], C[i]['op'], C[i]['kw'] or 0, C[i]['g'] or 0, C[i]['ac'], C[i]['lat'], C[i]['lon'], C[i]['t'], C[i]['v'], C[i]['src'], C[i]['u']] for i in inv]
+CH = [[C[i]['n'], C[i]['op'], C[i]['kw'] or 0, C[i]['g'] or 0, C[i]['ac'], C[i]['lat'], C[i]['lon'], C[i]['t'], C[i]['v'], C[i]['src'], C[i]['u'], *price(C[i]), C[i].get('rt') or 0, C[i].get('nr') or 0] for i in inv]
 
 # ---------------------------------------------------------------- terrain
 BOX = dict(x0=73.3, x1=80.7, y0=7.5, y1=17.7); GW, GH = 520, 725
@@ -138,7 +143,7 @@ v = np.where(hh > .5, np.clip(np.sqrt(np.maximum(hh, 0) / 2700) * 250 + 5, 6, 25
 Image.fromarray(v, 'L').save(f'{OUT}/terrain.png', optimize=True)
 
 json.dump(dict(C=CH, T=trips), open(f'{W}/data.json', 'w'), ensure_ascii=False)
-js = '// Generated by build/build_data.py. Edit build/content.py or build/chargers_extra.py, then rebuild.\nexport const BOX=' + json.dumps(BOX) + ';\nexport const CH=' + json.dumps(CH, ensure_ascii=False, separators=(',', ':')) + ';\n// id: name, kind, lat, lon, minutes, hours, closed weekdays, why, do, tip\nexport const FINDS=' + json.dumps({k: v for k, v in FINDS.items() if any(k in l for l in ON.values())}, ensure_ascii=False, separators=(',', ':')) + ';\nexport const TRIPS=' + json.dumps(trips, ensure_ascii=False, separators=(',', ':')) + ';\n'
+js = '// Generated by build/build_data.py. Edit build/content.py, build/chargers_extra.py or build/prices.py, then rebuild.\nexport const BOX=' + json.dumps(BOX) + ';\nexport const CH=' + json.dumps(CH, ensure_ascii=False, separators=(',', ':')) + ';\n// usual price of each network, from build/prices.py: rupees per kWh, when read, what to know\nexport const NET=' + json.dumps(NET, ensure_ascii=False, separators=(',', ':'))+ ';\n// id: name, kind, lat, lon, minutes, hours, closed weekdays, why, do, tip\nexport const FINDS=' + json.dumps({k: v for k, v in FINDS.items() if any(k in l for l in ON.values())}, ensure_ascii=False, separators=(',', ':')) + ';\nexport const TRIPS=' + json.dumps(trips, ensure_ascii=False, separators=(',', ':')) + ';\n'
 open(f'{OUT}/data.js', 'w').write(js)
 
 # ---------------------------------------------------------------- KML and GPX
@@ -156,9 +161,9 @@ for k, t in trips.items():
     xy = np.array(R[k]['xy']); xy = xy[rdp(xy * M, .06)]
     pts = []
     for a, d, s, i in t['near']:
-        c = CH[i]; pts.append(('charge', f"{a:.0f} km: {c[0]}" + (f" ({c[1]})" if c[1] else ''), f"{'%d kW' % c[2] if c[2] else 'power not listed'}, {c[3] or '?'} CCS2 gun(s), {'left' if s == 'L' else 'right'} side going out. Check the operator app before you rely on it.", c[5], c[6]))
+        c = CH[i]; pts.append(('charge', f"{a:.0f} km: {c[0]}" + (f" ({c[1]})" if c[1] else ''), f"{'%d kW' % c[2] if c[2] else 'power not listed'}, {c[3] or '?'} CCS2 gun(s), {money(c)}{'left' if s == 'L' else 'right'} side going out. Check the operator app before you rely on it.", c[5], c[6]))
     for e, i in t['dest']:
-        c = CH[i]; pts.append(('charge2', f"Near the destination: {c[0]}" + (f" ({c[1]})" if c[1] else ''), f"{'%d kW' % c[2] if c[2] else 'power not listed'}, {c[3] or '?'} CCS2 gun(s). Check the operator app before you rely on it.", c[5], c[6]))
+        c = CH[i]; pts.append(('charge2', f"Near the destination: {c[0]}" + (f" ({c[1]})" if c[1] else ''), f"{'%d kW' % c[2] if c[2] else 'power not listed'}, {c[3] or '?'} CCS2 gun(s), {money(c)}check the operator app before you rely on it.", c[5], c[6]))
     for p in t['places']: pts.append(('place', p['n'], p['t'] + ' ' + p['tip'], p['lat'], p['lon']))
     for f, a, d, s, x in t['finds']: v = FINDS[f]; pts.append(('find', v[0], f"{v[7]} {v[8]} {v[9]} About {v[4]} minutes, {x} km extra driving.", v[2], v[3]))
     pm = lambda s, n, d, la, lo: f'<Placemark><name>{X(n)}</name><description>{X(d)}</description><styleUrl>#{s}</styleUrl><Point><coordinates>{lo},{la}</coordinates></Point></Placemark>'
