@@ -24,6 +24,17 @@ the first commands.
 | Recent travel plan | https://chiranjeevbitm.github.io/recent-travel-plan.html | The latest trip, in Hindi and English: day plan, places, photos, videos, budget and packing list. Now: Muzaffarpur to Kathmandu, 25 to 28 December 2026 |
 | SLM research | https://chiranjeevbitm.github.io/slm-research/ | Interview prep in two parts: NVIDIA's paper *Small Language Models are the Future of Agentic AI*, with every claim linked to its paragraph in the paper, and the RFP Automation system on Azure with its architecture diagrams |
 
+## Recent travel plan (`/recent-travel-plan.html`)
+
+This address always holds the latest trip. For a new trip, edit the data at the
+top of the script in `recent-travel-plan.html` (route `R`, stops `S`, days
+`D1` onwards, places `Z`, videos `YT`), and put its photos in a new folder
+under `assets/travel/`.
+
+Photos and the video clip in `assets/travel/nepal-2026/` come from Wikimedia
+Commons, resized. Each author and licence is listed at the foot of the page.
+Yatra One and Mukta in `assets/fonts/` are under the SIL Open Font License.
+
 ## SLM research (`/slm-research/`)
 
 A single long page laid out as a route map, with small 3D scenes beside each
