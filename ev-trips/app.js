@@ -70,7 +70,9 @@ function road(){
 $('#rd').onclick = e => { const m = e.target.closest('.more'), b = e.target.closest('.it'); if(m){ open.add(m.dataset.g); road(); } if(b) show(+b.dataset.k-1.4); };
 function show(k){ if(!W3) return; scrollTo({top:0, behavior:'smooth'}); enter(false); W3.seek(Math.max(0, k)); }
 
-const img = (k, s = '', a = '') => PH[k] ? `<img src="photos/${k}${s}.webp" alt="${esc(a)}" loading="lazy">` : `<div class="no">${esc(a)}</div>`;
+const pic = (k, s = '') => !PH[k] ? null : PH[k].u ? (s ? PH[k].u.replace(/\/\d+px-/, '/500px-') : PH[k].u) : `photos/${k}${s}.webp`;   // u: still on Wikimedia, no copy here yet
+const img = (k, s = '', a = '') => PH[k] ? `<img src="${esc(pic(k, s))}" alt="${esc(a)}" loading="lazy" referrerpolicy="no-referrer">` : `<div class="no">${esc(a)}</div>`;
+addEventListener('error', e => { const i = e.target; if(i.tagName !== 'IMG' || !i.closest('.pl,#dlg')) return; if(i.closest('.pl')){ const d = document.createElement('div'); d.className = 'no'; d.textContent = i.alt; i.replaceWith(d); } else i.remove(); }, true);
 function places(){ const t = TRIPS[id]; $('#plh').textContent = `${t.places.length} places on the way and around ${t.name.split(/ with | and /)[0]}`; $('#pls').innerHTML = t.places.map((q, i) => `<button class="pl" data-i="${i}">${img(q.id, '-s', q.n)}<strong>${esc(q.n)}</strong><small>at ${km(flip(q.km))}, ${off(q.off)}, ${hrs(q.h)}</small><span>${esc(q.t)}</span></button>`).join(''); }
 $('#pls').onclick = e => { const b = e.target.closest('.pl'); if(b) dialog(TRIPS[id].places[b.dataset.i]); };
 function dialog(q){ const c = PH[q.id], d = $('#dlg'), k = Math.max(0, flip(q.km)); d.innerHTML = `<button class="x" aria-label="Close">×</button>${c ? img(q.id, '', q.n) : ''}<div class="dl"><h3>${esc(q.n)}</h3><p>${esc(q.t)}</p><p><b>Tip:</b> ${esc(q.tip)}</p><p>At ${km(k)}, on your ${LR(side(q.s))}, ${off(q.off)}. Allow about ${hrs(q.h)}. Battery there: about ${r0(p.soc(k))}%.</p><div class="acts">${ext(nav(q), 'Navigate', 'btn yes')}${W3 ? '<button class="btn" id="see">See it on the road</button>' : ''}</div>${c ? `<p class="cr" style="margin-top:18px">Photo: ${ext(c.page, esc(c.by||'Wikimedia Commons'))}, ${c.licurl ? ext(c.licurl, esc(c.lic)) : esc(c.lic)}</p>` : ''}</div>`; d.showModal(); d.querySelector('.x').onclick = () => d.close(); const s = $('#see'); if(s) s.onclick = () => { d.close(); show(k-1.6); }; }
@@ -132,7 +134,7 @@ load(hash() || store.get('last', 'mysuru'));
 
 try {
   const {createWorld} = await import('./world.js');
-  W3 = await createWorld($('#c'), $('#labels'), {photo:k => PH[k] ? `photos/${k}-s.webp` : null, calm:matchMedia('(prefers-reduced-motion:reduce)').matches, onTick,
+  W3 = await createWorld($('#c'), $('#labels'), {photo:k => pic(k, '-s'), calm:matchMedia('(prefers-reduced-motion:reduce)').matches, onTick,
     onPick:i => { if(i.t === 'm'){ if(i.ref.id){ history.replaceState(null, '', '#'+i.ref.id); load(i.ref.id); } } else if(i.t === 'p') { W3.play(false); dialog(i.ref); } else { W3.play(false); W3.seek(Math.max(0, i.km-1)); } }});
   W3.select(id); W3.setPlan(p); window.W3 = W3; if(new URLSearchParams(location.search).has('drive')) enter(true);
 } catch(err){ console.warn('3D view is off:', err.message); document.querySelector('.hero').classList.add('flat'); $('#go').hidden = true; $('#facts').insertAdjacentHTML('afterend', '<p>The 3D road needs WebGL, which is off in this browser. Everything below still works.</p>'); }

@@ -8,6 +8,7 @@ The page itself needs no build step. These scripts only regenerate its data.
 | `chargers_extra.py` | **Edit this.** Chargers that Open Charge Map does not have yet |
 | `build_data.py` | Writes `../data.js`, `../terrain.png` and `../maps/*.kml, *.gpx` |
 | `make_photos.py` | Writes `../photos/*.webp` and `../photos.js` with credits |
+| `look/` | The one-off scripts that painted the textures and grew the trees in `../look/` |
 | `test_plan.mjs` | Checks every trip, both ways, at 400 and 360 km: never under 20%, never over 80%, at least three backups |
 | `work/` | Saved inputs: road shapes, charger export, article positions, photo credits |
 | `pipeline/` | The one-off scripts that made `work/` |
@@ -36,6 +37,23 @@ Fresh charger data: clone `https://github.com/openchargemap/ocm-export`, run
 `pipeline/ocm.py <clone>` and copy `ocm.json` to `work/`.
 
 Python needs numpy, scipy, pillow, shapely and pyarrow.
+
+Copy the remaining photos into the site: until a photo is in `../photos/`, the
+page loads it from Wikimedia Commons. Save each file named in `work/files.json`
+as `<EV_WORK>/photos/<name>.img` (one at a time: Wikimedia limits downloads), put
+`files.json`, `wiki.json` and `pick.json` beside that folder and run
+`EV_WORK=<folder> python3 make_photos.py`. A place without a photo gets a painted board.
+
+## The 3D world
+
+- `../world.js`: road, ground, towns, trees, traffic, bridges, cameras.
+- `../look.js`: sky, light, haze, materials, final picture (shadows in corners, glow, tone).
+- `../car.js`: the Curvv EV in Virtual Sunrise, shaped from photographs. `SUNRISE` is the paint colour.
+- `../props.js`: chargers, lorries, buses, autos, houses, signs.
+- `../ev-trips/?quality=high` or `?quality=low` fixes the quality. Otherwise phones and
+  small computers get the lighter version, and a slow computer steps down by itself.
+- Heights are drawn about four times steeper than real, and cars and houses about sixty times larger than the road scale.
+- Trees are baked from ez-tree by Daniel Greenheck (MIT). The renderer is three.js (MIT).
 
 ## The battery model (`../planner.js`)
 
