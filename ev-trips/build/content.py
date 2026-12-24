@@ -218,3 +218,173 @@ T['varkala'] = dict(name='Varkala with Kochi and Alappuzha', tag='Long drive', d
  stay=['Crowne Plaza Kochi, Maradu: GO EC 80 kW on site','Cassia Regency, Alappuzha: GO EC 30 kW on site, Zeon 60 kW nearby','In Varkala, KVE Charge (60 kW) is a short drive from the cliff'],
  plan=[('Day 1',['Leave at 5:30, charge near Salem and Avinashi','Thrissur or Kochi by evening']),('Day 2',['Fort Kochi']),('Day 3',['Alappuzha backwaters']),('Day 4',['Down the coast through Kollam to Varkala']),('Day 5',['Beach day, Jatayu if you feel like it']),('Day 6',['Long drive home, or break it at Coimbatore'])],
  warn=['NH66 in Kerala has long stretches under construction. Distances are short but average speeds are low.','Install ChargeMOD and GO EC before you cross the border.'])
+
+# ---------------------------------------------------------------- second set, December 2026
+T['shivanasamudra'] = dict(name='Shivanasamudra and Talakadu', tag='First drive', days=1, season='August to January',
+ line='Twin waterfalls on the Kaveri and a town of temples half buried in sand.',
+ why='The whole loop fits in one battery, so this is the trip to learn country roads without thinking about chargers.',
+ places=[
+  ('mekedatu','Sangama and Mekedatu','Mekedatu',2.5,'Two rivers meet at Sangama, then the Kaveri squeezes through a rock gorge at Mekedatu, "goat\'s leap".','A detour of its own, about 37 km from Kanakapura. When the river runs high only the view is open.'),
+  ('shivanasamudra','Shivanasamudra Falls','Shivanasamudra Falls',2.5,'The Kaveri splits and drops as two falls: Gaganachukki, seen from a platform, and Barachukki, where steps lead down.','Barachukki shuts its gate at 17:00. No swimming at either fall: the current is deadly and dam releases come without warning.'),
+  ('talakadu','Talakadu','Talakadu',2,'Hoysala and Ganga temples that spent centuries under river dunes. You walk between them on sand under eucalyptus.','Wear sandals, it is a barefoot walk between shrines and the sand heats up by noon.'),
+  ('somanathapura','Somanathapura','Chennakeshava Temple, Somanathapura',1.5,'The most complete Hoysala temple of all, a star-shaped jewel from 1258.','25 km beyond Talakadu, and you can go home by the Mysuru expressway with its many chargers.')],
+ stay=['Do it as a day trip. If you want a night, Hotel Mayura near Barachukki is run by the state tourism department: ask for a 15 A socket, there is no fast charger','Mysuru is 45 km from Talakadu and has the best choice of rooms with chargers'],
+ plan=[('Day 1',['Leave at 6:00 by Kanakapura Road, breakfast on the way','Barachukki when the gate opens at 8:00, then the Gaganachukki view','Talakadu before noon, lunch in Malavalli or T. Narasipura','Somanathapura, then home by the Mysuru expressway'])],
+ warn=['There is no cluster of fast chargers near the falls. Leave home at 80% or more and you will not need one.','After March the river is thin and the falls can shrink to a trickle.'])
+
+T['tirupati'] = dict(name='Tirupati and Srikalahasti', tag='Temple town', days=2, season='September to March',
+ line='The hill of Venkateswara, with thousand-year-old temples and very good dosa on the way.',
+ why='Fast chargers now stand every 10 to 20 km through Kolar, and Tirupati itself has a 240 kW hub.',
+ places=[
+  ('kolaramma','Kolaramma Temple, Kolar','Kolaramma Temple',.75,'A Chola temple with fine soapstone-smooth carving, and a scorpion goddess who takes your coin.','Five minutes off the highway.'),
+  ('avani','Avani','Avani, Kolar',1.5,'A cluster of Nolamba and Chola shrines under a granite hill linked with Sita and the birth of Lava and Kusha.','The hill path is short and rocky.'),
+  ('kurudumale','Kurudumale','Kurudumale',1,'A giant single-stone Ganesha, about 4 metres tall, that pilgrims greet before Tirupati.','Commonly open 6:30 to 13:00 and from 15:00.'),
+  ('kanipakam','Kanipakam','Kanipakam',1.5,'The Ganesha that is said to be growing inside a well, in a temple from the Chola years.','Open from early morning until about 21:30. Tuesdays and Chaturthi are crowded.'),
+  ('chandragiri','Chandragiri Fort','Chandragiri Fort',1.5,'The last capital of Vijayanagara. The Raja Mahal stands under a wall of rock.','Closed on Fridays.'),
+  ('tirumala','Sri Venkateswara Temple, Tirumala','Venkateswara Temple, Tirumala',6,'One of the most visited temples on earth, on seven hills above the city.','Book your darshan on the official TTD website weeks ahead. Everything else fits around that slot.'),
+  ('kapila','Kapila Theertham','Kapila Theertham',.75,'A waterfall that lands in a temple tank at the foot of the hill.','Strongest after the November rains.'),
+  ('tiruchanur','Padmavathi Temple, Tiruchanur','Padmavathi Temple',1,'The goddess Padmavathi\'s own temple. Tradition says a Tirumala visit is complete only after this.','Dawn is calmest.'),
+  ('srikalahasti','Srikalahasti','Srikalahasteeswara temple',2,'The Vayu linga, where the lamp flickers with no wind, beside the Swarnamukhi river.','37 km from Tirupati. Kalamkari artists work in the lanes nearby.')],
+ stay=['Fortune Select Grand Ridge, Tirupati: 120 kW on site','Marasa Sarovar Premiere, Tirupati: Statiq 120 kW on site','TTD rooms on Tirumala: book on the official site and leave the car charged, there is no fast charger on the hill to count on'],
+ plan=[('Day 1',['Leave at 5:30, Mulbagal dosa and a charge near Kolar','Kurudumale or Kanipakam, then Tirupati by early afternoon','Kapila Theertham, or drive up for an evening slot']),('Day 2',['Tirumala darshan at your booked time','Tiruchanur, or Srikalahasti if you are done by noon','Charge at Tirupati and drive home'])],
+ warn=['The two ghat roads are one-way, usually open from 3:00 to midnight. Cars are checked at Alipiri, and coming down faster than the fixed minimum time (guides say 40 minutes) gets you fined, so let regeneration do the work.','No alcohol, meat or tobacco may go up the hill, not even in the boot.','Friday evening to Sunday and all long holidays are very crowded.'])
+
+T['gandikota'] = dict(name='Gandikota and Belum Caves', tag='Adventure', days=2, season='November to February',
+ line='A red gorge on the Penna, a fort on its rim and a cave that runs for kilometres.',
+ why='The closest thing India has to a canyon, and it lies inside one charge of Bagepalli if you plan the way back.',
+ places=[
+  ('kadiri','Kadiri Narasimha Temple','Kadiri',1,'A huge Vijayanagara gateway in a busy small town, and a hall with painted ceilings.','Right beside your road.'),
+  ('marrimanu','Thimmamma Marrimanu','Thimmamma Marrimanu',1.5,'One banyan that covers more than two hectares, once in the record books as the largest in the world.','About 25 km from Kadiri.'),
+  ('gandikota','Gandikota','Gandikota',4,'The gorge view is a short scramble behind the Ranganatha temple. The fort also holds a granary and the Jamia Masjid.','Be on the rocks 20 minutes before sunrise. There are no railings, keep children by the hand.'),
+  ('belum','Belum Caves','Belum Caves',2,'The longest cave open to visitors on the Indian plains: about 1.5 km of lit passages.','Roughly 10:00 to 17:00, last entry near 16:30. It is hot and humid inside, carry water.'),
+  ('tadipatri','Bugga Ramalingeswara Temple, Tadipatri','Bugga Ramalingeswara Temple',1.5,'Two late Vijayanagara temples with stone work as fine as jewellery, one on the river, one in the town.','Closed roughly 13:00 to 16:00.')],
+ stay=['Haritha Resort, Gandikota (state tourism): basic rooms beside the fort. Ask for a 15 A socket when you book','Camps on the plateau: fun, but there is no charging','Proddatur and Tadipatri have plain town hotels and the nearest fast chargers'],
+ plan=[('Day 1',['Leave at 5:30 and charge to 80% at Bagepalli, 100 km out','Kadiri temple, or the great banyan','Reach Gandikota by 15:00, sunset over the gorge']),('Day 2',['Sunrise, then the fort','Belum Caves at 10:00, Tadipatri after lunch','Home by Anantapur and NH44, which has far more fast chargers'])],
+ warn=['From Bagepalli to Gandikota there is no dependable fast charger on the road: 177 km. Leave Bagepalli at 80% and hold 80 km/h.','Charge at Proddatur, about 30 km away, before you go home, or return by Tadipatri and Anantapur.','Do not drive the Kadiri and Muddanur stretches after dark: unlit, with tractors and animals.'])
+
+T['agumbe'] = dict(name='Agumbe and Sringeri', tag='Hills', days=3, season='October to February',
+ line='Rainforest, a hill of sunsets, an elephant camp and the Sharada temple on the Tunga.',
+ why='Green all the way after Shivamogga, and there is now a 180 kW charger at Thirthahalli, just before the forest.',
+ places=[
+  ('amruthapura','Amruteshvara Temple','Amrutesvara Temple, Amruthapura',1,'A Hoysala temple from 1196 with 140 carved panels of the epics, and almost nobody there.','A few kilometres off the road near Tarikere.'),
+  ('bhadradam','Bhadra Dam, Lakkavalli','Bhadra Dam',1.5,'A long lake against the Bhadra tiger reserve. River terns nest on its islands from January to May.','Boats and safaris go from River Tern Lodge.'),
+  ('tyavarekoppa','Tyavarekoppa Safari','Tyavarekoppa Lion and Tiger Safari',2,'Lions, tigers and deer from a caged bus, 10 km from Shivamogga.','10:00 to 13:00 and 14:15 to 17:00. Closed on Tuesdays.'),
+  ('sakrebailu','Sakrebailu Elephant Camp','Sakrebailu Elephant Camp',1.5,'Forest-department elephants come to the Tunga backwater to be bathed and fed.','Only about 8:30 to 11:00. After that they walk back into the forest.'),
+  ('kavaledurga','Kavaledurga Fort','Kavaledurga Fort',3,'A ruined Nayaka fort in the forest, with a palace floor, a pond and a sea view on a clear evening.','About 5 km of walking in all. Entry closes by 17:00.'),
+  ('kundadri','Kundadri Hill','Kundadri',1.5,'A single huge rock with a Jain temple and pools on top. You can drive almost all the way.','The last bends are steep and narrow. Go for sunrise.'),
+  ('agumbe','Agumbe Sunset Point','Agumbe',2,'One of the wettest places in India, and the plains and the sea at your feet at sunset.','Clearest from November to January.'),
+  ('sringeri','Sringeri Sharada Peetham','Sringeri',2.5,'Shankaracharya\'s first matha, the Vidyashankara temple with its zodiac pillars, and tame fish in the Tunga.','Morning darshan 6:00 to 14:00, evening from 17:00. 28 km from Agumbe.')],
+ stay=['Hotel Medha Grand, Thirthahalli: 180 kW on site, the most useful room on this trip','Harsha The Fern, Shivamogga: 120 kW on site, for a slower first day','Home stays in and around Agumbe: ask for a 15 A socket and pay for the units'],
+ plan=[('Day 1',['Leave at 5:30, breakfast at Kyathsandra','Amruthapura, lunch and a charge at Shivamogga','Tyavarekoppa or straight on to Thirthahalli, sunset at Agumbe']),('Day 2',['Kundadri at sunrise, then Sringeri','Falls or Kavaledurga in the afternoon','Night charge at Thirthahalli']),('Day 3',['Sakrebailu elephants at 8:30','Charge at Shivamogga and drive home'])],
+ warn=['Agumbe village itself has no fast charger. Arrive with 60% and use Thirthahalli, 32 km back.','From June to September it rains for days, there are leeches, and the ghat can close after landslides. Heavy vehicles are banned then, cars are not.','The forest road is dark and narrow. Finish driving by 18:30.'])
+
+T['mahabalipuram'] = dict(name='Kanchipuram and Mahabalipuram', tag='Coast', days=3, season='November to February',
+ line='Biryani country, silk looms and a temple with its feet in the sea.',
+ why='The old Chennai highway has 120 kW chargers all along, and you never need to enter Chennai.',
+ places=[
+  ('vellorefort','Vellore Fort','Vellore Fort',1.5,'A complete 16th-century fort with water still in its moat and the superb Jalakandeswarar temple inside.','Fort 8:00 to 18:00.'),
+  ('sripuram','Golden Temple, Sripuram','Sripuram',2,'A temple under sheets of gold, reached by a long star-shaped walkway through gardens.','8:00 to 20:00. Phones and cameras stay in the locker.'),
+  ('kailasanathar','Kailasanathar Temple','Kailasanathar Temple, Kanchipuram',1,'Kanchipuram\'s oldest temple, about 700 CE, in sandstone with 58 small shrines around the court.','Opens again near 16:00, when the light turns the stone gold.'),
+  ('ekambareswarar','Ekambareswarar Temple','Ekambareswarar Temple (Kanchipuram)',1.5,'A 59-metre gateway and a very old mango tree. This is the earth linga of the five elements.','Closed from about 12:30 to 16:00.'),
+  ('varadharaja','Varadharaja Perumal Temple','Varadharaja Perumal Temple, Kanchipuram',1.5,'A hundred-pillared hall whose stone chains are cut from one block.','Look for the golden lizard on the ceiling.'),
+  ('descent','Arjuna\'s Penance and Krishna\'s Butterball','Descent of the Ganges (Mahabalipuram)',1.5,'A whole cliff carved with elephants, gods and a cat on one leg, and a boulder that refuses to roll.','Free to see, best before 9:00.'),
+  ('rathas','Five Rathas','Pancha Rathas',1,'Five temples, each cut from a single rock in the 7th century.','One ticket covers the rathas and the Shore Temple on the same day.'),
+  ('shoretemple','Shore Temple','Shore Temple',1.5,'Two spires against the Bay of Bengal, standing since about 700 CE.','6:00 to 18:00. Sunrise is the moment.'),
+  ('crocbank','Madras Crocodile Bank','Madras Crocodile Bank Trust',2,'Thousands of crocodiles, some very large, and serious conservation work.','9:00 to 17:00. Closed on Mondays.')],
+ stay=['Four Points by Sheraton, Mahabalipuram: 60 kW on site','Radisson Blu Temple Bay, Mahabalipuram: Zeon charger on site','Regency by GRT, Kanchipuram: Zeon charger on site'],
+ plan=[('Day 1',['Leave at 5:30, charge at Vaniyambadi, early biryani at Ambur','Vellore Fort or the Golden Temple','Kanchipuram temples from 16:00, night there']),('Day 2',['Silk weavers in the morning','Mahabalipuram by noon, the rathas and the penance rock in the evening']),('Day 3',['Sunrise at the Shore Temple','Crocodile Bank or DakshinaChitra, then home'])],
+ warn=['Temples here close from about 12:30 to 16:00. Plan driving, lunch and charging for those hours.','The new expressway from Hoskote is open only in part, about 100 km. The route on this page uses the old highway, where the chargers are.','October to early December is cyclone season on this coast.'])
+
+T['udupi'] = dict(name='Udupi and the coast', tag='Coast', days=3, season='October to February',
+ line='Down the Shiradi Ghat to Krishna\'s town, a lighthouse on a rock and an island of stone columns.',
+ why='NH75 to Hassan is the best-charged road in this guide, and the coast road has a fast charger every 10 km.',
+ places=[
+  ('shravanabelagola','Shravanabelagola','Gommateshwara statue',2,'The 57-foot monolith of Bahubali, cut around 981 CE.','12 km off the road from Channarayapatna. Go early, the rock burns by 11:00.'),
+  ('manjarabad','Manjarabad Fort','Manjarabad Fort',1.25,'Tipu Sultan\'s star-shaped fort of 1792 above the ghat. About 250 steps.','8:00 to 18:00, free. Park at the foot.'),
+  ('dharmasthala','Dharmasthala','Dharmasthala',3,'A Shiva temple run by a Jain family that feeds thousands every day, and a remarkable car museum.','A detour. Dress modestly.'),
+  ('panambur','Panambur Beach','Panambur Beach',1.5,'Mangaluru\'s cleanest city beach, with lifeguards and food stalls.','Good sunset stop beside NH66.'),
+  ('saavira','Thousand Pillar Basadi, Moodabidri','Saavira Kambada Basadi',1.25,'A Jain temple from 1430 where no two pillars match.','A loop by Moodabidri and Karkala, instead of the coast road, adds little.'),
+  ('karkala','Bahubali of Karkala','Gommateshwara statue, Karkala',1,'A 42-foot monolith from 1432 on a bare rock hill.','The great anointing is announced for 18 to 28 February 2027: wonderful, and packed.'),
+  ('kaup','Kaup Beach and Lighthouse','Kaup, Karnataka',1.5,'A lighthouse from 1901 on a rock in the surf. You can usually climb it late in the afternoon.','Sunset. Swim only where the guards allow.'),
+  ('krishnamatha','Sri Krishna Matha, Udupi','Udupi Sri Krishna Matha',1.5,'Krishna is seen through a silver window with nine holes. Eight mathas take turns to serve here.','Mornings before 9:00. Simple free meals at noon.'),
+  ('stmary','St Mary\'s Islands','St. Mary\'s Islands',3,'Columns of basalt from the time Madagascar split from India. Boats leave from Malpe.','October to May, about 9:00 to 17:00, if the sea is calm.'),
+  ('manipal','Hasta Shilpa Heritage Village','Manipal',2,'Whole old houses, saved and rebuilt in a garden near Manipal.','10:00 to 17:00, last ticket about 15:00, closed on Mondays.')],
+ stay=['Country Inn & Suites, Manipal: 120 kW on site','Shambhavi Hotel, Manipal: Zeon 120 kW on site','Hotel Samrat Grand, Sakleshpur: Zeon 24 kW, if you want to break the drive before the ghat'],
+ plan=[('Day 1',['Leave at 5:30, breakfast and charge at Yediyur','Top up at Hassan, Manjarabad Fort, down the ghat before 14:00','Coast road with a stop at Kaup for sunset']),('Day 2',['Krishna Matha early, island by the first boat','Heritage Village after lunch, Malpe in the evening']),('Day 3',['Home by Karkala and Moodabidri, or straight up the ghat','Charge at Hassan'])],
+ warn=['The Shiradi Ghat road is wide and new except for a 26 km two-lane concrete part between Maranahalli and Addahole. In the monsoon it can close after landslides: check before you leave.','Climbing home up the ghat costs about 10% more battery than coming down. Start the climb with at least 60%.'])
+
+T['badami'] = dict(name='Badami, Aihole and Pattadakal', tag='History', days=4, season='October to February',
+ line='Red cliffs, a green lake and the workshop where the Indian temple was invented.',
+ why='Hampi\'s older cousin with a tenth of the crowd. The highway is strong up to Hosapete, so charge there and arrive relaxed.',
+ places=[
+  ('chitradurga','Chitradurga Fort','Chitradurga Fort',2.5,'Seven rings of walls over granite hills.','A good long stop while the car charges in town.'),
+  ('tbdam','Tungabhadra Dam','Tungabhadra Dam',1,'A wide lake at Hosapete, with a garden and an evening fountain.','Beside your charging stop.'),
+  ('itagi','Mahadeva Temple, Itagi','Mahadeva Temple (Itagi)',1.25,'Finished in 1112 and called the "emperor among temples" in its own inscription.','A detour west of Koppal, and you will probably be alone.'),
+  ('aihole','Aihole','Durga temple, Aihole',2.5,'More than a hundred early temples in one village: a school of design in stone. The rounded Durga temple is the star.','The museum is closed on Fridays.'),
+  ('pattadakal','Pattadakal','Pattadakal',2,'A UNESCO site where northern and southern temple towers stand side by side.','Late afternoon light is best.'),
+  ('mahakuta','Mahakuta','Mahakuta group of temples',1,'Small old temples around a spring-fed pool where families still bathe.','Between Badami and Pattadakal.'),
+  ('banashankari','Banashankari Temple','Banashankari Amma Temple',.75,'A temple with a grand stepped tank. Its month-long fair is in January.','Women sell jolada rotti and curries from baskets outside.'),
+  ('badamicaves','Badami Cave Temples','Badami cave temples',2.5,'Four caves cut into the red cliff in the 6th century, with an 18-armed dancing Shiva.','Go at opening time. Hold on to food and bags: the monkeys are bold.'),
+  ('bhutanatha','Agastya Lake and Bhutanatha','Bhutanatha group of temples, Badami',1.5,'Temples at the edge of a green lake under the cliffs.','Sunset from the lake steps.'),
+  ('kudalasangama','Kudalasangama','Kudalasangama',1.5,'Where the Krishna and Malaprabha meet, and where Basavanna spent his last years.','About 60 km from Badami. Combine with Ilkal.')],
+ stay=['Hotels on Station Road and Ramdurg Road in Badami: none lists a fast charger, so ask for a 15 A socket and charge overnight','Hosapete for the first night if you leave late: 120 kW chargers in town'],
+ plan=[('Day 1',['Leave at 5:00, charge at Chitradurga','Lunch and charge to 80% at Hosapete','Badami by evening, sunset at the lake']),('Day 2',['Caves at opening time, north fort','Banashankari for lunch, Mahakuta']),('Day 3',['Pattadakal and Aihole','Kudalasangama or the Ilkal weavers']),('Day 4',['Leave at 6:00, charge at Hosapete and Chitradurga, home by evening'])],
+ warn=['This is the thinnest road for charging in the guide. Badami has no dependable fast charger; the nearest listed one is a single 30 kW unit about 35 km away. Leave Hosapete at 80%, and arrange a wall socket at your hotel before you travel.','April and May pass 40°C. The rock gives the heat back until night.'])
+
+T['kodaikanal'] = dict(name='Kodaikanal', tag='Hills', days=3, season='September to May',
+ line='A star-shaped lake at 2,100 metres, pine forests and cliffs that end in cloud.',
+ why='The Salem and Dindigul highway has a 120 kW charger every few kilometres, with two more right before the climb.',
+ places=[
+  ('namakkal','Namakkal Fort','Namakkal Fort',1,'A fort on one smooth white rock in the middle of the town.','A quick climb while the car charges below.'),
+  ('dindigulfort','Dindigul Fort','Dindigul Fort',1.5,'A Madurai Nayak fort on a rock shaped like a pillow, with wide views.','Go before 10:00.'),
+  ('silvercascade','Silver Cascade','Silver Cascade Falls',.5,'A tall roadside fall, 8 km before the town.','Traffic jams here: park properly.'),
+  ('kodailake','Kodaikanal Lake','Kodaikanal Lake',2,'A lake made in 1863. Row, cycle around it, or just walk the 5 km shore.','Before 8:00 the mist is on the water and the shore is yours.'),
+  ('coakers','Coaker\'s Walk','Coaker\'s Walk',1,'A kilometre of path along the edge of the plains.','7:00 to 19:00. Clouds usually close in after 14:30.'),
+  ('pillarrocks','Pillar Rocks','Pillar Rocks, Kodaikanal',1,'Three granite pillars, about 120 metres high, playing hide and seek with the fog.','9:00 to 16:00. Morning.'),
+  ('gunacave','Guna Cave','Guna Caves',1,'Deep chambers between the rocks, made famous by two films. You see them from behind a fence.','Close to Pillar Rocks and the pine forest.'),
+  ('berijam','Berijam Lake','Berijam Lake',3,'A silent lake inside the forest. Only a few vehicles go in each day.','Needs a forest-department permit. About 9:00 to 15:00, and not on every weekday.'),
+  ('poombarai','Poombarai','Poombarai',2,'Terraced fields of garlic and carrot, and an old Murugan temple.','The most beautiful drive from Kodaikanal, 18 km each way.')],
+ stay=['Green Pastures by Hill Country, Kodaikanal: Zeon 60 kW, the only fast charger up in the hills','Kodai Resort, JC Residency, Great Trails by GRT and The Kodaikanal Club: slow chargers of 7 to 22 kW, ideal overnight'],
+ plan=[('Day 1',['Leave at 5:00, breakfast and charge near Omalur','Dindigul biryani for lunch','Charge at Batlagundu, climb in daylight']),('Day 2',['Lake at dawn, Coaker\'s Walk, Pillar Rocks','Poombarai and Mannavanur in the afternoon']),('Day 3',['Coffee, cheese and chocolate, then roll down with regeneration','Charge at Dindigul, home by night'])],
+ warn=['Every visiting car needs a free e-pass from epass.tnega.org. The High Court limits cars to 4,000 a day, 6,000 at weekends, and has asked for priority for electric cars. Get it before you leave.','The climb from Batlagundu gains 1,750 metres in 60 km and uses about 25% of the battery. Start it with 70%.','Single-use plastic bottles are banned in the hills.'])
+
+T['thanjavur'] = dict(name='Thanjavur and Chettinad', tag='History', days=4, season='November to February',
+ line='The great Chola temple, a dam older than most countries and mansions with ballrooms.',
+ why='A long drive that stays easy: 120 kW chargers from Salem to Trichy, at Thanjavur, and at Karaikudi where it ends.',
+ places=[
+  ('namakkal','Namakkal Fort','Namakkal Fort',1,'A fort on one smooth white rock in the middle of the town.','A quick climb while the car charges below.'),
+  ('srirangam','Ranganathaswamy Temple, Srirangam','Ranganathaswamy Temple, Srirangam',2.5,'A whole town inside seven walls and 21 gateways: the largest living temple in India.','The view from the roof terrace is worth the small ticket.'),
+  ('rockfort','Rockfort, Tiruchirappalli','Tiruchirappalli Rock Fort',1.5,'More than 400 steps through the rock to a Ganesha above the city.','Sunset, with the lights of Srirangam coming on.'),
+  ('kallanai','Kallanai (Grand Anicut)','Kallanai Dam',1,'A dam laid across the Kaveri by a Chola king about 1,900 years ago, and still working.','You can drive over it.'),
+  ('bigtemple','Brihadisvara Temple','Brihadisvara Temple, Thanjavur',2.5,'Raja Raja Chola\'s temple of 1010, with a 63-metre tower and a capstone of some 80 tonnes.','6:00 to 12:30 and 16:00 to 20:30. The evening glow is unforgettable.'),
+  ('tanjorepalace','Thanjavur Palace','Thanjavur Maratha Palace',2,'Chola bronzes, the painted durbar hall and the Saraswathi Mahal library.','The bronze gallery alone deserves an hour. Closed for lunch.'),
+  ('darasuram','Airavatesvara Temple, Darasuram','Airavatesvara Temple',1.5,'The finest Chola carving, with a hall shaped like a stone chariot.','33 km from Thanjavur.'),
+  ('gangaikonda','Gangaikonda Cholapuram','Gangaikonda Cholapuram',1.5,'Rajendra Chola\'s capital: a softer, curving sister of the Big Temple in the middle of green fields.','70 km from Thanjavur. Pair it with Darasuram.'),
+  ('sittanavasal','Sittanavasal','Sittanavasal Cave',1.5,'A Jain cave with a painted lotus pond from the 9th century on its ceiling.','About 10:00 to 18:00.'),
+  ('thirumayam','Thirumayam Fort','Thirumayam Fort',1.25,'A ring fort of 1687 with two rock-cut temples at its foot.','The sun is fierce on top, go late.'),
+  ('kanadukathan','Chettinad mansions, Kanadukathan','Kanadukathan Palace',2.5,'Streets of merchant houses with Burma teak, Belgian glass and egg-white plaster.','Several open 9:00 to 17:00 for a small fee.')],
+ stay=['Hotel NN Palace, Thanjavur: Zeon 120 kW on site','Hotel Grand Ashok, Thanjavur: Zeon 120 kW on site','Hotel Malar, Karaikudi: 120 kW on site','Visalam or Chidambara Vilas, for a night in a real mansion: ask about a 15 A socket'],
+ plan=[('Day 1',['Leave at 5:00, charge near Salem','Srirangam by late afternoon, Rockfort at sunset','Night at Trichy or Thanjavur']),('Day 2',['Big Temple at 6:00, palace and bronzes','Darasuram and the bronze makers, Big Temple again after dark']),('Day 3',['Sittanavasal and Thirumayam','Chettinad lunch, mansions and tiles']),('Day 4',['Antique lane at Karaikudi, then home by Trichy with two charges'])],
+ warn=['Between Thanjavur and Karaikudi, about 100 km, there is little on the road except Thirumayam. Leave Thanjavur at 70% or more.','Temples close from about 12:30 to 16:00.','Pongal, in the middle of January, is lovely in the villages and hard for rooms.'])
+
+T['hyderabad'] = dict(name='Hyderabad', tag='Big city', days=4, season='November to February',
+ line='One straight highway to Charminar, Golconda and the best biryani argument in India.',
+ why='NH44 has become a true EV road: 120 to 480 kW chargers from Penukonda to the city, most of them used every day.',
+ places=[
+  ('lepakshi','Veerabhadra Temple, Lepakshi','Veerabhadra Temple, Lepakshi',2,'The hanging pillar and the painted ceilings, 15 km off the highway.','Good on the way home, when you know your times.'),
+  ('gooty','Gooty Fort','Gooty Fort',2,'A shell-shaped ring of walls on bare hills above the highway.','A stiff climb without shade: early or not at all.'),
+  ('kondareddy','Konda Reddy Buruju, Kurnool','Konda Reddy Fort',.75,'The last tower of Kurnool\'s fort, in the middle of the old town.','Halfway point: charge, eat, stretch.'),
+  ('alampur','Navabrahma Temples, Alampur','Alampur Navabrahma Temples',1.5,'Nine red Chalukya temples from the 7th century, near the meeting of the Tungabhadra and the Krishna.','Close to Kurnool and the highway. Cousins of Pattadakal.'),
+  ('pillalamarri','Pillalamarri','Pillalamarri',1,'A banyan about 700 years old that covers more than an acre, with a small museum.','At Mahabubnagar, a short detour. You see the tree from behind a fence.'),
+  ('equality','Statue of Equality','Statue of Equality (Ramanuja)',2,'A 66-metre seated Ramanuja ringed by 108 temples.','South of the city, before the traffic. Check the closed day on its website.'),
+  ('charminar','Charminar','Charminar',2,'Four minarets of 1591 and the bazaars around them.','Come after 20:00 for the lights, or at 7:00 for empty streets.'),
+  ('chowmahalla','Chowmahalla Palace','Chowmahalla Palace',2,'The Nizams\' palace, with chandeliers, courtyards and a hall of old cars.','10:00 to 17:00, closed on Fridays.'),
+  ('salarjung','Salar Jung Museum','Salar Jung Museum',2.5,'One man\'s giant collection: the veiled Rebecca, clocks and jade.','10:00 to 17:00, closed on Fridays. The musical clock draws a crowd every hour.'),
+  ('golconda','Golconda Fort','Golconda',3,'Clap at the gate and be heard at the top. The Koh-i-Noor came through here.','9:00 to 17:00. The sound and light show starts at 18:30 from November to February.'),
+  ('qutbshahi','Qutb Shahi Tombs','Qutb Shahi tombs',1.5,'Onion domes in a restored garden, a kilometre from Golconda.','About 9:30 to 16:30. Do it before the fort.')],
+ stay=['City hotels: pick one near Hitec City, Banjara Hills or Shamshabad and ask for parking with a charger. The city has dozens of fast chargers, so it need not be on site','Kurnool, if you want to split the drive: several 120 to 360 kW chargers near the town'],
+ plan=[('Day 1',['Leave at 5:00, breakfast at Bagepalli','Charge near Anantapur or Gooty, lunch and Alampur at Kurnool','Reach the city by 18:00']),('Day 2',['Old city on foot: Charminar, Laad Bazaar, Chowmahalla','Salar Jung, then biryani']),('Day 3',['Qutb Shahi tombs and Golconda, with the evening show']),('Day 4',['Statue of Equality on the way out','Home with charges at Kurnool and Anantapur'])],
+ warn=['It is 570 km. Split it with a night at Kurnool if you are alone at the wheel.','NH44 tempts you to drive at 110. At that speed the range drops by about a quarter and you gain nothing, because you charge once more.','From March to June it is above 40°C, and the air conditioning takes its share.'])
+
+ALIAS = {   # places without an article of their own: which article to link to
+ 'Pillar Rocks, Kodaikanal': 'Kodaikanal', 'Coaker\'s Walk': 'Kodaikanal', 'Sakrebailu Elephant Camp': 'Shimoga'}

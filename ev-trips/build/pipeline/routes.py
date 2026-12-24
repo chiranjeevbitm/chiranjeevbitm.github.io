@@ -14,11 +14,22 @@ P={'blr':(77.5946,12.9716),'hebbal':(77.592,13.046),'nelamangala':(77.392,13.098
 'nh44':(78.16646,12.57644),'dharmapuri':(78.150,12.125),'salem':(78.115,11.670),'namakkal':(78.175,11.215),'karur':(78.070,10.940),'dindigul':(77.965,10.375),'madurai':(78.100,9.930),'ramnad':(78.835,9.365),'rameswaram':(79.3170,9.2880),
 'kovilpatti':(77.865,9.175),'tirunelveli':(77.745,8.735),'thovalai':(77.5088,8.2285),'madurai2':(78.045,9.905),'nagercoil':(77.430,8.185),'kanyakumari':(77.5500,8.0800),
 'avinashi':(77.268,11.193),'udumalpet':(77.247,10.585),'marayoor':(77.161,10.276),'munnar':(77.0595,10.0889),
-'palakkad':(76.690,10.780),'thrissur':(76.265,10.515),'kochi':(76.312,9.985),'alappuzha':(76.330,9.500),'kollam':(76.590,8.890),'varkala':(76.7160,8.7330)}
+'palakkad':(76.690,10.780),'thrissur':(76.265,10.515),'kochi':(76.312,9.985),'alappuzha':(76.330,9.500),'kollam':(76.590,8.890),'varkala':(76.7160,8.7330),
+'kanakapura':(77.420,12.546),'malavalli':(77.060,12.386),'bluff':(77.168,12.294),'talakadu':(77.030,12.190),'kolar':(78.130,13.137),'chittoor':(79.100,13.217),'tirupati':(79.419,13.629),'gandikota':(78.2850,14.8130),
+'shivamogga':(75.570,13.930),'thirthahalli':(75.240,13.690),'agumbe':(75.090,13.503),'vellore':(79.130,12.920),'kanchipuram':(79.700,12.834),'mahabalipuram':(80.192,12.617),
+'sakleshpur':(75.785,12.942),'mangaluru':(74.856,12.880),'udupi':(74.752,13.341),'badami':(75.676,15.920),'batlagundu':(77.760,10.165),'kodaikanal':(77.489,10.238),
+'trichy':(78.690,10.800),'thanjavur':(79.132,10.783),'karaikudi':(78.780,10.070),'kurnool':(78.040,15.828),'hyderabad':(78.4747,17.3616)}
 T={'mysuru':'blr srirangapatna mysuru','lepakshi':'blr lepakshi','chikkamagaluru':'blr hassan belur chikkamagaluru',
 'coorg':'blr srirangapatna kushalnagar madikeri','ooty':'blr srirangapatna gundlupet theppakadu gudalur ooty','wayanad':'blr srirangapatna gundlupet kalpetta',
 'puducherry':'blr krishnagiri tiruvannamalai puducherry','hampi':'blr hampi','gokarna':'blr hubli yellapur gokarna','goa':'blr hubli mollem panaji',
-'munnar':'blr nh44 salem udumalpet munnar','rameswaram':'blr nh44 salem madurai rameswaram','kanyakumari':'blr nh44 salem madurai2 thovalai kanyakumari','varkala':'blr nh44 salem palakkad kochi alappuzha varkala'}
+'munnar':'blr nh44 salem udumalpet munnar','rameswaram':'blr nh44 salem madurai rameswaram','kanyakumari':'blr nh44 salem madurai2 thovalai kanyakumari','varkala':'blr nh44 salem palakkad kochi alappuzha varkala',
+'shivanasamudra':'blr kanakapura malavalli bluff talakadu','tirupati':'blr kolar chittoor tirupati','gandikota':'blr gandikota','agumbe':'blr tumakuru shivamogga thirthahalli agumbe',
+'mahabalipuram':'blr krishnagiri vellore kanchipuram mahabalipuram','udupi':'blr hassan sakleshpur mangaluru udupi','badami':'blr hospet badami','kodaikanal':'blr nh44 salem dindigul batlagundu kodaikanal',
+'thanjavur':'blr nh44 salem namakkal trichy thanjavur karaikudi','hyderabad':'blr bagepalli kurnool hyderabad'}
+import sys
+ONLY=sys.argv[1:]            # python3 routes.py goa hampi: only these, the rest is kept from routes.json
+OLD=json.load(open('routes.json')) if ONLY else {}
+if ONLY: T={k:T[k] for k in ONLY}
 N=len(nx); w=L/1000/spd*60+ .02
 A=np.concatenate([a[fwd],b[bwd]]);B=np.concatenate([b[fwd],a[bwd]]);W=np.concatenate([w[fwd],w[bwd]]);E=np.concatenate([np.nonzero(fwd)[0],-np.nonzero(bwd)[0]-1])
 o=np.lexsort((W,B,A));A,B,W,E=A[o],B[o],W[o],E[o]; u=np.r_[True,(A[1:]!=A[:-1])|(B[1:]!=B[:-1])];A,B,W,E=A[u],B[u],W[u],E[u]
@@ -78,4 +89,4 @@ for k,t in T.items():
     out[k]=dict(ps=ps,marks=[round(m,1) for m in marks],xy=cc.round(5).tolist(),z=zs.round(0).tolist(),km=round(d[-1],1))
     up=np.clip(np.diff(zs),0,None).sum()
     print(k,round(d[-1]),'km',[f'{p}:{m:.0f}' for p,m in zip(ps,marks)],'climb',round(up),'max',round(zs.max()))
-json.dump(out,open('routes.json','w'))
+json.dump({**OLD,**out},open('routes.json','w'))
