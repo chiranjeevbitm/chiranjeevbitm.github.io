@@ -21,18 +21,23 @@ the first commands.
 | Arogya Rx website | https://chiranjeevbitm.github.io/arogya-rx/ | Bilingual landing page with the clickable clinic app (sample data) |
 | Arogya Rx clinic demo | https://chiranjeevbitm.github.io/arogya-rx/demo/ | Interactive pitch demo: OPD queue, prescriptions, intake, letterhead, pricing |
 | I.T. Memorial Hospital pitch | https://chiranjeevbitm.github.io/it-memorial-hospital/ | Animated proposal (three.js) with light, warm and dark themes: ABDM-compliant HMIS, patient data security, WhatsApp and Google growth, AI co-pilot, ROI calculator, pricing and healthcare portfolio |
-| Recent travel plan | https://chiranjeevbitm.github.io/recent-travel-plan.html | The latest trip, in Hindi and English: day plan, places, photos, videos, budget and packing list. Now: Muzaffarpur to Kathmandu, 25 to 28 December 2026 |
+| Recent travel plan | https://chiranjeevbitm.github.io/recent-travel-plan.html | The latest trip options, in Hindi and English: day plan, places, photos, videos, budget and packing list. Now: Nepal or Darjeeling from Muzaffarpur, 25 to 28 December 2026 |
 | SLM research | https://chiranjeevbitm.github.io/slm-research/ | Interview prep in two parts: NVIDIA's paper *Small Language Models are the Future of Agentic AI*, with every claim linked to its paragraph in the paper, and the RFP Automation system on Azure with its architecture diagrams |
 
 ## Recent travel plan (`/recent-travel-plan.html`)
 
-This address always holds the latest trip. For a new trip, edit the data at the
-top of the script in `recent-travel-plan.html` (route `R`, stops `S`, days
-`D1` onwards, places `Z`, videos `YT`), and put its photos in a new folder
-under `assets/travel/`.
+This address always holds the latest travel plans. The dropdown at the top
+switches between trips, and the link can open one directly:
+`recent-travel-plan.html#darjeeling` or `#nepal`.
 
-Photos and the video clip in `assets/travel/nepal-2026/` come from Wikimedia
-Commons, resized. Each author and licence is listed at the foot of the page.
+Each trip is one object in the script (`NEP`, `DAR`): copy `T`, route `R`,
+stops `S`, warnings `W`, `days`, places `Z`, videos `YT`, checklist `C`, sources
+`SRC`, budget `bill`, photos `IMG`. To add a trip, make another object, list it
+in `TRIPS`, and put its photos in a new folder under `assets/travel/`. The first
+trip in `TRIPS` opens by default. To drop a trip, delete its line from `TRIPS`.
+
+Photos and video clips in `assets/travel/` come from Wikimedia Commons, resized.
+Each author and licence is listed at the foot of the page.
 Yatra One and Mukta in `assets/fonts/` are under the SIL Open Font License.
 
 ## SLM research (`/slm-research/`)
