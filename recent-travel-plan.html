@@ -606,7 +606,7 @@ function prog(){const d=C.filter(c=>K[c[0]]).length;$('#barI').style.width=d/C.l
 function drawList(){$('#list').innerHTML=C.map(c=>`<label><input type="checkbox" data-c="${c[0]}" ${K[c[0]]?'checked':''}><span>${t(c[1])}</span></label>`).join('');$('#list').onchange=e=>{K[e.target.dataset.c]=e.target.checked;keep('tp-c',JSON.stringify(K));prog()};prog()}
 
 function all(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(TR.T[e.dataset.t]||T[e.dataset.t]));
- document.title=t(TR.T.title);$('#trip').innerHTML=Object.entries(TRIPS).map(([k,v])=>`<option value="${k}" ${k===trip?'selected':''}>${t(v.name)}</option>`).join('');$('#trip').setAttribute('aria-label',t(['यात्रा चुनिए','Choose a trip']));
+ document.title=t(TR.T.title);$('#trip').innerHTML=Object.entries(TRIPS).map(([k,v])=>`<option value="${k}" ${k===trip?'selected':''}>${t(v.name)}</option>`).join('')+`<optgroup label="${t(['बेंगलुरु से EV यात्राएँ (अंग्रेज़ी में)','EV trips from Bengaluru'])}">${EV.map(([k,n,d])=>`<option value="ev:${k}">${n}, ${d} km</option>`).join('')}</optgroup>`;$('#trip').setAttribute('aria-label',t(['यात्रा चुनिए','Choose a trip']));
  $('#lang').textContent=L==='hi'?'English':'हिन्दी';$('#nav').innerHTML=NAV.map(n=>`<a href="${n[0]}">${t(n[1])}</a>`).join('');
  $('#scrub').setAttribute('aria-label',t(['रास्ते पर गाड़ी','Car on the route']));$('#prev').setAttribute('aria-label',t(['पिछली जगह','Previous stop']));$('#next').setAttribute('aria-label',t(['अगली जगह','Next stop']));$('#less').setAttribute('aria-label',t(['एक कम','One fewer']));$('#more').setAttribute('aria-label',t(['एक ज़्यादा','One more']));
  $('#shots').innerHTML=S.map(s=>IMG[s.k]?img(s.k,IMG[s.k].at?`style="object-position:${IMG[s.k].at}"`:'','100vw'):'<img alt="">').join('');
@@ -620,12 +620,14 @@ $('#lang').onclick=()=>{L=L==='hi'?'en':'hi';localStorage.setItem('tp-lang',L);a
 
 /* trips in the dropdown. The first one opens by default; #nepal in the link opens that trip */
 const TRIPS={darjeeling:DAR,nepal:NEP};
+/* these open the EV page; the full list lives in ev-trips/data.js */
+const EV=[["lepakshi","Lepakshi",122],["mysuru","Mysuru",149],["chikkamagaluru","Chikkamagaluru",252],["coorg","Coorg (Madikeri)",255],["wayanad","Wayanad",286],["ooty","Ooty",304],["puducherry","Puducherry",315],["hampi","Hampi",339],["munnar","Munnar",474],["gokarna","Gokarna",555],["goa","Goa",595],["rameswaram","Rameswaram",610],["kanyakumari","Kanyakumari",680],["varkala","Varkala",718]];
 const key=k=>trip==='nepal'?k:k+'-'+trip, keep=(k,v)=>localStorage.setItem(key(k),v), kept=k=>localStorage.getItem(key(k));
 function load(id){const n=B&&B.n;trip=TRIPS[id]?id:Object.keys(TRIPS)[0];TR=TRIPS[trip];({IMG,CLIPS,R,S,W,Z,YT,C,SRC,VO,HO}=TR);
  cancelAnimationFrame(anim);slopes=slope(R);plan=kept('tp-plan')||'A';dayI=0;B=Object.assign({n:4,v:'own',h:'mid'},JSON.parse(kept('tp-b')||'{}'));if(n)B.n=n;K=JSON.parse(kept('tp-c')||'{}');
  drawRoute();$('#scrub').value=pos(TR.start);all()}
 const fromLink=()=>TRIPS[location.hash.slice(1)]?location.hash.slice(1):null;
-$('#trip').onchange=e=>{localStorage.setItem('tp-pick',e.target.value);history.replaceState(null,'','#'+e.target.value);load(e.target.value)};
+$('#trip').onchange=e=>{if(e.target.value.startsWith('ev:')){const v=e.target.value.slice(3);e.target.value=trip;location.href='ev-trips/#'+v;return}localStorage.setItem('tp-pick',e.target.value);history.replaceState(null,'','#'+e.target.value);load(e.target.value)};
 addEventListener('hashchange',()=>{const h=fromLink();if(h&&h!==trip)load(h)});
 load(fromLink()||localStorage.getItem('tp-pick'));
 </script>

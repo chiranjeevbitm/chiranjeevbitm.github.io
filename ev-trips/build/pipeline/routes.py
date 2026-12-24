@@ -1,0 +1,81 @@
+import numpy as np, scipy.sparse as sp, scipy.sparse.csgraph as cg, shapely, pickle, json, math, os, io, urllib.request, ssl
+from shapely import wkb
+from scipy.spatial import cKDTree
+from concurrent.futures import ThreadPoolExecutor
+from PIL import Image
+G=np.load('graph.npz'); a,b,s,f0,f1,L,spd,fwd,bwd,nx,ny=[G[k] for k in 'a b s f0 f1 L sp fwd bwd nx ny'.split()]
+geom=pickle.load(open('geom.pkl','rb'))
+P={'blr':(77.5946,12.9716),'hebbal':(77.592,13.046),'nelamangala':(77.392,13.098),'tumakuru':(77.120,13.330),'chitradurga':(76.405,14.215),'davangere':(75.93,14.44),'hubli':(75.150,15.325),'yellapur':(74.712,14.965),'ankola':(74.313,14.665),'karwar':(74.135,14.80),
+'canacona':(74.045,15.01),'margao':(73.960,15.285),'panaji':(73.8300,15.4980),'belagavi':(74.545,15.875),'chorla':(74.125,15.640),'mollem':(74.228,15.375),'londa':(74.500,15.450),'dharwad':(75.02,15.475),'gokarna':(74.3190,14.5430),'honnavar':(74.444,14.28),'hospet':(76.390,15.265),'hampi':(76.4600,15.3350),
+'mandya':(76.893,12.545),'srirangapatna':(76.6930,12.4230),'mysuru':(76.6552,12.3052),'hunsur':(76.290,12.306),'kushalnagar':(75.962,12.457),'madikeri':(75.7382,12.4244),'gundlupet':(76.684,11.808),'theppakadu':(76.585,11.582),'gudalur':(76.495,11.503),'ooty':(76.6950,11.4102),
+'bathery':(76.2627,11.6656),'kalpetta':(76.0830,11.6103),'chikkaballapur':(77.727,13.430),'bagepalli':(77.796,13.784),'lepakshi':(77.6096,13.8036),
+'kunigal':(77.025,13.023),'channarayapatna':(76.390,12.905),'hassan':(76.100,13.005),'belur':(75.8600,13.1629),'chikkamagaluru':(75.7720,13.3161),
+'hosur':(77.830,12.735),'krishnagiri':(78.215,12.535),'uthangarai':(78.535,12.266),'tiruvannamalai':(79.067,12.231),'gingee':(79.417,12.252),'puducherry':(79.8306,11.9340),
+'nh44':(78.16646,12.57644),'dharmapuri':(78.150,12.125),'salem':(78.115,11.670),'namakkal':(78.175,11.215),'karur':(78.070,10.940),'dindigul':(77.965,10.375),'madurai':(78.100,9.930),'ramnad':(78.835,9.365),'rameswaram':(79.3170,9.2880),
+'kovilpatti':(77.865,9.175),'tirunelveli':(77.745,8.735),'thovalai':(77.5088,8.2285),'madurai2':(78.045,9.905),'nagercoil':(77.430,8.185),'kanyakumari':(77.5500,8.0800),
+'avinashi':(77.268,11.193),'udumalpet':(77.247,10.585),'marayoor':(77.161,10.276),'munnar':(77.0595,10.0889),
+'palakkad':(76.690,10.780),'thrissur':(76.265,10.515),'kochi':(76.312,9.985),'alappuzha':(76.330,9.500),'kollam':(76.590,8.890),'varkala':(76.7160,8.7330)}
+T={'mysuru':'blr srirangapatna mysuru','lepakshi':'blr lepakshi','chikkamagaluru':'blr hassan belur chikkamagaluru',
+'coorg':'blr srirangapatna kushalnagar madikeri','ooty':'blr srirangapatna gundlupet theppakadu gudalur ooty','wayanad':'blr srirangapatna gundlupet kalpetta',
+'puducherry':'blr krishnagiri tiruvannamalai puducherry','hampi':'blr hampi','gokarna':'blr hubli yellapur gokarna','goa':'blr hubli mollem panaji',
+'munnar':'blr nh44 salem udumalpet munnar','rameswaram':'blr nh44 salem madurai rameswaram','kanyakumari':'blr nh44 salem madurai2 thovalai kanyakumari','varkala':'blr nh44 salem palakkad kochi alappuzha varkala'}
+N=len(nx); w=L/1000/spd*60+ .02
+A=np.concatenate([a[fwd],b[bwd]]);B=np.concatenate([b[fwd],a[bwd]]);W=np.concatenate([w[fwd],w[bwd]]);E=np.concatenate([np.nonzero(fwd)[0],-np.nonzero(bwd)[0]-1])
+o=np.lexsort((W,B,A));A,B,W,E=A[o],B[o],W[o],E[o]; u=np.r_[True,(A[1:]!=A[:-1])|(B[1:]!=B[:-1])];A,B,W,E=A[u],B[u],W[u],E[u]
+M=sp.csr_matrix((W,(A,B)),shape=(N,N))
+nc,lab=cg.connected_components(M,directed=True,connection='strong');big=np.bincount(lab).argmax();ok=np.nonzero((lab==big)&(nx!=0))[0]
+tree=cKDTree(np.c_[nx[ok]*.97,ny[ok]])
+key=A.astype(np.int64)*N+B
+def snap(p,major=False): return ok[tree.query([P[p][0]*.97,P[p][1]])[1]]
+nodes={p:snap(p) for p in P}
+for p in P:
+    d=math.hypot((nx[nodes[p]]-P[p][0])*108,(ny[nodes[p]]-P[p][1])*110.6)
+    if d>1.2: print('far snap',p,round(d,1))
+def part(e,rev):
+    g=wkb.loads(geom[s[e]]); l=shapely.ops.substring(g,f0[e],f1[e],normalized=True) if not(f0[e]==0 and f1[e]==1) else g
+    c=np.array(l.coords); return c[::-1] if rev else c
+import shapely.ops
+cache={}
+def leg(p,q):
+    if (p,q) in cache: return cache[p,q]
+    if p not in pred: pred[p]=cg.dijkstra(M,indices=nodes[p],return_predecessors=True,limit=900)[1]
+    path=[nodes[q]]
+    while path[-1]!=nodes[p]:
+        path.append(pred[p][path[-1]])
+        assert path[-1]>=0,(p,q)
+    path=path[::-1]; cs=[]
+    for x,y in zip(path[:-1],path[1:]):
+        k=np.searchsorted(key,np.int64(x)*N+y); e=E[k]; cs.append(part(e,False) if e>=0 else part(-e-1,True))
+    cache[p,q]=np.vstack(cs); return cache[p,q]
+pred={}
+starts={x for t in T.values() for x in t.split()[:-1]}
+def dj(p): pred[p]=cg.dijkstra(M,indices=nodes[p],return_predecessors=True,limit=1500)[1]
+with ThreadPoolExecutor(4) as ex: list(ex.map(dj,starts))
+# elevation
+Z=11; tiles={}
+def tile(k):
+    f=f'dem_{k[0]}_{k[1]}.png'
+    if not os.path.exists('dem/'+f):
+        r=urllib.request.urlopen(f'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{Z}/{k[0]}/{k[1]}.png',timeout=30).read(); open('dem/'+f,'wb').write(r)
+    im=np.asarray(Image.open('dem/'+f).convert('RGB')).astype(float); tiles[k]=im[...,0]*256+im[...,1]+im[...,2]/256-32768
+os.makedirs('dem',exist_ok=True)
+def px(c):
+    n=2**Z*256; x=(c[:,0]+180)/360*n; r=np.radians(c[:,1]); y=(1-np.log(np.tan(r)+1/np.cos(r))/np.pi)/2*n; return x,y
+def elev(c):
+    x,y=px(c); xi,yi=x.astype(int),y.astype(int); ks=set(zip(xi//256,yi//256))-set(tiles)
+    with ThreadPoolExecutor(24) as ex: list(ex.map(tile,ks))
+    return np.array([tiles[i//256,j//256][j%256,i%256] for i,j in zip(xi,yi)])
+def dist(c): return np.r_[0,np.cumsum(np.hypot(np.diff(c[:,0])*111.32*np.cos(np.radians(c[:-1,1])),np.diff(c[:,1])*110.574))]
+out={}
+for k,t in T.items():
+    ps=t.split(); cs=[leg(p,q) for p,q in zip(ps[:-1],ps[1:])]
+    marks=[0]; 
+    for c in cs: marks.append(marks[-1]+dist(c)[-1])
+    c=np.vstack(cs); d=dist(c); 
+    q=np.arange(0,d[-1],.25); cc=np.c_[np.interp(q,d,c[:,0]),np.interp(q,d,c[:,1])]
+    z=elev(cc); zs=np.convolve(np.pad(z,4,'edge'),np.ones(9)/9,'valid'); zs=np.maximum(zs,0)
+    # despike: median
+    out[k]=dict(ps=ps,marks=[round(m,1) for m in marks],xy=cc.round(5).tolist(),z=zs.round(0).tolist(),km=round(d[-1],1))
+    up=np.clip(np.diff(zs),0,None).sum()
+    print(k,round(d[-1]),'km',[f'{p}:{m:.0f}' for p,m in zip(ps,marks)],'climb',round(up),'max',round(zs.max()))
+json.dump(out,open('routes.json','w'))

@@ -1,0 +1,7 @@
+__pycache__/
+work/dem/
+work/data.json
+work/photos/
+work/*.parquet
+work/*.npz
+work/*.pkl

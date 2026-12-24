@@ -22,6 +22,7 @@ the first commands.
 | Arogya Rx clinic demo | https://chiranjeevbitm.github.io/arogya-rx/demo/ | Interactive pitch demo: OPD queue, prescriptions, intake, letterhead, pricing |
 | I.T. Memorial Hospital pitch | https://chiranjeevbitm.github.io/it-memorial-hospital/ | Animated proposal (three.js) with light, warm and dark themes: ABDM-compliant HMIS, patient data security, WhatsApp and Google growth, AI co-pilot, ROI calculator, pricing and healthcare portfolio |
 | Recent travel plan | https://chiranjeevbitm.github.io/recent-travel-plan.html | The latest trip options, in Hindi and English: day plan, places, photos, videos, budget and packing list. Now: Darjeeling or Nepal from Muzaffarpur, 25 to 28 December 2026 |
+| EV trips from Bengaluru | https://chiranjeevbitm.github.io/ev-trips/ | Fourteen road trips in a Tata Curvv EV 55, 122 to 718 km: a 3D drive along the real road (three.js), a live charging plan with backups, places, stays, Google Maps links and KML/GPX files. In English |
 | SLM research | https://chiranjeevbitm.github.io/slm-research/ | Interview prep in two parts: NVIDIA's paper *Small Language Models are the Future of Agentic AI*, with every claim linked to its paragraph in the paper, and the RFP Automation system on Azure with its architecture diagrams |
 
 ## Recent travel plan (`/recent-travel-plan.html`)
@@ -39,6 +40,26 @@ trip in `TRIPS` opens by default. To drop a trip, delete its line from `TRIPS`.
 Photos and video clips in `assets/travel/` come from Wikimedia Commons, resized.
 Each author and licence is listed at the foot of the page.
 Yatra One and Mukta in `assets/fonts/` are under the SIL Open Font License.
+
+## EV trips (`/ev-trips/`)
+
+Open one trip directly with `ev-trips/#hampi`, `#goa` and so on; add `?drive` before
+the `#` to start driving at once. The travel page's dropdown lists the same trips.
+
+- `index.html`, `style.css`, `app.js`: the page
+- `world.js`: the 3D map and drive
+- `planner.js`: battery model and choice of charging stops
+- `data.js`, `terrain.png`, `maps/`, `photos.js`, `photos/`: generated, see below
+- `build/README.md`: how to add a trip, correct a charger, and what was assumed
+
+Rules built into the plan: use only 20 to 80% of the battery, and show at least
+three backup chargers for every stop. In full screen the page works as a presentation:
+space plays or pauses, `c` changes the camera, `f` toggles full screen.
+
+A new trip also needs one line in `const EV` in `recent-travel-plan.html`.
+
+Road shapes are from Overture Maps (© OpenStreetMap contributors, ODbL),
+chargers mostly from Open Charge Map (CC BY 4.0).
 
 ## SLM research (`/slm-research/`)
 

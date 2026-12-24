@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EV trips from Bengaluru</title>
+<meta name="description" content="Fourteen electric road trips from Bengaluru in a Tata Curvv EV 55: a 3D drive along the real road, charging stops with backups, places, stays and Google Maps links.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14262b">
+<meta property="og:title" content="EV trips from Bengaluru">
+<meta property="og:description" content="Drive the real road in 3D, with every charging stop, its backups and the places on the way.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 60V28a20 20 0 0 1 40 0v32z' fill='%23fff' stroke='%2314262b' stroke-width='3'/%3E%3Cpath d='M12 30v-2a20 20 0 0 1 40 0v2z' fill='%23f7b500' stroke='%2314262b' stroke-width='3'/%3E%3Cpath d='M34 32l-10 14h7l-2 11 11-15h-7z' fill='%2314262b'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/yatra-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="data.js">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="stage"><canvas id="c" aria-label="3D view of the road. Drag to look around."></canvas><div id="labels"></div></div>
+  <div class="bar">
+    <label class="vh" for="trip">Choose a trip</label><select data-keep id="trip"></select>
+    <nav data-keep aria-label="On this page"><a href="#plan">Charging</a><a href="#road">Road</a><a href="#places">Places</a><a href="#maps">Google Maps</a></nav>
+  </div>
+  <div class="title">
+    <h1 data-keep id="name">EV trips from Bengaluru</h1>
+    <p data-keep id="line"></p>
+    <p data-keep class="facts" id="facts"></p>
+    <div data-keep class="acts"><button class="btn yes" id="go">Drive this road</button><a class="btn" href="#plan">See the charging plan</a></div>
+  </div>
+  <div data-keep class="card" id="card" aria-live="polite" hidden></div>
+  <div data-keep class="tools" role="group" aria-label="View">
+    <button id="view" title="Change camera">Camera: behind</button>
+    <button id="full" title="Full screen, for presenting">Full screen</button>
+    <button id="map" title="Back to the map">Map</button>
+  </div>
+  <div class="dock" id="dock">
+    <button id="play" class="play" aria-label="Pause"></button>
+    <div class="read"><b id="kmv">0</b><small id="kmt"></small></div>
+    <div class="batt"><i id="bi"></i><b id="bv">80%</b></div>
+    <div class="next" id="next"></div>
+    <button id="speed" aria-label="Speed">1×</button>
+    <div class="prof"><svg id="prof" preserveAspectRatio="none" aria-hidden="true"></svg><div id="ticks"></div><i id="cur"></i><input id="scrub" type="range" min="0" step="0.1" aria-label="Position on the road, in km"></div>
+  </div>
+  <noscript><p class="nojs">This page needs JavaScript for the 3D road and the charging plan.</p></noscript>
+</header>
+
+<main>
+<section id="plan">
+  <h2 id="planh">Charging plan</h2>
+  <p class="lede" id="why"></p>
+  <form class="set" id="set">
+    <div class="seg" role="group" aria-label="Direction"><button type="button" data-back="0">Going</button><button type="button" data-back="1">Coming home</button></div>
+    <label>Full-charge range <output id="rv"></output><input type="range" id="range" min="300" max="440" step="10"></label>
+    <label>Leave with <select id="start"><option value="80">80%</option><option value="100">100%</option></select></label>
+    <label>Leave at <input type="time" id="time"></label>
+  </form>
+  <p class="sum" id="sum"></p>
+  <p class="lede" id="note2"></p>
+  <figure class="chart"><figcaption id="cap"></figcaption><div id="soc"></div><div id="tip" hidden></div></figure>
+  <ol class="stops" id="stops"></ol>
+</section>
+
+<section id="road" class="white">
+  <h2>The road, km by km</h2>
+  <p class="lede">What is on your left and what is on your right. Press any line to see it in 3D.</p>
+  <div class="seg" role="group" aria-label="Show" id="filt"><button type="button" data-f="all">Everything</button><button type="button" data-f="c">Chargers</button><button type="button" data-f="p">Places</button></div>
+  <div class="road" id="rd"></div>
+</section>
+
+<section id="places">
+  <h2 id="plh">Places to stop</h2>
+  <div class="pls" id="pls"></div>
+</section>
+
+<section class="white two">
+  <div><h2>Day by day</h2><p class="lede">An unhurried version with nights on the way. The charging plan above is for driving straight through.</p><ol class="days" id="days"></ol></div>
+  <div><h2>Where to sleep and charge</h2><ul class="plain" id="stay"></ul><h3 id="desth"></h3><ul class="plain ch" id="dest"></ul></div>
+</section>
+
+<section class="dark" id="warn"><h2>Know this before you go</h2><ul id="warns"></ul></section>
+
+<section id="maps">
+  <h2>Take it to Google Maps</h2>
+  <p class="lede">Send one leg at a time to your phone, then let Android Auto or CarPlay show it on the car's screen. Each link starts from wherever you are.</p>
+  <ol class="legs" id="legs"></ol>
+  <div class="acts" id="files"></div>
+  <details><summary>Keep the whole trip in your own Google map</summary><ol class="how"><li>Download the KML file above.</li><li>On a computer, open <a href="https://www.google.com/mymaps" target="_blank" rel="noopener">Google My Maps</a> and choose Create a new map, then Import.</li><li>Pick the KML file. The road, every charger and every place appear as layers.</li><li>On the phone, open Google Maps, then Saved, then Maps, and tap the trip.</li></ol><p>My Maps shows the points and the line, but turn-by-turn still runs one destination at a time. The leg links above are quicker for driving. The GPX file is for apps such as OsmAnd.</p></details>
+</section>
+
+<section class="white two">
+  <div><h2>If a charger is not working</h2><ol class="how" id="help"></ol></div>
+  <div><h2>Before you leave</h2><div id="list"></div></div>
+</section>
+
+<section id="been">
+  <h2>Been there?</h2>
+  <p class="lede">Mark the trip once you have done it and keep a note about what worked. It is saved in this browser only.</p>
+  <label class="tick"><input type="checkbox" id="done"><span id="donet"></span></label>
+  <label class="vh" for="note">Your note</label><textarea id="note" rows="4" placeholder="Which charger worked, real range, where you ate"></textarea>
+</section>
+
+<section class="dark" id="src">
+  <h2>Sources and photo credits</h2>
+  <div class="srcs" id="srcs"></div>
+  <details><summary>Photo credits</summary><ul id="creds"></ul></details>
+  <p><a href="../recent-travel-plan.html#darjeeling">Darjeeling</a> and <a href="../recent-travel-plan.html#nepal">Nepal</a> trips are on the travel plan page.</p>
+</section>
+</main>
+<dialog id="dlg"></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
