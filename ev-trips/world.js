@@ -46,6 +46,9 @@ function carModel(){
 }
 function glow(){ const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(30, 64, 4, 50, 64, 62); g.addColorStop(0, '#fff'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new T.CanvasTexture(c); }
 
+// a painted board, for places without a photo
+function sign(t){ const c = document.createElement('canvas'); c.width = 705; c.height = 465; const x = c.getContext('2d'); x.fillStyle = '#1b4a42'; x.fillRect(0, 0, 705, 465); x.strokeStyle = '#f7b500'; x.lineWidth = 10; x.strokeRect(22, 22, 661, 421); x.fillStyle = '#fbfdfc'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '68px "Yatra One", serif'; const L = ['']; for(const w of t.split(' ')){ if(x.measureText(L.at(-1)+w).width > 570 && L.at(-1)) L.push(''); L[L.length-1] += w+' '; } L.forEach((l, i) => x.fillText(l.trim(), 352, 232+(i-(L.length-1)/2)*84)); const q = new T.CanvasTexture(c); q.colorSpace = T.SRGBColorSpace; return q; }
+
 const SKY = [ // progress, zenith, horizon, sun colour, sun power, ambient, sun height
   [0, '#3a5f86', '#f3c7a2', '#ffc99a', 1.9, .95, .16], [.1, '#4d93c4', '#e8dcc6', '#ffe6c2', 2.7, 1.25, .4], [.45, '#3f94d2', '#cfe4ea', '#fff6e4', 3.2, 1.5, .95],
   [.76, '#4a86b8', '#f0d9b0', '#ffdca0', 2.9, 1.25, .42], [.92, '#4a5f93', '#f5ab78', '#ffae70', 2.4, 1.2, .16], [1, '#1f2c52', '#a8738a', '#c7b3d8', 1.3, 1.15, .2]];
@@ -65,7 +68,7 @@ export async function createWorld(canvas, labelBox, {photo, onTick = () => {}, o
   const metres = (x, z) => { const u = clamp((x-X0)/(X1-X0)*HW-.5, 0, HW-1.01), v = clamp((z-Z0)/(Z1-Z0)*HH-.5, 0, HH-1.01), i = u|0, j = v|0, a = u-i, b = v-j, q = j*HW+i; return mix(mix(H[q], H[q+1], a), mix(H[q+HW], H[q+HW+1], a), b); };
 
   const ramp = [[0, '#ead9a0'], [12, '#8fbf5c'], [80, '#7cb552'], [350, '#a9bf60'], [650, '#cfbd6c'], [880, '#c0bd68'], [1150, '#6ba352'], [1700, '#4a8f57'], [2600, '#9ab48c']].map(([m, c]) => [m, C(c)]);
-  const west = (x, z) => smooth(px(77.35), px(76.2), x+(z > pz(11) ? 0 : (pz(11)-z)*.28));   // wet side of the Ghats
+  const west = (x, z) => smooth(px(77.6), px(76.45), x+(z > pz(11) ? 0 : (pz(11)-z)*.28));   // wet side of the Ghats
   const lush = C('#43924a'), red = C('#d59a62');
   const tint = (m, x, z, out) => { let i = 1; while(i < ramp.length-1 && ramp[i][0] < m) i++; const [a, ca] = ramp[i-1], [b, cb] = ramp[i]; out.copy(ca).lerp(cb, clamp((m-a)/(b-a), 0, 1)); out.lerp(lush, west(x, z)*.62*smooth(5, 60, m)); const n = noise(x*.035, z*.035); if(n > .55) out.lerp(red, (n-.55)*1.1*(1-west(x, z))); return out.multiplyScalar(.9+noise(x*.3, z*.3)*.2); };
 
@@ -155,7 +158,7 @@ export async function createWorld(canvas, labelBox, {photo, onTick = () => {}, o
     const mesh = new T.Mesh(t, lamb); mesh.receiveShadow = true; g.add(mesh);
     const L = {palm:[], leaf:[], pine:[], scrub:[], tea:[], rock:[], house:[]}, seed = a*91.7+b*37.3, count = small ? 70 : 150;
     for(let k = 0; k < count; k++){
-      const x = ox+rnd(seed+k)*CH, z = oz+rnd(seed+k+.37)*CH, [y, d, m, q] = ground(x, z); if(m < 2 || d < 2.1) continue;
+      const x = ox+rnd(seed+k)*CH, z = oz+rnd(seed+k+.37)*CH, [y, d, m, q] = ground(x, z); if(m < 2 || d < 3.3) continue;
       const w = west(x, z), r = rnd(seed+k+.71), s = .8+r*.7, km = q < 0 ? -99 : q/10; if(d < 11 && towns.some(t => Math.abs(t-km) < 1.5)) continue;
       const lat = LAT0-z/KZ, lon = LON0+x/KX;
       if(lat > 14.6 && lon > 75.9 && r < .55) L.rock.push([x, y, z, r*20, .6+r*2.2]);
@@ -163,7 +166,7 @@ export async function createWorld(canvas, labelBox, {photo, onTick = () => {}, o
       else if(m < 130 && (w > .25 || rnd(seed+k+.9) < .45)) L.palm.push([x, y, z, r*20, s*1.1]);
       else if(w > .35 || m > 950) L.leaf.push([x, y, z, r*20, s*1.15]);
       else if(noise(x*.05, z*.05) > .38) (r < .3 ? L.leaf : L.scrub).push([x, y, z, r*20, s*(r < .3 ? .85 : 1)]); }
-    if(LAT0-(oz+CH/2)/KZ < 12.2) for(let r = 0; r < (small ? 12 : 20); r++) for(let c = 0; c < (small ? 12 : 22); c++){ const x = ox+(c+rnd(r+seed)*.8)*CH/(small ? 12 : 22), z = oz+r*CH/(small ? 12 : 20)+Math.sin(x*.22)*1.1, [y, d, m] = ground(x, z); if(m > 1050 && d > 2.4 && west(x, z) > .15 && noise(x*.045+9, z*.045) > .42) L.tea.push([x, y, z, .1, 1.25, 1.1, 1.1]); }
+    if(LAT0-(oz+CH/2)/KZ < 12.2) for(let r = 0; r < (small ? 12 : 20); r++) for(let c = 0; c < (small ? 12 : 22); c++){ const x = ox+(c+.5)*CH/(small ? 12 : 22), z = oz+r*CH/(small ? 12 : 20)+Math.sin(x*.22)*1.1, [y, d, m] = ground(x, z); if(m > 1050 && d > 2.4 && west(x, z) > .15 && noise(x*.045+9, z*.045) > .42) L.tea.push([x, y, z, 0, small ? 3 : 1.75, 1.7, 1.35]); }
     for(const tk of towns){ const c0 = where(tk, 0, v3()); if(Math.abs(c0.x-ox-CH/2) > CH/2+16 || Math.abs(c0.z-oz-CH/2) > CH/2+16) continue;
       for(let k = 0; k < 64; k++){ const s = k%2 ? 1 : -1, rr = rnd(tk+k*.61), p = where(tk+(rnd(tk*3+k)-.5)*3, s*(2.5+rr*rr*9), v3()); if(p.x < ox || p.x >= ox+CH || p.z < oz || p.z >= oz+CH) continue; const [y, d] = ground(p.x, p.z); if(d < 2.2) continue; const u = .7+rnd(k+tk)*.7; L.house.push([p.x, y-.05, p.z, Math.atan2(p.dx, p.dz), u, .6+rnd(k*1.7+tk)*1.5*(1-rr*.6), u*(.8+rr*.4), walls[(k*7+tk|0)%8]]); } }
     for(const k in L) inst(g, G[k], L[k], k === 'house', k !== 'tea'); drive.add(g); return g; }
@@ -220,8 +223,8 @@ export async function createWorld(canvas, labelBox, {photo, onTick = () => {}, o
       dive = Math.max(0, dive-dt*1.1); land.scale.y = 3.2; land.position.y = 0; for(const k in lines) lines[k].visible = true; near(6); hole.value.z = 0; drive.visible = false; setSky(.4, true); 
       const L = sel ? TRIPS[sel] : null, g = L && geo(sel); let cx = 0, cz = 180, d = 4300;
       if(g){ let a = 1e9, b = -1e9, c = 1e9, e = -1e9; for(let i = 0; i < g.n; i += 8){ const x = px(g.lon[i]), z = pz(g.lat[i]); a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, z); e = Math.max(e, z); } cx = (a+b)/2; cz = (c+e)/2; d = Math.max(950, Math.max((b-a)/Math.min(1.25, cam.aspect), (e-c)*1.12)*1.65); }
-      const an = (calm ? .1 : Math.sin(now*.00007)*.3)+yaw, el = clamp((cam.aspect < .8 ? 1.12 : .92)+pitch, .3, 1.45); d *= zoom*(cam.aspect < .8 ? 1.12 : 1); a1.set(cx+Math.sin(an)*Math.cos(el)*d, Math.sin(el)*d, cz+Math.cos(an)*Math.cos(el)*d); a2.set(cx-(cam.aspect > 1.2 ? d*.13 : 0), 0, cz+(cam.aspect > 1.2 ? -d*.02 : -d*.13));
-      const e2 = first ? 1 : ease*.6; camP.lerp(a1, e2); camT.lerp(a2, e2); first = false; scene.fog.near = d*1.35; scene.fog.far = d*3.4; sun.castShadow = false; sun.position.copy(camT).addScaledVector(sunDir, 3000); sun.target.position.copy(camT);
+      const an = (calm ? .1 : Math.sin(now*.00007)*.3)+yaw, el = clamp((cam.aspect < .8 ? 1.24 : .92)+pitch, .3, 1.45); d *= zoom*(cam.aspect < .8 ? 1.12 : 1); a1.set(cx+Math.sin(an)*Math.cos(el)*d, Math.sin(el)*d, cz+Math.cos(an)*Math.cos(el)*d); a2.set(cx-(cam.aspect > 1.2 ? d*.13 : 0), 0, cz+(cam.aspect > 1.2 ? -d*.02 : -d*.13));
+      const e2 = first ? 1 : ease*.6; camP.lerp(a1, e2); camT.lerp(a2, e2); first = false; scene.fog.near = d*1.35; scene.fog.far = d*(cam.aspect < .8 ? 2 : 3.4); sun.castShadow = false; sun.position.copy(camT).addScaledVector(sunDir, 3000); sun.target.position.copy(camT);
       for(const q of pins){ a2.copy(q.at); a2.y = q.at.y*3.2+10; if(!sel || q.id === sel || !q.id) place({t:'m', a:q.name, b:q.sub, ref:q}, 'm'+q.id, q.id === sel ? 'm on2' : 'm', a2); }
       if(sel) for(const q of pins) if(q.id && q.id !== sel){ a2.copy(q.at); a2.y = q.at.y*3.2+10; place({t:'m', a:q.name, b:q.sub, ref:q}, 'm'+q.id, 'm', a2); }
     } else {
@@ -240,7 +243,7 @@ export async function createWorld(canvas, labelBox, {photo, onTick = () => {}, o
       const la = st8.stop ? 0 : S[2]; a2.set(car.position.x+hx*la+hz*-turn*14, mix(car.position.y, where(km+1.3, 0, tmp).y, la ? .75 : 0)+S[3]+.3, car.position.z+hz*la+hx*turn*14);
       const e2 = first ? 1 : 1-Math.exp(-dt*(dive > 0 ? 2.4 : 5)); dive = Math.max(0, dive-dt*.5); camP.lerp(a1, e2); camT.lerp(a2, e2); first = false;
       sun.castShadow = !small; sun.target.position.copy(car.position); sun.position.copy(car.position).addScaledVector(sunDir, 90);
-      for(const b of boards){ const dk = b.km-km; if(dk < 30 && dk > -4){ b.o.rotation.y = Math.atan2(cam.position.x-b.o.position.x, cam.position.z-b.o.position.z); if(!b.tex){ const u = photo(b.id); b.tex = {dispose(){}}; if(u) new T.TextureLoader().load(u, t => { t.colorSpace = T.SRGBColorSpace; const r = t.image.width/t.image.height, w = 4.7/3.1; if(r > w){ t.repeat.x = w/r; t.offset.x = (1-w/r)/2; } else { t.repeat.y = r/w; t.offset.y = (1-r/w)/2; } b.tex = t; b.pic.material.map = t; b.pic.material.color.set('#fff'); b.pic.material.needsUpdate = true; }); } } }
+      for(const b of boards){ const dk = b.km-km; if(dk < 30 && dk > -4){ b.o.rotation.y = Math.atan2(cam.position.x-b.o.position.x, cam.position.z-b.o.position.z); if(!b.tex){ const u = photo(b.id); b.tex = {dispose(){}}; if(!u){ b.tex = sign(b.place.n); b.pic.material.map = b.tex; b.pic.material.color.set('#fff'); b.pic.material.needsUpdate = true; } else new T.TextureLoader().load(u, t => { t.colorSpace = T.SRGBColorSpace; const r = t.image.width/t.image.height, w = 4.7/3.1; if(r > w){ t.repeat.x = w/r; t.offset.x = (1-w/r)/2; } else { t.repeat.y = r/w; t.offset.y = (1-r/w)/2; } b.tex = t; b.pic.material.map = t; b.pic.material.color.set('#fff'); b.pic.material.needsUpdate = true; }); } } }
       const show = items.filter(i => i.km > km-.4 && i.km < km+({c:7, k:4, t:16, p:15, s:22})[i.t]).sort((a, b) => 'spt k c'.indexOf(a.t)-'spt k c'.indexOf(b.t)||a.km-b.km); let nc = 0; for(const i of show){ if(i.t === 'c' && ++nc > (small ? 3 : 5)) continue; place(i, i.t+items.indexOf(i)); }
     }
     cam.position.copy(camP); cam.lookAt(camT); sky.position.copy(camP); sea.position.x = camP.x; sea.position.z = camP.z;

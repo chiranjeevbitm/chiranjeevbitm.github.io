@@ -13,6 +13,7 @@ const op = c => c.op || c.name, title = c => c.op && !c.name.toLowerCase().inclu
 const spec = c => [c.kw ? `${c.kw} kW` : 'power not listed', c.guns ? `${c.guns} ${c.guns > 1 ? 'guns' : 'gun'}` : ''].filter(Boolean).join(', ');
 const seen = c => { const [y, m] = (c.seen||'').split('-'); return y ? new Date(y, m-1).toLocaleDateString('en-IN', {month:'short', year:'numeric'}) : ''; };
 const off = o => o < .15 ? 'on the road' : o < 1 ? `${r0(o*10)*100} m off the road` : `${o.toFixed(1)} km off the road`;
+const hrs = h => h < 1 ? `${h*60} min` : h % 1 ? `${h} hours` : `${h} ${h > 1 ? 'hours' : 'hour'}`;
 const LR = s => s === 'L' ? 'left' : 'right';
 
 // clock: 56 km/h average, slower on climbs, 10 minutes extra at each charge
@@ -29,7 +30,7 @@ function draw(scene = true){
   $('#range').value = S.range; $('#rv').textContent = `${S.range} km`; $('#start').value = S.start; $('#time').value = S.time;
   const n = p.stops.length, end = clock(p.km);
   $('#sum').textContent = !p.ok ? 'With this range there is no safe plan on this road. Raise the range or start fuller.' : `${from} to ${to}: ${km(p.km)}, ${n ? `${n} charging ${n > 1 ? 'stops' : 'stop'} (${p.charge} min plugged in)` : 'no charging on the way'}, reaching around ${hhmm(end)} with ${r0(p.arrive)}% left.`;
-  $('#note2').textContent = `${back ? (p.start < 79 ? `Starts at ${r0(p.start)}%, because no fast charger is listed in ${from}. ` : `Assumes you charged to ${S.start}% in ${from}. `) : ''}Times are driving at a 56 km/h average plus charging, without meals, sightseeing or heavy traffic.${p.weak ? ` Few fast chargers are listed in ${to}, so the last stop fills to 80%.` : ''}`;
+  $('#note2').textContent = `${back ? (p.start < 79 ? `Starts at ${r0(p.start)}%, because no fast charger is listed in ${from}. ` : `Assumes you charged to ${S.start}% in ${from}. `) : ''}Times are driving at a 56 km/h average plus charging, without meals, sightseeing or heavy traffic.${p.weak ? ` Fewer than three fast chargers are listed within 10 km of the finish, so the last stop fills to 80%.` : ''}`;
   $('#cap').textContent = `Battery along the road. The shaded band is 20 to 80%${S.start > 80 && !back ? '; only the first leg starts above it' : ''}.`;
   $('#stops').innerHTML = (p.tight ? '<li class="alarm">At this range one leg drops below 20%. The plan keeps at least 10%. Leave with more charge or drive slower.</li>' : '')+(p.stops.map(stopCard).join('') || `<li class="alarm">You can reach ${esc(to)} without charging. Charge at the other end before you start back.</li>`);
   chart(); road(); places(); rest(t, from, to); dock(); if(W3 && scene) W3.setPlan(p);
@@ -60,7 +61,7 @@ let open = new Set();
 function road(){
   const t = TRIPS[id], rows = [], stops = new Set(p.stops.map(s => s.i)), G = [];
   rows.push({k:0, t:'t', a:back ? t.name : 'Bengaluru', b:'start'}, {k:p.km, t:'t', a:back ? 'Bengaluru' : t.name.split(/ with | and /)[0], b:km(p.km)}); t.towns.forEach(([k, n]) => { k = flip(k); if(k > 3 && k < p.km-4) rows.push({k, t:'t', a:n, b:km(k)}); });
-  if(filt !== 'c') t.places.forEach(q => rows.push({k:Math.max(0, flip(q.km)), t:'p', s:side(q.s), a:q.n, b:`${off(q.off)}. ${q.h} h`, q}));
+  if(filt !== 'c') t.places.forEach(q => rows.push({k:Math.max(0, flip(q.km)), t:'p', s:side(q.s), a:q.n, b:`${off(q.off)}. ${hrs(q.h)}`, q}));
   p.stops.forEach(s => rows.push({k:s.km, t:'s', s:s.side, a:`Charge: ${title(s)}`, b:`${spec(s)}. ${r0(s.arrive)}% to ${s.leave}%`, c:s}));
   if(filt !== 'p') p.all.filter(c => !stops.has(c.i)).forEach(c => { const last = G.at(-1); if(last && c.km-last.k0 < 8) last.l.push(c); else G.push({k0:c.km, l:[c]}); });
   for(const g of G){ const o = g.l.length <= 3 || open.has(id+back+r0(g.k0)); (o ? g.l : g.l.slice().sort((a, b) => (b.kw*(b.guns||1))-(a.kw*(a.guns||1))).slice(0, 2)).forEach(c => rows.push({k:c.km, t:'c', s:c.side, a:title(c), b:`${spec(c)}, ${off(c.off)}`, c})); if(!o) rows.push({k:g.l.at(-1).km+.01, t:'m', n:g.l.length-2, g:id+back+r0(g.k0)}); }
@@ -70,9 +71,9 @@ $('#rd').onclick = e => { const m = e.target.closest('.more'), b = e.target.clos
 function show(k){ if(!W3) return; scrollTo({top:0, behavior:'smooth'}); enter(false); W3.seek(Math.max(0, k)); }
 
 const img = (k, s = '', a = '') => PH[k] ? `<img src="photos/${k}${s}.webp" alt="${esc(a)}" loading="lazy">` : `<div class="no">${esc(a)}</div>`;
-function places(){ const t = TRIPS[id]; $('#plh').textContent = `${t.places.length} places on the way and around ${t.name.split(/ with | and /)[0]}`; $('#pls').innerHTML = t.places.map((q, i) => `<button class="pl" data-i="${i}">${img(q.id, '-s', q.n)}<strong>${esc(q.n)}</strong><small>at ${km(flip(q.km))}, ${off(q.off)}, ${q.h} h</small><span>${esc(q.t)}</span></button>`).join(''); }
+function places(){ const t = TRIPS[id]; $('#plh').textContent = `${t.places.length} places on the way and around ${t.name.split(/ with | and /)[0]}`; $('#pls').innerHTML = t.places.map((q, i) => `<button class="pl" data-i="${i}">${img(q.id, '-s', q.n)}<strong>${esc(q.n)}</strong><small>at ${km(flip(q.km))}, ${off(q.off)}, ${hrs(q.h)}</small><span>${esc(q.t)}</span></button>`).join(''); }
 $('#pls').onclick = e => { const b = e.target.closest('.pl'); if(b) dialog(TRIPS[id].places[b.dataset.i]); };
-function dialog(q){ const c = PH[q.id], d = $('#dlg'), k = Math.max(0, flip(q.km)); d.innerHTML = `<button class="x" aria-label="Close">×</button>${c ? img(q.id, '', q.n) : ''}<div class="dl"><h3>${esc(q.n)}</h3><p>${esc(q.t)}</p><p><b>Tip:</b> ${esc(q.tip)}</p><p>At ${km(k)}, on your ${LR(side(q.s))}, ${off(q.off)}. Allow about ${q.h} hours. Battery there: about ${r0(p.soc(k))}%.</p><div class="acts">${ext(nav(q), 'Navigate', 'btn yes')}${W3 ? '<button class="btn" id="see">See it on the road</button>' : ''}</div>${c ? `<p class="cr" style="margin-top:18px">Photo: ${ext(c.page, esc(c.by||'Wikimedia Commons'))}, ${c.licurl ? ext(c.licurl, esc(c.lic)) : esc(c.lic)}</p>` : ''}</div>`; d.showModal(); d.querySelector('.x').onclick = () => d.close(); const s = $('#see'); if(s) s.onclick = () => { d.close(); show(k-1.6); }; }
+function dialog(q){ const c = PH[q.id], d = $('#dlg'), k = Math.max(0, flip(q.km)); d.innerHTML = `<button class="x" aria-label="Close">×</button>${c ? img(q.id, '', q.n) : ''}<div class="dl"><h3>${esc(q.n)}</h3><p>${esc(q.t)}</p><p><b>Tip:</b> ${esc(q.tip)}</p><p>At ${km(k)}, on your ${LR(side(q.s))}, ${off(q.off)}. Allow about ${hrs(q.h)}. Battery there: about ${r0(p.soc(k))}%.</p><div class="acts">${ext(nav(q), 'Navigate', 'btn yes')}${W3 ? '<button class="btn" id="see">See it on the road</button>' : ''}</div>${c ? `<p class="cr" style="margin-top:18px">Photo: ${ext(c.page, esc(c.by||'Wikimedia Commons'))}, ${c.licurl ? ext(c.licurl, esc(c.lic)) : esc(c.lic)}</p>` : ''}</div>`; d.showModal(); d.querySelector('.x').onclick = () => d.close(); const s = $('#see'); if(s) s.onclick = () => { d.close(); show(k-1.6); }; }
 $('#dlg').onclick = e => { if(e.target.id === 'dlg') e.target.close(); };
 
 const CHECK = ['Apps installed, logged in and with money in the wallet: Tata Power EZ Charge, Zeon, Statiq, ChargeZone, Jio-bp pulse', 'FASTag balance topped up', 'Portable charger and a 15 A extension in the boot', 'Tyres at the pressure on the door sticker, puncture kit working', 'Leg links sent to your phone and offline maps downloaded', 'First charging stop phoned, or checked in its app, the evening before', 'Hotel asked in writing whether you may plug in overnight'];
@@ -103,7 +104,7 @@ function onTick(s, mode){
   $('#play').classList.toggle('on', s.playing); $('#play').setAttribute('aria-label', s.playing ? 'Pause' : 'Drive');
   const c = p.stops.find(x => x.km > s.km+.05), f = p.all.find(x => x.km > s.km+.05), h = (c ? `<b>Charge in ${km(c.km-s.km)}: ${esc(op(c))} ${c.kw} kW, on the ${LR(c.side)}</b>` : `<b>${back ? 'Bengaluru' : esc(TRIPS[id].name.split(/ with | and /)[0])} in ${km(p.km-s.km)}, no more charging needed</b>`)+(f ? `<span>Nearest ahead: ${esc(op(f))} ${f.kw ? f.kw+' kW' : ''} in ${km(f.km-s.km)}, ${LR(f.side)}</span>` : '<span>No more fast chargers on this road</span>'); if(h !== lastNext) $('#next').innerHTML = lastNext = h;
   if(s.stop) return card('s'+s.stop.i, () => `<b class="h">${esc(title(s.stop))}</b><p>${spec(s.stop)}, on your ${LR(s.stop.side)}, ${off(s.stop.off)}</p><div class="fill"><i id="cf"></i></div><p><b id="ct"></b></p><div class="xt"><p style="margin-top:8px">Backups if it is busy</p><ul>${s.stop.backups.slice(0, 3).map(b => `<li><span>${esc(op(b))} ${b.kw ? b.kw+' kW' : ''}</span><span>${b.detour ? `about ${r0(b.detour)} km off your road` : Math.abs(b.gap) < 1 ? 'same place' : `${km(Math.abs(b.gap))} ${b.gap > 0 ? 'on' : 'back'}`}</span></li>`).join('')}</ul></div>`, () => { $('#cf').style.width = s.soc+'%'; $('#ct').textContent = `${r0(s.soc)}% now, ${r0(s.stop.arrive)}% to ${s.stop.leave}% in about ${s.stop.minutes} min`; });
-  const b = W3.boards().find(b => b.km-s.km < 3.2 && b.km-s.km > -.7); if(b) return card('p'+b.id, () => `<b class="h">${esc(b.place.n)}</b><p>${esc(b.place.t)}</p><p>${off(b.place.off)}, on your ${b.side < 0 ? 'left' : 'right'}. Allow ${b.place.h} h.</p>`); card(null); }
+  const b = W3.boards().find(b => b.km-s.km < 3.2 && b.km-s.km > -.7); if(b) return card('p'+b.id, () => `<b class="h">${esc(b.place.n)}</b><p>${esc(b.place.t)}</p><p>${off(b.place.off).replace(/^o/, 'O')}, on your ${b.side < 0 ? 'left' : 'right'}. Allow ${hrs(b.place.h)}.</p>`); card(null); }
 function card(k, make, upd){ const c = $('#card'); if(k !== cardOf){ cardOf = k; c.hidden = !k; if(k) c.innerHTML = make(); } if(k && upd) upd(); }
 
 function enter(play = true){ document.body.classList.add('driving'); if(!W3) return; W3.go('drive'); W3.safe($('#dock').offsetHeight+20); W3.play(play); }
@@ -123,6 +124,7 @@ let late; $('#range').oninput = e => { S.range = +e.target.value; keep(); draw(f
 function load(n){ id = TRIPS[n] ? n : 'mysuru'; back = false; cardOf = null; $('#card').hidden = true; menu(); if(W3){ W3.play(false); W3.select(id); } draw(); store.set('last', id); }
 const hash = () => { const h = location.hash.slice(1); return TRIPS[h] ? h : null; }; addEventListener('hashchange', () => { const h = hash(); if(h && h !== id) load(h); });
 addEventListener('pageshow', e => { if(e.persisted || $('#trip').value !== id) menu(); });
+new ResizeObserver(() => { const h = $('#dock').offsetHeight; $('#top').style.setProperty('--dock', h+'px'); if(document.body.classList.contains('driving')) W3?.safe(h+20); }).observe($('#dock'));
 let rw = 0; new ResizeObserver(() => { const w = $('#soc').clientWidth; if(w !== rw && p){ rw = w; chart(); } }).observe($('#soc'));
 $('#srcs').innerHTML = SRC.map(([t, u, n]) => `<p>${ext(u, `<b>${esc(t)}</b>`)}: ${esc(n)}</p>`).join('');
 { const nm = {}; for(const t of Object.values(TRIPS)) for(const q of t.places) nm[q.id] = q.n; $('#creds').innerHTML = Object.entries(PH).map(([k, c]) => `<li>${ext(c.page, esc(nm[k]||k))}, ${esc(c.by||'unknown')}, ${c.licurl ? ext(c.licurl, esc(c.lic)) : esc(c.lic)}, resized</li>`).join(''); }
@@ -133,4 +135,4 @@ try {
   W3 = await createWorld($('#c'), $('#labels'), {photo:k => PH[k] ? `photos/${k}-s.webp` : null, calm:matchMedia('(prefers-reduced-motion:reduce)').matches, onTick,
     onPick:i => { if(i.t === 'm'){ if(i.ref.id){ history.replaceState(null, '', '#'+i.ref.id); load(i.ref.id); } } else if(i.t === 'p') { W3.play(false); dialog(i.ref); } else { W3.play(false); W3.seek(Math.max(0, i.km-1)); } }});
   W3.select(id); W3.setPlan(p); window.W3 = W3; if(new URLSearchParams(location.search).has('drive')) enter(true);
-} catch(err){ console.warn('3D view is off:', err.message); document.querySelector('.hero').classList.add('flat'); $('#go').hidden = true; }
+} catch(err){ console.warn('3D view is off:', err.message); document.querySelector('.hero').classList.add('flat'); $('#go').hidden = true; $('#facts').insertAdjacentHTML('afterend', '<p>The 3D road needs WebGL, which is off in this browser. Everything below still works.</p>'); }
