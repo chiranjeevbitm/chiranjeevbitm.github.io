@@ -46,10 +46,11 @@ section{padding:clamp(56px,8vw,110px) var(--gut)}
 .shots,.shots img{position:absolute;inset:0;width:100%;height:100%}
 .shots{bottom:0}
 .shots img{object-fit:cover;opacity:0;transition:opacity .7s}
-.shots img.on{opacity:1}
+.shots img.on{opacity:1;animation:push 16s ease-out both}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,24,28,.82) 0,rgba(12,24,28,.5) 38%,rgba(12,24,28,.05) 66%)}
 .top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px var(--gut)}
-.top nav{display:flex;gap:22px}
+.top nav{display:flex;gap:22px;white-space:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}#trip{flex:0 1 auto}
+@media(max-width:1260px){.top{flex-wrap:wrap;padding-bottom:0}.top nav{order:2;width:100%;margin:0}}
 .top a{text-decoration:none;font-weight:700}.top a:hover{color:var(--yellow)}
 #trip{font:700 1.05rem/1.3 var(--body);color:var(--ink);background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314262b' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center/12px;appearance:none;border:0;border-radius:8px;padding:9px 40px 9px 16px;min-height:44px;max-width:100%;cursor:pointer}
 #trip:hover{background-color:#fff}
@@ -64,7 +65,14 @@ section{padding:clamp(56px,8vw,110px) var(--gut)}
 .climb .ground{position:absolute;left:0;right:0;top:calc(62% - 1px);bottom:0;background:var(--fog)}
 .climb input{position:absolute;left:0;top:0;width:100%;height:62%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .climb input:focus-visible~.car{outline:3px solid var(--red);outline-offset:4px;border-radius:8px}
-.climb svg.car{width:54px;height:34px;margin:-33px 0 0 -27px;pointer-events:none}
+.climb svg.car{width:88px;height:40px;margin:-40px 0 0 -44px;pointer-events:none;transform-origin:50% 100%;filter:drop-shadow(0 3px 4px #0c181c55)}
+.climb #hills{height:62%;filter:drop-shadow(0 -1px 0 #ffffff22)}.climb #far,.climb #mid{will-change:transform}
+/* mist that drifts along the foot of the hills */
+.mist{position:absolute;left:0;right:0;top:22%;height:42%;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 45%,#000 80%,transparent);mask:linear-gradient(transparent,#000 45%,#000 80%,transparent)}
+.mist i{position:absolute;inset:0 -100% 0 0;background:radial-gradient(ellipse 13% 34% at 12% 70%,#f3f7f6b0,transparent),radial-gradient(ellipse 17% 26% at 34% 82%,#f3f7f699,transparent),radial-gradient(ellipse 13% 34% at 62% 70%,#f3f7f6b0,transparent),radial-gradient(ellipse 17% 26% at 84% 82%,#f3f7f699,transparent);animation:mist 70s linear infinite}
+.mist i+i{animation-duration:110s;animation-direction:reverse;opacity:.7;top:20%}
+@keyframes mist{to{transform:translateX(-25%)}}
+@keyframes push{from{transform:scale(1.001)}to{transform:scale(1.07)}}
 .pin{position:absolute;width:13px;height:13px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:3px solid var(--ink);pointer-events:none}
 .pin.on{background:var(--yellow)}
 .now{position:absolute;left:0;right:0;top:62%;bottom:0;color:var(--ink);padding:8px var(--gut) 0;display:grid;grid-template-columns:auto 1fr auto;gap:8px 28px;align-items:center;align-content:center}
@@ -223,14 +231,14 @@ button.frame:hover .play{background:#fff}
   .now{grid-template-columns:1fr auto;align-content:start;padding-top:12px}
   .now p{grid-column:1/-1;grid-row:2}.now .fig{grid-column:1/-1;gap:30px}
   .step{grid-column:2;grid-row:1}
-  .climb{height:56%}.climb svg,.climb input{height:46%}.climb .ground{top:calc(46% - 1px)}.now{top:46%}
-  .climb svg.car{width:44px;height:28px;margin:-27px 0 0 -22px}
+  .climb{height:56%}.climb svg,.climb #hills,.climb input{height:46%}.climb .ground{top:calc(46% - 1px)}.now{top:46%}
+  .climb svg.car{width:62px;height:28px;margin:-28px 0 0 -31px}
   .day{grid-template-columns:minmax(0,1fr)}.day figure{position:static}
   .stone{flex-basis:112px}
   #hg{display:flex}#hg button{flex:1 1 100%;text-align:left}
   .pl{flex:1 1 44%!important}.pl.lead{flex-basis:100%!important}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -239,10 +247,11 @@ button.frame:hover .play{background:#fff}
   <div class="top"><select id="trip"></select><nav id="nav"></nav><button class="lang" id="lang"></button></div>
   <div class="title"><h1 data-t="h1"></h1><p data-t="sub"></p></div>
   <div class="climb" id="climb">
-    <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path id="ridge" fill="#e9eeed"/><path id="road" fill="none" stroke="#14262b" stroke-width="4" vector-effect="non-scaling-stroke"/><path id="done" fill="none" stroke="#f7b500" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>
+    <svg id="hills" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gF" x1="0" y1="0" x2="0" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7d9aa0"/><stop offset="1" stop-color="#c9d6d5" stop-opacity=".55"/></linearGradient><linearGradient id="gM" x1="0" y1="0" x2="0" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#41655f"/><stop offset="1" stop-color="#b9cbc6" stop-opacity=".8"/></linearGradient><linearGradient id="gN" x1="0" y1="20" x2="0" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1b4a42"/><stop offset=".45" stop-color="#4f7a68"/><stop offset=".82" stop-color="#bccfc8"/><stop offset="1" stop-color="#e9eeed"/></linearGradient></defs><path id="far" fill="url(#gF)"/><path id="mid" fill="url(#gM)"/><path id="pines" fill="#153a34"/><path id="ridge" fill="url(#gN)"/><path id="road" fill="none" stroke="#14262b" stroke-width="4" vector-effect="non-scaling-stroke"/><path id="done" fill="none" stroke="#f7b500" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>
     <div class="ground"></div>
     <input type="range" id="scrub" min="0" max="1000" step="1" value="0">
-    <svg class="car" id="car" viewBox="0 0 54 34"><path d="M4 26v-9l9-3 6-9h17l8 9 6 3v9z" fill="#b81f2b" stroke="#14262b" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 14l4-6h6v6zm13 0V8h5l5 6z" fill="#e9eeed"/><circle cx="15" cy="27" r="5.5" fill="#14262b"/><circle cx="39" cy="27" r="5.5" fill="#14262b"/><circle cx="15" cy="27" r="2" fill="#fff"/><circle cx="39" cy="27" r="2" fill="#fff"/></svg>
+    <div class="mist" aria-hidden="true"><i></i><i></i></div>
+    <svg class="car" id="car" viewBox="0 0 88 40" aria-hidden="true"><defs><linearGradient id="cB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2525a"/><stop offset=".45" stop-color="#b81f2b"/><stop offset="1" stop-color="#6d0f18"/></linearGradient><linearGradient id="cG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfeaee"/><stop offset=".5" stop-color="#5d7680"/><stop offset="1" stop-color="#22333a"/></linearGradient><linearGradient id="cL" x1="0" x2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".75"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient></defs><path class="lamp" d="M84 22l46-9v24z" fill="url(#cL)"/><ellipse cx="44" cy="38.6" rx="38" ry="1.6" fill="#0c181c" opacity=".45"/><path d="M4 31c-1.500-5-1-10 1-13l7-2C17 9 22 4.500 28 4h18c7 0 13 5 18 11l13 2.500c5 1.200 7 4 7 8l-.5 5.500c0 1-1 1.500-2 1.500H6c-1 0-1.700-.4-2-1.500z" fill="url(#cB)"/><path d="M17 16c3-5 7-8.500 12-8.700h7V16zM39 7.300h7c5 0 10 4 14 8.700H39z" fill="url(#cG)"/><path d="M5 18.500l72 1" stroke="#fff" stroke-opacity=".35"/><path d="M37.500 7v23M61 17v7" stroke="#4d0a11" stroke-opacity=".6" stroke-width=".8" fill="none"/><path d="M41 20.500h5M22 20h5" stroke="#4d0a11" stroke-width="1.300" stroke-linecap="round"/><path d="M78 19.500l5 2.500v2.500h-5z" fill="#fff6d8"/><path d="M4.300 19h3v5h-3.600z" fill="#ff8a7a"/><path d="M4 28.500h79.500v3H4z" fill="#20282b"/><g class="wh" style="transform-origin:20px 32px"><circle cx="20" cy="32" r="7" fill="#14181a"/><circle cx="20" cy="32" r="4.4" fill="#c9d1d3"/><path d="M20 28v8M16 32h8M17.2 29.2l5.6 5.6M22.8 29.2l-5.6 5.6" stroke="#59666a" stroke-width="1.1"/><circle cx="20" cy="32" r="1.2" fill="#14181a"/></g><g class="wh" style="transform-origin:67px 32px"><circle cx="67" cy="32" r="7" fill="#14181a"/><circle cx="67" cy="32" r="4.4" fill="#c9d1d3"/><path d="M67 28v8M63 32h8M64.2 29.2l5.6 5.6M69.8 29.2l-5.6 5.6" stroke="#59666a" stroke-width="1.1"/><circle cx="67" cy="32" r="1.2" fill="#14181a"/></g></svg>
     <div class="now">
       <div aria-live="polite"><b id="nName"></b><span id="nDay"></span></div>
       <p id="nNote"></p>
@@ -913,12 +922,18 @@ const lerp=(v,a,b)=>{const w=TR.warp;let i=0;while(i<w.length-2&&v>w[i+1][a])i++
 const pos=km=>Math.round(lerp(km,0,1)*1000), kmAt=()=>lerp($('#scrub').value/1000,1,0);
 const X=km=>40+lerp(km,0,1)*920, Y=km=>282-elev(km)/TR.top*250;
 const line=(a,b)=>{let p=[];for(let k=a;k<=b;k+=.75)p.push(X(k).toFixed(1)+' '+Y(k).toFixed(1));p.push(X(b).toFixed(1)+' '+Y(b).toFixed(1));return p.join('L')};
-function drawRoute(){const m=TR.max,l=line(0,m);$('#ridge').setAttribute('d',`M0 ${Y(0)}L${l}L1000 ${Y(m)}V301H0Z`);$('#road').setAttribute('d',`M0 ${Y(0)}L${l}L1000 ${Y(m)}`);
+/* two hazy ranges behind the road, higher where the road is high, and pines above 1,200 m */
+const wave=(x,q)=>Math.sin(x*.021+q)*.5+Math.sin(x*.047+q*2.3)*.3+Math.sin(x*.11+q*4.1)*.14+Math.sin(x*.27+q)*.06;
+const range=(q,up,am)=>{let d='M-60 301';for(let x=-60;x<=1060;x+=5){const k=lerp(Math.max(0,Math.min(1,(x-40)/920)),1,0),h=elev(k)/TR.top;d+=`L${x} ${(282-h*(250+up)-(.16+h)*am*(1+wave(x,q))-8).toFixed(1)}`}return d+'L1060 301Z'};
+function pines(){const b=$('#hills').getBoundingClientRect(),f=(b.height/300)/(b.width/1000||1);let d='';for(let i=0;i<150;i++){const x=300+i*4.7+Math.sin(i*7.1)*2.4;if(x>995)break;const e=x>960?elev(TR.max):elev(lerp((x-40)/920,1,0)),z=e/TR.top;if(e<1200||Math.sin(i*3.7)+Math.sin(i*.9)<-.35)continue;const y=286-z*250,h=(13+Math.sin(i*5.3)*5)*(b.width<600?.8:1)/(b.height/300)*.95,w=h*.23*f;d+=`M${(x-w).toFixed(1)} ${y.toFixed(1)}L${(x-w*.35).toFixed(1)} ${(y-h*.55).toFixed(1)}L${(x-w*.6).toFixed(1)} ${(y-h*.52).toFixed(1)}L${x.toFixed(1)} ${(y-h).toFixed(1)}L${(x+w*.6).toFixed(1)} ${(y-h*.52).toFixed(1)}L${(x+w*.35).toFixed(1)} ${(y-h*.55).toFixed(1)}L${(x+w).toFixed(1)} ${y.toFixed(1)}Z`}$('#pines').setAttribute('d',d)}
+function drawRoute(){const m=TR.max,l=line(0,m);$('#far').setAttribute('d',range(1.3,34,46));$('#mid').setAttribute('d',range(4.2,6,30));pines();$('#ridge').setAttribute('d',`M0 ${Y(0)}L${l}L1000 ${Y(m)}V301H0Z`);$('#road').setAttribute('d',`M0 ${Y(0)}L${l}L1000 ${Y(m)}`);
  document.querySelectorAll('.pin').forEach(p=>p.remove());S.forEach(()=>$('#car').insertAdjacentHTML('beforebegin','<i class="pin"></i>'))}
 function place(el,km){const h=$('#road').ownerSVGElement.getBoundingClientRect().height;el.style.left=X(km)/10+'%';el.style.top=Y(km)/300*h+'px'}
-function layout(){document.querySelectorAll('.pin').forEach((p,i)=>place(p,S[i].km));place($('#car'),kmAt())}
+function layout(){pines();document.querySelectorAll('.pin').forEach((p,i)=>place(p,S[i].km));place($('#car'),kmAt());tilt(kmAt())}
+/* the car leans with the slope, its wheels turn with the distance, the far hills move less than the road */
+function tilt(km){const b=$('#hills').getBoundingClientRect(),v=$('#scrub').value/1000,a=lerp(Math.max(0,v-.012),1,0),c=lerp(Math.min(1,v+.012),1,0),g=Math.atan2((Y(c)-Y(a))*b.height/300,(X(c)-X(a))*b.width/1000||1);$('#car').style.transform=`rotate(${Math.max(-.8,Math.min(.8,g)).toFixed(3)}rad)`;document.querySelectorAll('#car .wh').forEach(w=>w.style.transform=`rotate(${(v*b.width*.92/(b.width<760?4.9:7)).toFixed(2)}rad)`);$('#far').style.transform=`translateX(${(20-v*40).toFixed(1)}px)`;$('#mid').style.transform=`translateX(${(9-v*18).toFixed(1)}px)`}
 function scrub(){const km=kmAt(),at=+$('#scrub').value;let i=0;S.forEach((s,j)=>{if(Math.abs(pos(s.km)-at)<Math.abs(pos(S[i].km)-at))i=j});stopI=i;const s=S[i];
- $('#done').setAttribute('d',`M0 ${Y(0)}L${line(0,km)}`);place($('#car'),km);
+ $('#done').setAttribute('d',`M0 ${Y(0)}L${line(0,km)}`);place($('#car'),km);tilt(km);
  document.querySelectorAll('.pin').forEach((p,j)=>p.classList.toggle('on',pos(S[j].km)<=at));
  $('#shots').querySelectorAll('img').forEach((m,j)=>m.classList.toggle('on',j===i));
  $('#nName').textContent=t(s.n);$('#nDay').textContent=t(s.d);$('#nNote').textContent=t(s.x);

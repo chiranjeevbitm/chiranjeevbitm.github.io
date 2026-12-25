@@ -16,11 +16,11 @@ const FILM = [
   {t:7, at:() => ({a:0, r:.30, h:.74, la:9, lu:.62, fov:58})}];                                                                  // over the roof: the road itself
 
 export function createCamera(){
-  const s = {a:0, r:5.5, h:1.6, la:5, lu:.9, turn:0, fov:46}, c0 = new T.Vector3(), t0 = new T.Vector3(), d0 = new T.Vector3(), d1 = new T.Vector3(), A = new T.Vector3(), B = new T.Vector3(); let view = 'chase', snap = true, fl = null, shot = 0, age = 0, pod = null, spin = 0, tries = 0, shut = 0;
-  const next = () => { shot = (shot+1)%FILM.length; age = 0; pod = null; snap = true; };
+  const s = {a:0, r:5.5, h:1.6, la:5, lu:.9, turn:0, fov:46}, c0 = new T.Vector3(), t0 = new T.Vector3(), d0 = new T.Vector3(), d1 = new T.Vector3(), A = new T.Vector3(), B = new T.Vector3(); let view = 'chase', snap = true, fl = null, shot = 0, age = 0, pod = null, spin = 0, tries = 0, shut = 0, born = true;
+  const next = () => { shot = (shot+1)%FILM.length; age = 0; pod = null; snap = born = true; };
   return {
     fov:46, roll:0, focus:0, blur:0, get flying(){ return !!fl; }, get shot(){ return view === 'film' ? shot : -1; },
-    view(v){ if(v === 'film' || view === 'film'){ snap = true; shot = 0; age = 0; pod = null; } view = v; }, jump(n){ shot = n; age = 0; pod = null; snap = true; }, cut(land){ snap = true; pod = null; if(land) fl = null; },
+    view(v){ if(v === 'film' || view === 'film'){ snap = born = true; tries = 0; shut = 0; shot = 0; age = 0; pod = null; } view = v; }, jump(n){ shot = n; age = 0; pod = null; snap = true; }, cut(land){ snap = true; pod = null; if(land) fl = null; },
     fly(p, t, sec){ fl = {t:0, sec, p:p.clone(), q:t.clone(), c:null}; },
     tick(dt){ if(!fl) return 1; fl.t += dt/fl.sec; if(fl.t >= 1){ fl = null; return 1; } return fl.t; },
     // from the start pose to the end pose: the distance shrinks by equal steps in scale, like a lens closing in
@@ -43,6 +43,6 @@ export function createCamera(){
       while(tg.a-s.a > PI) s.a += 2*PI; while(tg.a-s.a < -PI) s.a -= 2*PI;
       const lam = {a:o.yaw ? 9 : 2.6, r:2.6, h:3.2, la:2.6, lu:3, turn:2.4, fov:1.8}; for(const k in tg) s[k] = snap ? tg[k] : s[k]+(tg[k]-s[k])*(1-Math.exp(-dt*lam[k])); snap = false;
       const ca = Math.cos(s.a), sa = Math.sin(s.a), bx = -(hx*ca-hz*sa), bz = -(hz*ca+hx*sa), P = o.out[0], Q = o.out[1]; P.set(car.x+bx*s.r, car.y+s.h, car.z+bz*s.r); const gy = o.ground(P.x, P.z)+low; if(P.y < gy) P.y = gy;
-      if(film && !o.stop){ shut = o.blocked(P, car, .62) ? shut+dt : 0; if(tries < 7 && (shut > .7 || shut === dt && age <= dt && o.blocked(P, car, .62))){ tries++; next(); return this.frame({...o, dt:0}); } if(!shut || age > .5) tries = 0; }
+      if(film && !o.stop){ const hid = o.blocked(P, car, .85); shut = hid ? shut+dt : 0; if(hid && tries < 7 && (born || shut > .7)){ tries++; shut = 0; next(); return this.frame({...o, dt:0}); } born = false; if(!hid) tries = 0; }
       const t = o.now*.0007, m = hand*.012*s.r*.25; Q.set(car.x+hx*s.la+hz*-s.turn*14+wob(t, 0)*m, car.y+o.rise*(s.la > 3 ? 1 : 0)+s.lu+(s.la > 3 && !film ? .0 : 0)+wob(t, 3)*m, car.z+hz*s.la+hx*s.turn*14+wob(t, 6)*m);
       this.focus = P.distanceTo(car); this.blur = g.blur||0; this.fov = (s.fov)*(o.tallScreen ? 1.26 : 1); this.roll = 0; } }; }

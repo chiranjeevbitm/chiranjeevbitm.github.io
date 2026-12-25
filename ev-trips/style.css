@@ -164,3 +164,6 @@ details{margin-top:26px}summary{cursor:pointer;font-weight:700;min-height:44px;d
 .film.idle .dock,.film.idle .tools,.film.idle .bar{opacity:0;pointer-events:none}.film .bar{transition:opacity .5s}.film.idle .hero{cursor:none}.film #labels{display:none}
 .tools button[aria-pressed=true],.rec #rec{background:var(--yellow)}.rec #rec::before{content:"";display:inline-block;width:11px;height:11px;margin-right:8px;border-radius:50%;background:var(--red);animation:rec 1.2s infinite alternate}@keyframes rec{to{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.stage canvas{opacity:1}}
+/* the battery line draws itself from left to right, then the stops appear */
+#soc.draw .soc{stroke-dasharray:1;animation:soc 1.6s cubic-bezier(.5,0,.2,1) both}@keyframes soc{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}#soc.draw circle,#soc.draw text.v{animation:socv .4s 1.2s ease-out backwards}@keyframes socv{from{opacity:0}}
+.film #view{display:none}

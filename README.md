@@ -64,6 +64,7 @@ the `#` to start driving at once. The travel page's dropdown lists the same trip
 
 - `index.html`, `style.css`, `app.js`: the page
 - `world.js`: the 3D map and drive
+- `camera.js`, `clouds.js`, `motion.js`: camera and film shots, clouds, moving details
 - `planner.js`: battery model and choice of charging stops, good and cheap chargers first
 - `build/prices.py`: price per kWh of each charging network, edit when prices change
 - `day.js`: small stops you can add, the hour-by-hour day, nights on the way
@@ -73,7 +74,7 @@ the `#` to start driving at once. The travel page's dropdown lists the same trip
 Rules built into the plan: use only 20 to 80% of the battery, and show at least
 three backup chargers for every stop
 (two near Gandikota when the range is low, and the page says so). In full screen the page works as a presentation:
-space plays or pauses, `c` changes the camera, `f` toggles full screen.
+space plays or pauses, `c` changes the camera, `v` plays it as a film, `f` toggles full screen.
 
 A new trip also needs one line in `const EV` in `recent-travel-plan.html`.
 

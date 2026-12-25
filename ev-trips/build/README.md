@@ -62,7 +62,10 @@ as `<EV_WORK>/photos/<name>.img` (one at a time: Wikimedia limits downloads), pu
 
 ## The 3D world
 
-- `../world.js`: road, ground, towns, trees, traffic, bridges, cameras.
+- `../world.js`: road, ground, towns, trees, traffic, bridges, and the frame loop that ties the rest together.
+- `../camera.js`: the camera: behind, above, beside, and the film (seven shots that cut by themselves and skip any shot where a tree hides the car). It also flies between map and road.
+- `../clouds.js`: real 3D clouds. They are drawn onto a sky picture strip by strip, a little each frame, so they stay cheap.
+- `../motion.js`: the moving route line, clouds over the map, birds and the charging cable.
 - `../look.js`: sky, light, haze, materials, final picture (shadows in corners, glow, tone).
 - `../car.js`: the Curvv EV in Virtual Sunrise, shaped from photographs. `SUNRISE` is the paint colour.
 - `../props.js`: chargers, lorries, buses, autos, houses, signs.
@@ -104,3 +107,13 @@ as `<EV_WORK>/photos/<name>.img` (one at a time: Wikimedia limits downloads), pu
 - Thin stretches: Udumalpet to Munnar, Hubballi to Gokarna, Chitradurga to
   Hosapete, Krishnagiri to Tiruvannamalai, Madurai to Tirunelveli, Bagepalli to
   Gandikota (177 km without a confirmed fast charger), Hosapete to Badami.
+
+### Film and video
+
+"Play as a film" (or key `v`) hides the controls, cuts between shots and captions the places.
+"Save a video" records what is on screen, captions included, as MP4 (WebM where the browser
+cannot make MP4). The button stays hidden in browsers that cannot record.
+With reduced motion on, the film keeps one calm camera and nothing flies.
+
+When the picture runs slowly the page lowers the quality by itself in six steps: sharpness
+first, then soft focus and corner shadows, grass, tree reach, glow.
