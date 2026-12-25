@@ -221,6 +221,36 @@ button.frame:hover .play{background:#fff}
 .sum td{font-weight:700}.sum td:last-child{font-size:1.15rem}
 #cab{margin-top:clamp(44px,6vw,72px);row-gap:36px}#cab .wide{grid-column:1/-1}.sum small{font-weight:400}#booked .tl span{max-width:46em}#booked .go{margin-right:10px;border:0;font:700 1rem/1.6 var(--body);cursor:pointer}
 #booked .tl a{white-space:nowrap}
+/* the 17 places: map walk-through and the measured list */
+#spots{background:var(--white)}
+.mapbox{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:0;margin-top:26px;border-radius:14px;overflow:hidden;background:var(--ink);color:#eef4f3}
+.map{position:relative;height:clamp(420px,62vh,640px);overflow:hidden;background:#5d7a66;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.map.drag{cursor:grabbing}
+.map svg{position:absolute;inset:0;width:100%;height:100%}.map path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.map .c{stroke:#fff;stroke-opacity:.42;stroke-width:1}.map .b{stroke:#fffbe9;stroke-opacity:.8;stroke-width:1.8}.map .a{stroke:#ffedb0;stroke-width:2.6}.map .r{stroke:#7a1420;stroke-opacity:.75;stroke-width:1.2;stroke-dasharray:5 3}
+.map .day0{stroke:#14262b;stroke-width:7;stroke-opacity:.55}.map .day1{stroke:#fff;stroke-width:3.4}.map .leg{stroke:var(--yellow);stroke-width:6}.map .leg.t{stroke:#ff6b6b}.map .leg.w{stroke-dasharray:1 10}
+.pt{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;border:2.5px solid var(--ink);color:var(--ink);font:700 .95rem/25px var(--body);text-align:center;padding:0;z-index:2}
+.pt:after{content:"";position:absolute;inset:-7px}.pt.done{background:#cfe0d8}.pt.on{background:var(--yellow);z-index:5;transform-origin:center;box-shadow:0 0 0 5px rgba(247,181,0,.35)}.pt.out{opacity:.65;border-style:dashed}
+.pt.home{background:var(--red);color:#fff;border-color:#fff;border-radius:8px;z-index:3}
+.pt span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;white-space:nowrap;background:rgba(20,38,43,.86);color:#fff;border-radius:5px;padding:1px 7px;font:700 .82rem/1.45 var(--body);pointer-events:none}
+.me{position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--ink);border:3px solid var(--yellow);z-index:6;display:grid;place-items:center;pointer-events:none}.me svg{position:static;width:24px;height:24px}.map .me path{fill:#fff;vector-effect:none}
+.zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px;z-index:7}.zoom button{min-width:44px;height:44px;border-radius:8px;background:var(--white);color:var(--ink);font-weight:700;font-size:1.25rem;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.map .attr{position:absolute;left:0;bottom:0;background:rgba(251,253,252,.82);color:var(--ink);font-size:.72rem;line-height:1.4;padding:1px 7px;z-index:7}
+.legend{position:absolute;left:10px;top:10px;z-index:7;display:flex;gap:12px;background:rgba(20,38,43,.8);border-radius:7px;padding:4px 10px;font-size:.82rem}.legend i{display:inline-block;width:18px;height:0;border-top:4px solid var(--yellow);vertical-align:middle;margin-right:5px}.legend i.w{border-top-style:dotted}.legend i.t{border-color:#ff6b6b}
+.stop{padding:20px 22px;display:flex;flex-direction:column;min-width:0}
+.stop .days{display:flex;gap:8px}.stop .days button{flex:1;border:2px solid #5b7378;border-radius:8px;padding:7px 8px;font-weight:700;min-height:44px}.stop .days button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.stop .card{flex:1;margin-top:16px}.stop .card small{color:#b6c6c7;display:block;font-size:.98rem}.stop h3{font:400 1.6rem/1.3 var(--display);margin:2px 0 6px}
+.stop .hop{display:block;border-left:4px solid var(--yellow);padding:1px 0 1px 10px;margin:8px 0;font-weight:700}
+.stop .card p{line-height:1.5;margin-top:8px}.stop .card a{display:inline-block;margin-top:8px}
+.ctl{display:flex;gap:8px;margin-top:16px}.ctl button{border:2px solid #fff;border-radius:8px;min-height:48px;min-width:52px;font-weight:700;font-size:1.1rem}.ctl .play{flex:1;background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+#spL{margin-top:14px}
+.spl li{border-top:1px solid var(--line)}.spl summary{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 4px 12px 0;cursor:pointer;list-style:none}.spl summary::-webkit-details-marker{display:none}
+.spl summary>b{display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;background:var(--ink);color:#fff}.spl .no summary>b{background:var(--fog-2);color:var(--soft)}
+.spl summary small{display:block;color:var(--soft);font-size:.96rem;line-height:1.4}.spl summary em{font-style:normal;font-weight:700;text-align:right;color:var(--pine)}.spl summary em small{font-weight:400}
+.spl summary:hover strong{color:var(--red)}.spl .in{padding:0 0 18px 3.1em;max-width:48em}.spl .in p{line-height:1.5}.spl .in dl{margin:8px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 14px}.spl .in dt{color:var(--soft)}.spl .in dd{margin:0}
+.spl .in a,.spl .in button{display:inline-block;margin:8px 18px 0 0;font-weight:700;text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:4px;min-height:32px}
+#spS button{padding:9px 13px}#spT{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));column-gap:56px}
+.together{margin-top:clamp(44px,6vw,72px)}#spots .go{margin-right:10px;border:0;font:700 1rem/1.6 var(--body);cursor:pointer}#spots .msg{font-size:.98rem}#spots .note{color:var(--soft);font-size:.95rem;margin-top:16px;max-width:52em}
+@media(max-width:900px){.mapbox{grid-template-columns:minmax(0,1fr)}.map{height:clamp(300px,58vh,440px)}.stop{padding:16px}.stop .card{min-height:15.5em}.legend{font-size:.76rem;gap:9px;padding:3px 8px}}
 .refs{background:var(--fog-2);font-size:1rem}
 .refs h2{font-size:1.7rem}
 .refs ul{columns:2 340px;column-gap:48px;margin-top:14px}
@@ -269,6 +299,16 @@ button.frame:hover .play{background:#fff}
 </div></section>
 
 <section class="warn" id="before"><h2 data-t="wH"></h2><p class="lede" data-t="wL"></p><ol id="warns"></ol></section>
+
+<section id="spots" hidden><h2 id="spH"></h2><p class="lede" id="spI"></p>
+  <div class="switch" role="group" id="spW"></div><p class="lede" id="spN" aria-live="polite"></p>
+  <div class="mapbox"><div class="map" id="map"></div><div class="stop num" id="stop"></div></div>
+  <p class="note" id="spF"></p>
+  <h3 id="spO" style="margin-top:40px"></h3><div class="switch" role="group" id="spS"></div>
+  <ol class="spl num" id="spT"></ol>
+  <div class="two together"><div><h2 id="spC"></h2><p class="lede" id="spCl"></p><ol class="tl" id="spCo"></ol></div>
+  <div><h3 id="spM"></h3><p class="msg" id="spMt"></p><button class="go" id="spMc"></button><a class="go" id="spMw" target="_blank" rel="noopener"></a><h3 id="spX" style="margin-top:34px"></h3><ol class="ask" id="spXl"></ol></div></div>
+</section>
 
 <section id="plan"><h2 data-t="pH"></h2><p class="lede" data-t="pL"></p>
   <div class="switch" role="group" id="sw"><button data-p="A"></button><button data-p="B"></button></div>
@@ -342,7 +382,7 @@ hB:['बजट','Budget'],hD:['दूरी','Distance'],hS:['पहले द�
 cH:['साथ रखने की चीज़ें','What to pack'],cL:['टिक इसी फ़ोन में सेव रहते हैं।','Ticks are saved on this phone.'],
 rH:['जानकारी कहाँ से ली','Where this comes from'],
 cr:['फ़ोटो और वीडियो का श्रेय (सब छोटे आकार में बदले गए हैं)','Photo and video credits (all resized)']};
-const NAV=[['#booked',['बुकिंग और कैब','Bookings and cab']],['#before',['पहले ये','Before you go']],['#plan',['प्लान','Plan']],['#toy',['टॉय ट्रेन','Toy train']],['#hotels',['होटल','Hotels']],['#calls',['फ़ोन नंबर','Phone numbers']],['#places',['जगहें','Places']],['#film',['वीडियो','Videos']],['#money',['खर्च और सामान','Cost and packing']]];
+const NAV=[['#booked',['बुकिंग और कैब','Bookings and cab']],['#before',['पहले ये','Before you go']],['#spots',['17 जगहें','17 places']],['#plan',['प्लान','Plan']],['#toy',['टॉय ट्रेन','Toy train']],['#hotels',['होटल','Hotels']],['#calls',['फ़ोन नंबर','Phone numbers']],['#places',['जगहें','Places']],['#film',['वीडियो','Videos']],['#money',['खर्च और सामान','Cost and packing']]];
 
 /* ---------- Nepal ---------- */
 NEP.T={
@@ -617,30 +657,47 @@ const C2={...A2,h:['कैब से दार्जिलिंग, फिर �
 A2.it[1],
 ['9:45',['घूम पार कीजिए','Get past Ghum'],['10 बजे के बाद यहाँ जाम लगता है। मठ कल सुबह देखेंगे।','Traffic builds here after 10. You will see the monastery tomorrow morning.'],'ghum-station'],
 ['10:45',['Muscatel Springburn, गांधी रोड','Muscatel Springburn, Gandhi Road'],['चेक-इन 2 बजे से है। सामान रखवा दीजिए, Standard Room में अपग्रेड माँगिए, फिर मॉल रोड पर खाना।','Check-in starts at 2 pm. Leave the bags, ask for the upgrade to a Standard Room, then have lunch on Mall Road.'],'darjeeling',['खाना ₹250','Lunch ₹250']],
-['12:30',zooIt[1],['ढाई घंटे। आज कैब सिर्फ़ छोड़ने की है, इसलिए मॉल से 2 किमी पैदल या छोटी टैक्सी से। छूट जाए तो कल दोपहर कैब से।','Two and a half hours. Today’s cab is a drop only, so walk the 2 km from the Mall or take a small taxi. If you miss it, go by cab tomorrow afternoon.'],'zoo',zooIt[4]],
-teaIt,mallIt,
+['12:30',zooIt[1],['ढाई घंटे, दोनों एक ही गेट से। बताए गए दाम में आज कैब सिर्फ़ छोड़ने की है, इसलिए इसे रोकने का दाम तय कीजिए या छोटी टैक्सी लीजिए।','Two and a half hours, both through one gate. The quote covers only the drop today, so agree a price to keep the cab or take a small taxi.'],'zoo',zooIt[4]],
+['15:20',['तेनज़िंग रॉक','Tenzing Rock'],['15 मिनट। चिड़ियाघर से 1.3 किमी आगे, सड़क के किनारे।','15 minutes, 1.3 km on from the zoo, beside the road.'],null,['मुफ़्त','Free']],
+['15:50',teaIt[1],['25 मिनट। रविवार और सोमवार को बंद लिखा है, इसलिए आज ही देखिए।','25 minutes. Listed as closed on Sunday and Monday, so see it today.'],'tea',teaIt[4]],
+['16:30',['मॉल रोड, चौरस्ता और महाकाल मंदिर','Mall Road, Chowrasta and Mahakal temple'],['सूरज 4:50 पर डूबता है, तब तक चौरस्ता पहुँचिए। फिर ऊपर ऑब्ज़र्वेटरी हिल का मंदिर, और लौटते हुए ख़रीदारी।','Be on Chowrasta for sunset at 4:50. Then the temple on Observatory Hill above, and shopping on the way back down.'],'mall',['मुफ़्त','Free']],
 ['19:30',['जल्दी सोइए','Early to bed'],['ड्राइवर को फ़ोन करके दो बातें पक्की कीजिए: कूपन मिल गया, और गाड़ी सुबह 4 बजे होटल पर होगी।','Ring the driver to confirm two things: the coupon is in hand, and the car will be at the hotel at 4 am.'],'dusk']]};
-const C3={...D3,h:['टाइगर हिल, घूम, टॉय ट्रेन और रोपवे','Tiger Hill, Ghum, the toy train and the ropeway'],go:dir('Darjeeling','Lebong, Darjeeling','Tiger Hill, Darjeeling|Ghum Monastery|Batasia Loop, Darjeeling|Peace Pagoda, Darjeeling|Darjeeling Ropeway|Tenzing Rock, Darjeeling'),it:[
+const C3={...D3,h:['टाइगर हिल से शहर तक, टॉय ट्रेन और रॉक गार्डन','Tiger Hill down to town, the toy train and Rock Garden'],go:dir('Muscatel Springburn, 70 Gandhi Road, Darjeeling','Ganga Maya Park Darjeeling','Tiger Hill Darjeeling|Samten Choling Monastery Ghum|Batasia Loop Darjeeling|Dali Monastery Darjeeling|Japanese Peace Pagoda Darjeeling|Darjeeling Railway Station|Rock Garden Barbotey Darjeeling'),it:[
 ['4:00',['कैब से टाइगर हिल','Cab to Tiger Hill'],['11 किमी, पर छुट्टियों में ऊपर लंबा जाम मिलता है। बहुत ठंड होगी।','11 km, but holiday queues near the top are long. It will be bitterly cold.'],'tiger-hill',['₹20–50','₹20–50']],
 D3.it[1],
-['7:30',['घूम मठ','Ghum monastery'],['30 मिनट। लौटते समय रास्ते में ही पड़ता है।','30 minutes, right on the way back down.'],'ghum',['मुफ़्त, कैमरा ₹10','Free, camera ₹10']],
-['8:10',['बतासिया लूप','Batasia Loop'],D3.it[2][2],'batasia',['₹20','₹20']],
-['9:00',['होटल लौटकर नाश्ता','Back for breakfast'],D3.it[3][2],'darjeeling'],
-['10:00',D3.it[4][1],['45 मिनट। साथ में जापानी मंदिर है। 11 बजे तक स्टेशन पहुँचिए।','45 minutes, with the Japanese temple next door. Be at the station by 11.'],'pagoda',['मुफ़्त','Free']],
+['7:30',['घूम मठ','Ghum monastery'],['25 मिनट। लौटते समय रास्ते में ही पड़ता है।','25 minutes, right on the way back down.'],'ghum',['मुफ़्त, कैमरा ₹10','Free, camera ₹10']],
+['8:05',['बतासिया लूप','Batasia Loop'],D3.it[2][2],'batasia',['₹20','₹20']],
+['8:50',['डाली मठ, फिर शांति स्तूप','Dali Monastery, then the Peace Pagoda'],['डाली में 15 मिनट, स्तूप पर आधा घंटा। दोनों शहर लौटते हुए रास्ते में हैं।','Fifteen minutes at Dali and half an hour at the stupa, both on the way back to town.'],'pagoda',['मुफ़्त','Free']],
+['10:05',['होटल में नाश्ता','Breakfast at the hotel'],['देर हो जाए तो यही घंटा काम आएगा। 11 बजे पैदल स्टेशन निकलिए, 7 मिनट हैं।','This hour is your cushion if the morning runs late. Leave at 11 for the station, 7 minutes on foot.'],'darjeeling'],
 joyIt,
-['14:00',['रोपवे, तेनज़िंग रॉक और लेबोंग','Ropeway, Tenzing Rock and Lebong'],['तीनों शहर के उत्तर में पास-पास हैं। रोपवे 4 बजे तक बताया गया है। लाइन एक घंटे से लंबी हो तो उसे छोड़कर तेनज़िंग रॉक और लेबोंग का चाय बागान देखिए।','All three lie close together north of town. The ropeway is listed as open until 4. If the queue is over an hour, skip it for Tenzing Rock and the Lebong tea garden.'],'ropeway',['रोपवे ₹200','Ropeway ₹200']],
-['17:15',['महाकाल मंदिर, फिर ख़रीदारी','Mahakal temple, then shopping'],['चौरस्ता के ऊपर, 10 मिनट की चढ़ाई। होटल का किराया दिया हुआ है, खाने का हिसाब आज रात कर लीजिए।','A ten-minute climb above Chowrasta. The rooms are paid for; settle any food bill tonight.'],'mahakal',['मुफ़्त','Free']]]};
+['14:00',['रॉक गार्डन और गंगा माया पार्क','Rock Garden and Ganga Maya Park'],['घाटी में 9 किमी नीचे, साढ़े चार बजे तक वापस। 3:15 तक रॉक गार्डन न छूटे तो गंगा माया छोड़ दीजिए।','Up to 9 km down into the valley, and back by 4:30. Not done at Rock Garden by 3:15? Skip Ganga Maya.'],'rock',['₹30–50','₹30–50']],
+['17:00',['ख़रीदारी और हिसाब','Shopping and the bill'],['कमरे का किराया दिया हुआ है, खाने का हिसाब आज रात कर लीजिए। कल 5:30 पर निकलना है।','The rooms are paid for; settle any food bill tonight. You leave at 5:30 tomorrow.'],'mall']]};
+/* all 17: four stops on the way up, then Lamahatta and Takdah straight from Tiger Hill */
+const E2={...C2,h:['चढ़ते हुए चार जगहें, फिर शहर','Four stops on the way up, then the town'],go:dir('Siliguri, West Bengal','Muscatel Springburn, 70 Gandhi Road, Darjeeling','Rohini, West Bengal|Kurseong, West Bengal|Samten Choling Monastery Ghum|Batasia Loop Darjeeling|Dali Monastery Darjeeling|Japanese Peace Pagoda Darjeeling'),it:[C2.it[0],C2.it[1],
+['9:30',['घूम मठ','Ghum monastery'],['25 मिनट। 10 बजे तक निकल जाइए, फिर जाम लगता है।','25 minutes. Be away by 10, before the traffic builds.'],'ghum',['मुफ़्त, कैमरा ₹10','Free, camera ₹10']],
+['10:05',['बतासिया लूप','Batasia Loop'],['आधा घंटा।','Half an hour.'],'batasia',['₹20','₹20']],
+['10:45',['डाली मठ, फिर शांति स्तूप','Dali Monastery, then the Peace Pagoda'],['डाली में 15 मिनट, स्तूप पर आधा घंटा।','Fifteen minutes at Dali and half an hour at the stupa.'],'pagoda',['मुफ़्त','Free']],
+['12:05',['Muscatel Springburn, गांधी रोड','Muscatel Springburn, Gandhi Road'],['सामान रखवाइए, Standard Room में अपग्रेड माँगिए और जल्दी खाना खाइए।','Leave the bags, ask for the upgrade to a Standard Room and have a quick lunch.'],'darjeeling',['खाना ₹250','Lunch ₹250']],
+['13:00',zooIt[1],['दो घंटे। हिम तेंदुआ, लाल पांडा और तेनज़िंग का संग्रहालय।','Two hours. Snow leopards, red pandas and Tenzing’s museum.'],'zoo',zooIt[4]],
+['15:15',...C2.it.find(x=>x[0]==='15:20').slice(1)],['15:45',...C2.it.find(x=>x[0]==='15:50').slice(1)],...C2.it.slice(-2)]};
+const E3={...C3,h:['टाइगर हिल, लामाहाट्टा, ताकदाह और घाटी','Tiger Hill, Lamahatta, Takdah and the valley'],go:dir('Muscatel Springburn, 70 Gandhi Road, Darjeeling','Ganga Maya Park Darjeeling','Tiger Hill Darjeeling|Lamahatta Eco Park|Takdah Cantonment Darjeeling|Ghum Railway Station|Darjeeling Railway Station|Rock Garden Barbotey Darjeeling'),it:[C3.it[0],C3.it[1],
+['8:00',['लामाहाट्टा इको पार्क','Lamahatta Eco Park'],['टाइगर हिल से 6:50 पर निकलिए, 18 किमी। नाश्ता यहीं, एक घंटा। 8:30 तक न पहुँचें तो ताकदाह छोड़ दीजिए।','Leave Tiger Hill at 6:50; it is 18 km. Breakfast here, one hour. If you arrive after 8:30, leave out Takdah.'],null,['₹20','₹20']],
+['9:40',['ताकदाह','Takdah'],['45 मिनट। पुराने बंगले और मठ। ऑर्किड सेंटर रविवार को बंद मिल सकता है।','45 minutes. Old bungalows and a monastery. The Orchid Centre may be shut on a Sunday.'],null,['₹20','₹20']],
+['11:45',['घूम स्टेशन','Ghum station'],['45 मिनट हाथ में। पुराना यीगा चोलिंग मठ यहाँ से 700 मीटर है।','45 minutes in hand. The old Yiga Choeling monastery is 700 m away.'],'ghum-station'],
+['12:30',['टॉय ट्रेन से दार्जिलिंग','Toy train into Darjeeling'],['ट्रेन 02548, 1:10 पर पहुँचती है और बतासिया से होकर जाती है। IRCTC पर GHUM से DJ। कैब नीचे स्टेशन पर मिलेगी।','Train 02548 arrives at 1:10 and goes round Batasia Loop. On IRCTC, GHUM to DJ. The cab meets you at the station below.'],'toy-train',['₹800','₹800']],
+...C3.it.slice(-2)]};
 const C4A={...A4,h:['कैब से सिलीगुड़ी, फिर अपनी कार से घर','Cab down to Siliguri, then home in your car'],it:[['5:30',['कैब से उतरना','Down by cab'],['जाम से पहले निकलिए। आपकी कार सिलीगुड़ी में है।','Leave ahead of the traffic. Your car is waiting in Siliguri.'],'darjeeling',inCab],...A4.it.slice(1)]};
 const C4B={...B4,h:['कैब से स्टेशन, फिर राजधानी से घर','Cab to the station, then the Rajdhani home'],it:[['6:00',['कैब से उतरना','Down by cab'],['कैब वाले से पहले ही कह दीजिए कि न्यू जलपाईगुड़ी स्टेशन पर छोड़ना है।','Tell the operator in advance that the drop is at New Jalpaiguri station.'],'darjeeling',inCab],...B4.it.slice(1)]};
 const D3T=noJoy(D3,['सूर्योदय, शांति स्तूप और चिड़ियाघर','Sunrise, the Peace Pagoda and the zoo']);
 const A4T={...A4,it:[['5:30',['टैक्सी से सिलीगुड़ी','Taxi down to Siliguri'],['आपकी कार नीचे होटल में है। टैक्सी 27 की रात तय कर लीजिए।','Your car is at the hotel below. Fix the taxi on the night of the 27th.'],'darjeeling',['गाड़ी ₹3,500','₹3,500 a car']],...A4.it.slice(1)]};
 DAR.OP=[
-['c',['कैब वाला प्लान','The cab plan'],['होटल की बुकिंग और कैब की बात इसी हिसाब से है: 26 को ऊपर, 27 को पूरा दिन घूमना, 28 को नीचे। मिरिक इसमें नहीं है।','This fits your hotel bookings and the cab quote: up on the 26th, a full day of sights on the 27th, down on the 28th. Mirik is not part of it.']],
+['c',['कैब, 15 जगहें','By cab, 15 places'],['होटल की बुकिंग और कैब की बात इसी हिसाब से है: 26 को ऊपर, 27 को पूरा दिन घूमना, 28 को नीचे। ऊपर के नक्शे का आराम वाला रास्ता यही है। मिरिक इसमें नहीं है।','This fits your hotel bookings and the cab quote: up on the 26th, a full day of sights on the 27th, down on the 28th. It is the easy route on the map above. Mirik is not part of it.']],
+['a',['कैब, पूरी 17','By cab, all 17'],['आपकी सूची की हर जगह। 26 को चढ़ते हुए ही चार जगहें, 27 को टाइगर हिल से सीधे लामाहाट्टा और ताकदाह। लंबे दिन हैं और पेशोक रोड खुली होनी चाहिए।','Every place on your list. Four of them on the way up on the 26th, then Lamahatta and Takdah straight from Tiger Hill on the 27th. The days are long and Peshok Road must be open.']],
 ['m',['मिरिक होकर चढ़िए','Up through Mirik'],['26 को मिरिक, सिमाना और लेप्चाजगत, और घर 28 को ही। कैब वाले से इसका दाम अलग से पूछिए, बताए गए दाम में यह नहीं है। बदले में कर्सियांग और हैप्पी वैली छूटते हैं, और चिड़ियाघर में समय कम मिलता है।','Mirik, Simana and Lepchajagat on the 26th, and still home on the 28th. Ask the cab operator for a separate price, as the quote does not cover it. You give up Kurseong and Happy Valley, and the zoo gets a shorter visit.']],
 ['d',['कर्सियांग से, मिरिक नहीं','By Kurseong, no Mirik'],['सबसे छोटा रास्ता। 26 की दोपहर चिड़ियाघर और चाय बागान आराम से होते हैं, पर मिरिक छूट जाता है।','The shortest road. The zoo and tea garden fit easily on the 26th, but you miss Mirik.']],
 ['r',['मिरिक होकर लौटिए','Back through Mirik'],['दार्जिलिंग के दिन पूरे मिलते हैं। कार से घर रात 9 बजे या उसके बाद। ट्रेन से सिलीगुड़ी में एक रात और, घर 29 को।','Darjeeling keeps its full days. By car you are home at 9 pm or later. By train it means one more night in Siliguri and home on the 29th.']],
 ['t',['टॉय ट्रेन से चढ़िए','Up by toy train'],['तभी चुनिए जब 26 का टिकट पक्का हो। पूरा दिन ट्रेन में जाता है और मिरिक नहीं होता।','Choose this only with a confirmed ticket for the 26th. The train takes the whole day and there is no Mirik.']]];
-DAR.days=(p,o)=>o==='c'?(p==='A'?[A1,C2,C3,C4A]:[B1,C2,C3,C4B]):p==='A'?[A1,o==='m'?M2(p):o==='t'?T2(p):A2,o==='t'?D3T:D3,o==='r'?A4M:o==='t'?A4T:A4]
+DAR.days=(p,o)=>o==='c'?(p==='A'?[A1,C2,C3,C4A]:[B1,C2,C3,C4B]):o==='a'?(p==='A'?[A1,E2,E3,C4A]:[B1,E2,E3,C4B]):p==='A'?[A1,o==='m'?M2(p):o==='t'?T2(p):A2,o==='t'?D3T:D3,o==='r'?A4M:o==='t'?A4T:A4]
  :[B1,o==='m'?M2(p):o==='t'?T2(p):B2,o==='t'?D3T:D3,...(o==='r'?[B4M,B5M]:[B4])];
 }
 
@@ -672,7 +729,7 @@ DAR.Z=[
  {k:'batasia',r:[4.5, 4068],n:['बतासिया लूप','Batasia Loop'],s:['रेल का गोल चक्कर और गोरखा युद्ध स्मारक','The railway spiral and Gorkha war memorial'],m:['40 मिनट','40 minutes'],f:['₹20','₹20'],o:['सुबह 6 से शाम 5','6 am to 5 pm'],q:'Batasia Loop Darjeeling',y:'ifqrJGiZZYM',b:['ट्रेन यहाँ गोल घूमकर ऊँचाई कम करती है। टॉय ट्रेन का टिकट हो तो अलग टिकट नहीं लगता।','The train circles here to lose height. If you hold a toy train ticket there is no separate fee.']},
  {k:'toy-train',ph:[["+91 90020 41521","रेलवे का टिकट नंबर, दो जगह यही मिला","railway ticket line, same in two places"],["+91 90020 41950","रेलवे दफ़्तर","railway office"]],n:['टॉय ट्रेन','The toy train'],s:['दार्जिलिंग से घूम और वापस, 14 किमी','Darjeeling to Ghum and back, 14 km'],m:['2 घंटे','2 hours'],f:['एक तरफ़ ₹800, दोनों ₹1,600','₹800 one way, ₹1,600 both'],o:['9:20 और 11:25, वापसी 10:25 और 12:30','9:20 and 11:25, back at 10:25 and 12:30'],q:'Darjeeling Railway Station',y:'MWjXIEvw5Kk',b:['यूनेस्को की विश्व धरोहर। IRCTC पर DJ से GHUM और GHUM से DJ के दो टिकट लीजिए। एक ही टिकट वाली सैर (DJ से DJRZ) 27 को वेटिंग में थी। स्टेशन पर उसी दिन सीट मिलना मुश्किल है।','A UNESCO World Heritage line. Buy two tickets on IRCTC, DJ to GHUM and GHUM to DJ. The single-ticket joyrides (DJ to DJRZ) were on waiting lists for the 27th. Same-day seats at the station are unlikely.']},
  {k:'pagoda',r:[4.6, 10880],n:['जापानी शांति स्तूप','Japanese Peace Pagoda'],s:['सफ़ेद स्तूप, देवदार और शांति','A white stupa among tall trees'],m:['1 घंटा','1 hour'],f:['मुफ़्त','Free'],o:['सुबह 4:30 से शाम 7, कहीं 4 या 5 तक','4:30 am to 7 pm; some say it shuts at 4 or 5'],q:'Japanese Peace Pagoda Darjeeling',b:['शहर से क़रीब 2 किमी। स्तूप पर बुद्ध के जीवन के चार रूप बने हैं।','About 2 km from town. Four scenes from the Buddha’s life are set into the stupa.']},
- {k:'rock',n:['रॉक गार्डन','Rock Garden'],s:['झरने के किनारे सीढ़ीदार बग़ीचा','Terraces beside a waterfall'],m:['जाने-आने के साथ ढाई घंटे','2½ hours with the drive'],f:['₹20','₹20'],o:['सुबह 9 से शाम 5','9 am to 5 pm'],q:'Rock Garden Barbotey Darjeeling',b:['शहर से क़रीब 10 किमी नीचे, सड़क बहुत खड़ी है। अपनी कार से मत जाइए, टैक्सी लीजिए।','About 10 km below town on a very steep road. Take a taxi, not your own car.']},
+ {k:'rock',n:['रॉक गार्डन','Rock Garden'],s:['झरने के किनारे सीढ़ीदार बग़ीचा','Terraces beside a waterfall'],m:['जाने-आने के साथ ढाई घंटे','2½ hours with the drive'],f:['₹20','₹20'],o:['सुबह 9 से शाम 5','9 am to 5 pm'],q:'Rock Garden Barbotey Darjeeling',b:['होटल से सड़क के नक्शे पर साढ़े छह किमी, कई गाइड 10 लिखते हैं। सड़क बहुत खड़ी है। अपनी कार से मत जाइए, टैक्सी लीजिए।','About 6.5 km from your hotel by the map, though many guides say 10, down a very steep road. Take a taxi, not your own car.']},
  {k:'mahakal',r:[4.7, 4139],n:['महाकाल मंदिर','Mahakal temple'],s:['चौरस्ता के ऊपर, हिंदू और बौद्ध साथ','Above Chowrasta, Hindu and Buddhist together'],m:['45 मिनट','45 minutes'],f:['मुफ़्त','Free'],q:'Mahakal Temple Darjeeling',b:['यहाँ पुजारी और लामा साथ बैठते हैं। चारों ओर रंगीन झंडियाँ और बंदर हैं।','A priest and a lama sit side by side here. Prayer flags and monkeys all around.']}]},
 {n:['समय बचे तो','If you have time'],w:['रॉक गार्डन की जगह, या एक दिन और हो तब','Instead of Rock Garden, or with an extra day'],p:[
  {k:'ropeway',ph:[["1800 212 1655","बंगाल पर्यटन की हेल्पलाइन, रोपवे के लिए भी यही लिखा है","West Bengal Tourism helpline, also listed for the ropeway"]],n:['रोपवे','The ropeway'],s:['चाय बागानों के ऊपर केबल कार','A cable car over the tea gardens'],m:['1 घंटा, भीड़ में 2 से 3','1 hour, 2 to 3 when busy'],f:['₹200 से ₹260','₹200 to ₹260'],o:['सुबह 9 या 10 से शाम 4','9 or 10 am to 4 pm'],q:'Darjeeling Ropeway',b:['हवा या मरम्मत में बंद हो जाता है। टैक्सी वाले से पूछ लें कि आज चल रहा है या नहीं।','It shuts for wind and repairs. Ask your driver if it is running today.']}]}];
@@ -690,7 +747,155 @@ DAR.C=[
 ['brake',['ब्रेक, टायर और फ़ॉग लाइट जाँची','Brakes, tyres and fog lights checked']],['warm',['भारी जैकेट, टोपी, दस्ताने, इनर, मोटे मोज़े','Heavy jacket, cap, gloves, thermals, thick socks']],
 ['med',['उल्टी, बुख़ार और पेट की दवा','Motion-sickness, fever and stomach medicine']],['cash',['टिकट, खाने और छोटी टैक्सी के लिए ₹5,000 नक़द, कैब का पैसा अलग','₹5,000 in cash for tickets, food and small taxis, plus the cab fare']],
 ['map',['रास्ते का नक्शा ऑफ़लाइन डाउनलोड','Offline map downloaded']],['torch',['टॉर्च और पावर बैंक, टाइगर हिल के लिए','Torch and power bank for Tiger Hill']]];
+
+/* the 17 places from the "17 places in Darjeeling" video. km and min are from the hotel by road (w: on foot), measured on OpenStreetMap roads by the build notes in README */
+DAR.SPOT={
+h:['17 जगहें, आपके होटल से नापकर','17 places, measured from your hotel'],
+l:['आपकी सूची की हर जगह Muscatel Springburn, गांधी रोड से नापी गई है। पहले रास्ता चुनिए, फिर ▶ दबाइए: नक्शा एक-एक करके हर जगह ले जाएगा।','Every place on your list, measured from Muscatel Springburn on Gandhi Road. Pick a route, then press ▶ and the map takes you from stop to stop.'],
+P:{
+tiger:{v:1,n:['टाइगर हिल','Tiger Hill'],km:11.1,min:40,at:['दक्षिण में, घूम के ऊपर','South, above Ghum'],by:'d',fee:['₹20 से ₹50','₹20 to ₹50'],hr:['सूर्योदय क़रीब 6:15 पर','Sunrise around 6:15'],q:'Tiger Hill Darjeeling',k:'tiger-hill',b:['गाड़ी को एक दिन पहले का कूपन चाहिए। ऊपर खुला मैदान है, सबसे मोटे कपड़े आज पहनिए।','The car needs a coupon issued the day before. The top is open ground, so wear your warmest clothes.']},
+batasia:{v:2,n:['बतासिया लूप','Batasia Loop'],km:4.2,min:15,at:['दक्षिण में, हिल कार्ट रोड पर','South, on Hill Cart Road'],by:'d',fee:['₹20','₹20'],hr:['सुबह 6 से शाम 5','6 am to 5 pm'],q:'Batasia Loop Darjeeling',k:'batasia',b:['रेल यहाँ गोल घूमकर ऊँचाई बदलती है। बीच में युद्ध स्मारक और सामने कंचनजंगा।','The railway loops over itself here. The war memorial is in the middle, with Kanchenjunga in front.']},
+ghoom:{v:3,n:['घूम मठ','Ghoom Monastery'],km:5.4,min:20,at:['दक्षिण में, बतासिया से 1.2 किमी आगे','South, 1.2 km past Batasia'],by:'d',fee:['मुफ़्त, कैमरा ₹10','Free, camera ₹10'],hr:['सुबह 6 या 9 से शाम 6','6 or 9 am to 6 pm'],q:'Samten Choling Monastery Ghum',k:'ghum',b:['सड़क किनारे वाला मठ सामतेन चोलिंग है, टैक्सियाँ यहीं रुकती हैं। पुराना यीगा चोलिंग मठ घूम स्टेशन से 700 मीटर अंदर है।','The one on the main road, where taxis stop, is Samten Choling. The older Yiga Choeling is 700 m in from Ghum station.']},
+station:{v:4,n:['टॉय ट्रेन (दार्जिलिंग स्टेशन)','Toy train (Darjeeling station)'],km:.5,min:7,at:['होटल के ठीक नीचे','Just below the hotel'],by:'w',fee:['₹800 एक तरफ़','₹800 each way'],hr:['27 को 9:20 और 11:25','9:20 and 11:25 on the 27th'],q:'Darjeeling Railway Station',k:'toy-train',b:['स्टेशन पैदल 7 मिनट है। गाड़ी से घूमकर 1 किमी पड़ता है, इसलिए पैदल जाइए।','Seven minutes on foot. By car it is 1 km round the block, so walk.']},
+mall:{v:5,n:['मॉल रोड','Mall Road'],km:.3,min:4,at:['होटल से ऊपर, उत्तर की ओर','Just up the road, to the north'],by:'w',fee:['मुफ़्त','Free'],hr:['दुकानें शाम 7 से 8 तक','Shops shut around 7 to 8 pm'],q:'Mall Road Darjeeling',k:'mall',b:['क्लबसाइड से चौरस्ता तक दुकानें, चाय और केवेंटर्स। आगे बिना गाड़ियों की सड़क है।','Shops, tea and Keventer’s, from Clubside up to Chowrasta. No cars beyond Clubside.']},
+chowrasta:{v:6,n:['चौरस्ता','Chowrasta'],km:.6,min:9,at:['मॉल रोड के ऊपरी सिरे पर','At the top end of Mall Road'],by:'w',fee:['मुफ़्त','Free'],hr:['हर समय','Any time'],q:'Chowrasta Darjeeling',k:'dusk',b:['शहर का चौक। सूरज क़रीब 4:50 पर डूबता है, उससे दस मिनट पहले पहुँचिए।','The town square. The sun sets around 4:50, so be here ten minutes before.']},
+pagoda:{v:7,n:['जापानी शांति स्तूप','Japanese Peace Pagoda'],km:2,min:10,at:['दक्षिण में, गांधी रोड से ऊपर','South, uphill off Gandhi Road'],by:'d',w:25,fee:['मुफ़्त','Free'],hr:['सुबह 4:30 से शाम 7, कहीं 4 या 5 तक','4:30 am to 7 pm; some say it shuts at 4 or 5'],q:'Japanese Peace Pagoda Darjeeling',k:'pagoda',b:['सफ़ेद स्तूप और साथ में जापानी मंदिर। अंदर जूते उतारिए।','A white stupa with a Japanese temple beside it. Shoes off inside.']},
+tea:{v:8,n:['हैप्पी वैली चाय बागान','Happy Valley Tea Estate'],km:3.6,min:15,at:['उत्तर-पश्चिम में, लेबोंग कार्ट रोड के नीचे','North-west, below Lebong Cart Road'],by:'d',w:30,fee:['बागान मुफ़्त या ₹100 से ₹200 का टूर','Garden free, or a tour at ₹100 to ₹200'],hr:['सुबह 9 से 4 या 4:30, रवि और सोम को बंद लिखा है','9 am to 4 or 4:30 pm; listed as closed Sunday and Monday'],q:'Happy Valley Tea Estate Darjeeling',k:'tea',b:['शनिवार को ही जाइए। सर्दी में पत्ती नहीं टूटती, इसलिए मशीनें शायद बंद मिलें।','Go on Saturday. No leaf is picked in winter, so the machines will probably be still.']},
+hmi:{v:9,n:['हिमालयन पर्वतारोहण संस्थान (HMI)','Himalayan Mountaineering Institute (HMI)'],km:3.5,min:25,at:['चिड़ियाघर के अंदर, ऊपर की ओर','Inside the zoo, further uphill'],by:'b',fee:['चिड़ियाघर के टिकट में','On the zoo ticket'],hr:['गुरुवार को बंद','Closed on Thursdays'],q:'Himalayan Mountaineering Institute Darjeeling',k:'zoo',b:['एवरेस्ट संग्रहालय और तेनज़िंग की समाधि। गेट से क़रीब 13 मिनट की चढ़ाई।','The Everest museum and Tenzing’s memorial, about 13 minutes uphill from the gate.']},
+zoo:{v:10,n:['पद्मजा नायडू चिड़ियाघर','Padmaja Naidu Zoological Park'],km:2.7,min:10,at:['उत्तर-पश्चिम में, जवाहर पर्वत पर','North-west, on Jawahar Parbat'],by:'d',w:40,fee:['₹110, कैमरा ₹10','₹110, camera ₹10'],hr:['सुबह 8:30 से 4, गुरुवार को बंद','8:30 am to 4 pm, closed on Thursdays'],q:'Padmaja Naidu Himalayan Zoological Park',k:'zoo',b:['लाल पांडा और हिम तेंदुआ। HMI भी इसी टिकट में है, इसलिए दोनों साथ देखिए।','Red pandas and snow leopards. HMI is on the same ticket, so see both together.']},
+tenzing:{v:11,n:['तेनज़िंग रॉक','Tenzing Rock'],km:4,min:15,at:['उत्तर में, लेबोंग कार्ट रोड पर','North, on Lebong Cart Road'],by:'d',fee:['देखना मुफ़्त, चढ़ना ₹50 से ₹150','Free to see, ₹50 to ₹150 to climb'],hr:['दिन में','In daylight'],q:'Tenzing Rock Darjeeling',b:['सड़क किनारे की चट्टान जिस पर पर्वतारोही सीखते हैं। 15 मिनट काफ़ी हैं।','A roadside rock where climbers train. Fifteen minutes is enough.']},
+rock:{v:12,n:['रॉक गार्डन','Rock Garden'],km:6.4,min:25,at:['दक्षिण-पश्चिम में, घाटी में 600 मीटर नीचे','South-west, 600 m down in the valley'],by:'d',fee:['₹20 से ₹30','₹20 to ₹30'],hr:['सुबह 8:30 या 9 से शाम 5','8:30 or 9 am to 5 pm'],q:'Rock Garden Barbotey Darjeeling',k:'rock',b:['झरने के साथ सीढ़ीदार बग़ीचा। डाली के पास से खड़ी, मोड़दार सड़क नीचे जाती है। कई गाइड इसे 10 किमी लिखते हैं।','Terraces beside a waterfall, down a steep, twisting road that starts near Dali. Many guides call it 10 km.']},
+ganga:{v:13,n:['गंगा माया पार्क','Ganga Maya Park'],km:8.8,min:35,at:['रॉक गार्डन से ढाई किमी और नीचे','2.5 km further down from Rock Garden'],by:'d',fee:['₹10 से ₹20','₹10 to ₹20'],hr:['सुबह 8 या 10 से शाम 4 या 5, जगह-जगह अलग लिखा है','8 or 10 am to 4 or 5 pm; listings differ'],q:'Ganga Maya Park Darjeeling',b:['छोटा तालाब और झरना। लोग लिखते हैं कि देखरेख कम है और नाव शायद न चले। समय कम हो तो सबसे पहले इसे छोड़िए।','A small pond and stream. Visitors say it is poorly kept and the boats may not be running. Short of time, drop this first.']},
+dali:{v:14,n:['डाली मठ','Dali Monastery'],km:2.8,min:10,at:['दक्षिण में, हिल कार्ट रोड पर','South, on Hill Cart Road'],by:'d',w:40,fee:['मुफ़्त','Free'],hr:['सुबह से शाम; प्रार्थना 5 से 6:30 बजे, दोनों समय','Morning to evening; prayers 5 to 6:30, both ends of the day'],q:'Dali Monastery Darjeeling',b:['सड़क के ठीक ऊपर बड़ा मठ, पूरा नाम द्रुक सांगाग चोलिंग। बतासिया और शहर के बीच पड़ता है।','A large monastery right above the road, in full Druk Sangag Choling. It lies between Batasia and town.']},
+obs:{v:15,n:['ऑब्ज़र्वेटरी हिल और महाकाल मंदिर','Observatory Hill and Mahakal temple'],km:1,min:15,at:['चौरस्ता के ठीक ऊपर','Right above Chowrasta'],by:'w',fee:['मुफ़्त','Free'],hr:['सुबह 5 से शाम 7','5 am to 7 pm'],q:'Mahakal Temple Darjeeling',k:'mahakal',b:['चौरस्ता से 6 मिनट की चढ़ाई। हिंदू और बौद्ध एक ही जगह पूजा करते हैं। बंदरों से खाना बचाइए।','A six-minute climb from Chowrasta. Hindus and Buddhists pray at the same shrine. Keep food away from the monkeys.']},
+lama:{v:16,n:['लामाहाट्टा इको पार्क','Lamahatta Eco Park'],km:20.4,min:60,at:['पूर्व में, घूम से पेशोक रोड पर','East, along Peshok Road from Ghum'],by:'d',fee:['₹20','₹20'],hr:['सुबह 8 से शाम 5','8 am to 5 pm'],q:'Lamahatta Eco Park',b:['चीड़ का जंगल, फूलों की क्यारियाँ और चौकी। ऊपर का जुड़वाँ तालाब आने-जाने में डेढ़ घंटा लेता है, उसे छोड़िए।','Pine forest, flower beds and a watchtower. The twin ponds above take an hour and a half on foot, so leave them out.']},
+takdah:{v:17,n:['ताकदाह','Takdah'],km:27.5,min:90,at:['पूर्व में, लामाहाट्टा से 9 किमी आगे','East, 9 km beyond Lamahatta'],by:'d',fee:['मुफ़्त, ऑर्किड सेंटर ₹20','Free, Orchid Centre ₹20'],hr:['ऑर्किड सेंटर 9 से 4, एक ब्लॉग रविवार को बंद लिखता है','Orchid Centre 9 am to 4 pm; one blog says closed on Sundays'],q:'Takdah Cantonment Darjeeling',b:['अंग्रेज़ों की पुरानी छावनी: बंगले, मठ और चाय बागान। रविवार को ऑर्किड सेंटर बंद मिले तो बंगलों की गली में टहलिए।','An old British cantonment of bungalows, a monastery and tea slopes. If the Orchid Centre is shut on Sunday, walk the bungalow lane.']}},
+/* one row a stop: time, place, leg on the map, minutes there, and a line for the day */
+R:{
+c:{n:['15 जगहें, आराम से','15 places, easy pace'],
+ w:['मेरी सलाह यही है। गाड़ी से कुल क़रीब 52 किमी, जबकि हर जगह होटल से अलग-अलग जाने पर 108 किमी होते। लामाहाट्टा और ताकदाह छूटते हैं: वे शहर से उल्टी दिशा में हैं और अगस्त में उनकी सड़क का एक हिस्सा धँस गया था।','This is the one I would pick. About 52 km of driving in all, against 108 km if you went out and back from the hotel each time. It leaves out Lamahatta and Takdah, which lie the other way, on a road that lost a section to a landslide in August.'],
+ d:[{n:['26 दिसं, शनि','Sat 26 Dec'],s:[
+  ['10:45','hotel',null,90,['कैब से पहुँचिए, सामान रखिए, मॉल रोड पर खाना खाइए।','Arrive by cab, leave the bags, have lunch on Mall Road.']],
+  ['12:30','zoo','hotel>zoo',75],['14:00','hmi','zoo>hmi',60],['15:20','tenzing','hmi>tenzing',15,['पहले पैदल गेट तक उतरिए, क़रीब 10 मिनट।','Walk back down to the gate first, about 10 minutes.']],['15:50','tea','tenzing>tea',25],
+  ['16:30','mall','tea>club',5,['कैब को क्लबसाइड पर छोड़ दीजिए। आगे सब पैदल है।','Let the cab go at Clubside. The rest is on foot.']],['16:45','chowrasta','club>chowrasta',15],['17:05','obs','chowrasta>obs',40],
+  ['18:00','hotel','obs>hotel',0,['मॉल रोड से उतरते हुए ख़रीदारी और खाना, फिर जल्दी सोइए।','Shop and eat on the way down Mall Road, then an early night.']]]},
+ {n:['27 दिसं, रवि','Sun 27 Dec'],s:[
+  ['4:00','hotel',null,0,['कैब होटल के गेट पर। कूपन ड्राइवर के पास होना चाहिए।','The cab is at the hotel door. The driver should have the coupon.']],
+  ['5:00','tiger','hotel>tiger',110],['7:30','ghoom','tiger>ghoom',25],['8:05','batasia','ghoom>batasia',35],['8:50','dali','batasia>dali',15],['9:20','pagoda','dali>pagoda',30],
+  ['10:05','hotel','pagoda>hotel',55,['नाश्ता। 11 बजे पैदल स्टेशन निकलिए।','Breakfast. Leave on foot for the station at 11.']],
+  ['11:10','station','hotel>station',170,['02547 से घूम, 02548 से वापस, 1:10 तक। फिर स्टेशन के पास खाना।','Train 02547 to Ghum, 02548 back, in by 1:10. Then lunch near the station.'],'station>ghumst'],
+  ['14:25','rock','station>rock',50],['15:25','ganga','rock>ganga',25],
+  ['16:30','hotel','ganga>hotel',0,['उजाला रहते वापस। सूरज 4:50 पर डूबता है।','Back while there is light. The sun sets at 4:50.']]]}],
+ cut:[['7:45 तक टाइगर हिल से न निकल पाएँ तो डाली मठ और शांति स्तूप दोपहर में देखिए, ट्रेन मत छोड़िए।','Not off Tiger Hill by 7:45? See Dali and the Peace Pagoda in the afternoon, and do not miss the train.'],
+  ['3:15 तक रॉक गार्डन न छूटे तो गंगा माया छोड़कर सीधे लौटिए।','Not done at Rock Garden by 3:15? Skip Ganga Maya and drive straight back.'],
+  ['रोपवे आपकी सूची में नहीं है। जाना हो तो रॉक गार्डन और गंगा माया की जगह, 4 बजे से पहले।','The ropeway is not on your list. If you want it, swap it for Rock Garden and Ganga Maya, before 4 pm.']]},
+a:{n:['पूरी 17, लंबे दिन','All 17, long days'],
+ w:['हो सकता है, पर दोनों दिन भरे हैं। गाड़ी से क़रीब 95 किमी, अलग-अलग जाने पर 204 किमी होते। तीन शर्तें हैं: पेशोक रोड खुली हो, 26 को कैब घूम से शहर तक चार जगह रुके, और टॉय ट्रेन सिर्फ़ घूम से दार्जिलिंग एक तरफ़ लीजिए।','It can be done, but both days are full. About 95 km of driving, against 204 km out and back each time. It needs three things: Peshok Road must be open, the cab must make four stops between Ghum and town on the 26th, and you ride the toy train one way only, Ghum to Darjeeling.'],
+ d:[{n:['26 दिसं, शनि','Sat 26 Dec'],s:[
+  ['9:30','ghoom',null,25,['सिलीगुड़ी से चढ़ते हुए यहीं पहला पड़ाव। 10 बजे तक निकल जाइए, फिर जाम लगता है।','Your first stop on the way up from Siliguri. Be away by 10, before the traffic builds.']],
+  ['10:05','batasia','ghoom>batasia',30],['10:45','dali','batasia>dali',15],['11:20','pagoda','dali>pagoda',30],
+  ['12:05','hotel','pagoda>hotel',40,['सामान रखिए और जल्दी खाना खाइए।','Leave the bags and have a quick lunch.']],
+  ['13:00','zoo','hotel>zoo',60],['14:15','hmi','zoo>hmi',45],['15:15','tenzing','hmi>tenzing',15,['पहले पैदल गेट तक उतरिए, क़रीब 10 मिनट।','Walk back down to the gate first, about 10 minutes.']],['15:45','tea','tenzing>tea',30],
+  ['16:30','mall','tea>club',5,['कैब को क्लबसाइड पर छोड़ दीजिए। आगे सब पैदल है।','Let the cab go at Clubside. The rest is on foot.']],['16:45','chowrasta','club>chowrasta',15],['17:05','obs','chowrasta>obs',30],
+  ['17:50','hotel','obs>hotel',0,['जल्दी खाना और नींद। कल 4 बजे निकलना है।','An early dinner and bed. You leave at 4 tomorrow.']]]},
+ {n:['27 दिसं, रवि','Sun 27 Dec'],s:[
+  ['4:00','hotel',null,0,['कैब होटल के गेट पर। कूपन ड्राइवर के पास होना चाहिए।','The cab is at the hotel door. The driver should have the coupon.']],
+  ['5:00','tiger','hotel>tiger',110,['6:50 पर निकलिए। शहर नहीं लौटना, घूम से पहले जोरबंगला पर पेशोक रोड पकड़िए।','Leave by 6:50. Do not go back to town; take Peshok Road at Jorebungalow, just before Ghum.']],
+  ['8:00','lama','tiger>lama',60,['पार्क 8 बजे खुलता है। नाश्ता यहीं।','The park opens at 8. Have breakfast here.']],
+  ['9:40','takdah','lama>takdah',45,['10:25 पर हर हाल में लौटिए, ट्रेन इसी पर टिकी है।','Turn back at 10:25 whatever happens; the train depends on it.']],
+  ['12:30','station','takdah>ghumst',45,['11:45 तक घूम स्टेशन। वहाँ से 12:30 की 02548, 1:10 पर दार्जिलिंग। कैब ख़ाली नीचे आकर स्टेशन पर मिलेगी।','Be at Ghum station by 11:45 for the 12:30 train, 02548, into Darjeeling at 1:10. The cab drives down empty and meets you there.'],'ghumst>station'],
+  ['14:25','rock','station>rock',50],['15:25','ganga','rock>ganga',25],
+  ['16:30','hotel','ganga>hotel',0,['उजाला रहते वापस। सूरज 4:50 पर डूबता है।','Back while there is light. The sun sets at 4:50.']]]}],
+ cut:[['26 को घूम पर 10 बज जाएँ तो मठ छोड़कर बतासिया चलिए। मठ 27 को घूम स्टेशन पर इंतज़ार करते हुए देख लीजिए।','If it is already 10 at Ghum on the 26th, go straight to Batasia. See the monastery on the 27th while you wait for the train at Ghum.'],
+  ['27 को 8:30 तक लामाहाट्टा न पहुँचें तो ताकदाह छोड़ दीजिए।','Not at Lamahatta by 8:30 on the 27th? Leave out Takdah.'],
+  ['पेशोक रोड बंद हो तो सीधे 15 जगहों वाले रास्ते पर आ जाइए।','If Peshok Road is shut, switch to the 15-place route.']]}},
+ch:['तालमेल कैसे रहेगा','How to keep it all in step'],
+cl:['कौन क्या करेगा और कब, ताकि छह लोग और एक गाड़ी साथ चलें।','Who does what, and when, so that six people and one car stay together.'],
+co:[
+[['25 की शाम','25 Dec, evening'],['नीचे वाला मैसेज कैब वाले को भेजिए। उसी से पूछिए कि पेशोक रोड दोनों तरफ़ से खुली है या नहीं। अगस्त के बाद पूरी खुलने की ख़बर मुझे नहीं मिली।','Send the message below to the cab operator. Ask in the same call if Peshok Road is open both ways. I found no report of it fully reopening since August.']],
+[['26 की सुबह','26 Dec, morning'],['ड्राइवर शहर पहुँचते ही ट्रैफ़िक पुलिस से टाइगर हिल का कूपन ले। कूपन एक दिन पहले ही मिलता है।','As soon as you reach town, the driver gets the Tiger Hill coupon from the traffic police. It is only given out the day before.']],
+[['26 की दोपहर','26 Dec, afternoon'],['बताया गया दाम 26 को सिर्फ़ छोड़ने का है। चिड़ियाघर से हैप्पी वैली तक या तो यही कैब रोकिए और दाम पहले तय कीजिए, या दो छोटी टैक्सियाँ लीजिए।','The quote covers only the drop on the 26th. For the zoo to Happy Valley stretch, either keep this cab at an agreed price or take two small taxis.']],
+[['27 की ट्रेन','27 Dec, train'],['टिकट रास्ते के हिसाब से लीजिए। 15 जगहें: 02547 और 02548 दोनों। 17 जगहें: सिर्फ़ 02548, GHUM से DJ।','Book to match your route. For 15 places, both 02547 and 02548. For all 17, only 02548 from GHUM to DJ.']],
+[['गाड़ी कहाँ मिलेगी','Where to meet the car'],['मॉल रोड और चौरस्ता पर गाड़ी नहीं जाती। शाम को क्लबसाइड, और ट्रेन के बाद दार्जिलिंग स्टेशन के बाहर मिलिए। ड्राइवर का नंबर दो लोगों के फ़ोन में रखिए।','No cars go to Mall Road or Chowrasta. Meet at Clubside in the evening and outside Darjeeling station after the train. Keep the driver’s number on two phones.']],
+[['सिलीगुड़ी की गाड़ी रोकी जाए','If a Siliguri car is stopped'],['लोकल ड्राइवर 27 को रोकें तो बहस मत कीजिए। कैब वाले से लोकल गाड़ी मँगवाइए, जैसा दाम तय करते समय लिखवाया था।','If local drivers object on the 27th, do not argue. Have the operator send a local car, as agreed in writing with the price.']],
+[['28 को नहीं','Not on the 28th'],['लामाहाट्टा और ताकदाह को घर लौटने वाले दिन मत जोड़िए। घर क़रीब तीन घंटे देर से, कोहरे में रात को पहुँचेंगे।','Do not add Lamahatta and Takdah to the drive home. You would get in about three hours later, at night, in fog.']]],
+mh:['कैब वाले को रास्ते का मैसेज','Route message for the cab operator'],
+m:{
+c:[`भैया, घूमने का रास्ता ये रहेगा।
+
+26 शनिवार, 12:15 बजे होटल से:
+चिड़ियाघर और HMI → तेनज़िंग रॉक → हैप्पी वैली → 4:30 पर क्लबसाइड
+
+27 रविवार, सुबह 4:00 बजे होटल से:
+टाइगर हिल → घूम मठ → बतासिया → डाली मठ → पीस पगोडा → 10:00 होटल
+फिर 2:00 बजे दार्जिलिंग स्टेशन से:
+रॉक गार्डन → गंगा माया → 4:30 होटल
+
+ये तीन बातें बता दीजिए:
+1. टाइगर हिल का कूपन 26 को आप ले लेंगे?
+2. 26 की दोपहर और रॉक गार्डन का अलग से कितना लगेगा?
+3. सब मिलाकर पक्का दाम कितना?`,
+`Bhaiya, ghoomne ka raasta ye rahega.
+
+26 Saturday, 12:15 baje hotel se:
+Zoo aur HMI → Tenzing Rock → Happy Valley → 4:30 par Clubside
+
+27 Sunday, subah 4:00 baje hotel se:
+Tiger Hill → Ghoom Monastery → Batasia → Dali Monastery → Peace Pagoda → 10:00 hotel
+Phir 2:00 baje Darjeeling station se:
+Rock Garden → Ganga Maya → 4:30 hotel
+
+Ye teen baatein bata dijiye:
+1. Tiger Hill ka coupon 26 ko aap le lenge?
+2. 26 ki dopahar aur Rock Garden ka alag se kitna lagega?
+3. Sab milakar pakka daam kitna?`],
+a:[`भैया, घूमने का रास्ता ये रहेगा।
+
+26 शनिवार, सिलीगुड़ी से चढ़ते हुए रुकना है:
+घूम मठ → बतासिया → डाली मठ → पीस पगोडा → 12:00 होटल
+फिर 12:45 बजे होटल से:
+चिड़ियाघर और HMI → तेनज़िंग रॉक → हैप्पी वैली → 4:30 पर क्लबसाइड
+
+27 रविवार, सुबह 4:00 बजे होटल से:
+टाइगर हिल → लामाहाट्टा → ताकदाह → 11:45 घूम स्टेशन
+हम ट्रेन से आएँगे, आप 1:10 पर दार्जिलिंग स्टेशन पर मिलिए
+फिर 2:00 बजे: रॉक गार्डन → गंगा माया → 4:30 होटल
+
+ये चार बातें बता दीजिए:
+1. पेशोक रोड लामाहाट्टा और ताकदाह तक खुली है?
+2. टाइगर हिल का कूपन 26 को आप ले लेंगे?
+3. लामाहाट्टा, ताकदाह और रॉक गार्डन का अलग से कितना लगेगा?
+4. सब मिलाकर पक्का दाम कितना?`,
+`Bhaiya, ghoomne ka raasta ye rahega.
+
+26 Saturday, Siliguri se chadhte hue rukna hai:
+Ghoom Monastery → Batasia → Dali Monastery → Peace Pagoda → 12:00 hotel
+Phir 12:45 baje hotel se:
+Zoo aur HMI → Tenzing Rock → Happy Valley → 4:30 par Clubside
+
+27 Sunday, subah 4:00 baje hotel se:
+Tiger Hill → Lamahatta → Takdah → 11:45 Ghum station
+Hum train se aayenge, aap 1:10 par Darjeeling station par miliye
+Phir 2:00 baje: Rock Garden → Ganga Maya → 4:30 hotel
+
+Ye chaar baatein bata dijiye:
+1. Peshok Road Lamahatta aur Takdah tak khuli hai?
+2. Tiger Hill ka coupon 26 ko aap le lenge?
+3. Lamahatta, Takdah aur Rock Garden ka alag se kitna lagega?
+4. Sab milakar pakka daam kitna?`]},
+f:['दूरी OpenStreetMap की सड़कों पर नापी गई है, इसलिए गाइडों के गोल आँकड़ों से थोड़ी अलग है। समय ख़ाली सड़क का मेरा अंदाज़ा है। छुट्टियों की भीड़ में घूम और शहर के बीच दो से तीन गुना रखिए। नाश्ते का घंटा और घूम पर इंतज़ार इसी के लिए रखा है।','Distances are measured along OpenStreetMap roads, so they differ a little from the round figures in guides. Times are my estimate for a clear road. In the holiday rush allow two to three times as long between Ghum and town; the breakfast hour and the wait at Ghum are there to absorb it.']};
+
 DAR.SRC=[
+['Offbeat Peak: places in Darjeeling, distances and hours','https://offbeatpeak.com/destination/top-places-to-visit-in-darjeeling-famous-offbeat-hidden-gems/'],
+['Offbeat Peak: Lamahatta Eco Park','https://offbeatpeak.com/destination/lamahatta-eco-park-village-guide/'],
+['Offbeat Peak: Takdah','https://offbeatpeak.com/destination/takdah-darjeeling-travel-guide/'],
+['Offbeat Peak: Peshok Road and its 2026 landslide','https://offbeatpeak.com/destination/peshok-lovers-meet-guide/'],
+['Darjeeling Tourism: Dali Monastery','https://www.darjeeling-tourism.com/darj_000022.htm'],
+['Swarnab Dutta: Takdah Orchid Centre hours','https://www.swarnabdutta.com/takdah-orchid-center-darjeeling-west-bengal/'],
+['Wikipedia: Rock Garden and Ganga Maya Park','https://en.wikipedia.org/wiki/Rock_Garden,_Darjeeling'],
+['GoEazyCab: Darjeeling sightseeing fares','https://www.goeazycab.com/darjeeling-local-sightseeing-taxi-fare/'],
+['OpenStreetMap: the roads behind the 17-place map','https://www.openstreetmap.org/copyright'],
+['Terrain Tiles: the hills on the 17-place map','https://registry.opendata.aws/terrain-tiles/'],
 ['Savaari: Siliguri to Darjeeling cabs','https://www.savaari.com/siliguri/siliguri-to-darjeeling-cabs'],
 ['EasyGoCab: NJP to Darjeeling, Ertiga fare','https://easygocab.com/njp-darjeeling-cab-service'],
 ['EasyGoCab: Darjeeling packages per car','https://easygocab.com/popular-routes/darjeeling-tour-package'],
@@ -784,7 +989,7 @@ DAR.sync=true;
 DAR.VO={A:['अपनी कार','Own car'],B:['ट्रेन और जीप','Train and jeep']};
 DAR.HO={low:['₹1,500 तक का कमरा','Rooms up to ₹1,500'],mid:['₹1,500 से 2,000 का कमरा','Rooms at ₹1,500 to 2,000'],hi:['₹2,000 से 3,000 का कमरा','Rooms at ₹2,000 to 3,000']};
 DAR.bill=(B,A,o)=>{const late=A==='B'&&o==='r',cars=Math.ceil(B.n/7),cabs=Math.ceil(B.n/4),r=[];
- if(o==='c')return cabBill(B,A,cars,cabs);
+ if(o==='c'||o==='a')return cabBill(B,A,cars,cabs,o);
  if(A==='A'){r.push([['पेट्रोल','Fuel'],[`क़रीब 900 किमी, 15 का माइलेज, ₹105 लीटर${cars>1?`, ${cars} गाड़ी`:''}`,`about 900 km at 15 km/l, ₹105 a litre${cars>1?`, ${cars} cars`:''}`],900/15*105*cars]);
   r.push([['टोल और पार्किंग','Tolls and parking'],['दोनों तरफ़ का टोल ₹1,100, दार्जिलिंग में दो रात की पार्किंग ₹800','₹1,100 tolls both ways, ₹800 for two nights’ parking'],1900*cars])}
  else{r.push([['ट्रेन, दोनों तरफ़','Trains, both ways'],late?['जाते हुए ₹700, लौटते हुए अवध असम ₹700, थर्ड एसी का मेरा अंदाज़ा','₹700 out, ₹700 back on the Avadh Assam; my guess for AC 3-tier']:['जाते हुए ₹700, लौटते हुए राजधानी ₹1,500, थर्ड एसी का मेरा अंदाज़ा','₹700 out, ₹1,500 back on the Rajdhani; my guess for AC 3-tier'],(late?1400:2200)*B.n]);
@@ -802,15 +1007,16 @@ DAR.CLIPS=/*CLIPS-DAR*/[{"n": ["सड़क के साथ चलती ट�
 
 /* the trip as booked: one cab, own car or train only as far as Siliguri */
 const QUOTE=16000;
-const cabBill=(B,A,cars,cabs)=>{const n=Math.ceil(B.n/6),r=[];
+const cabBill=(B,A,cars,cabs,o)=>{const n=Math.ceil(B.n/6),r=[];
  if(A==='A'){r.push([['पेट्रोल','Fuel'],['सिलीगुड़ी तक और वापस, क़रीब 760 किमी, 15 का माइलेज, ₹105 लीटर','to Siliguri and back, about 760 km at 15 km/l, ₹105 a litre'],760/15*105*cars]);
   r.push([['टोल','Tolls'],['दोनों तरफ़ का। सिलीगुड़ी में कार खड़ी करने का दाम होटल से पूछिए।','Both ways. Ask the Siliguri hotel what it charges to keep the car.'],1100*cars])}
  else r.push([['ट्रेन और ऑटो','Trains and auto'],['जाते हुए ₹700, लौटते हुए राजधानी ₹1,500, थर्ड एसी का मेरा अंदाज़ा; स्टेशन से होटल ₹300','₹700 out, ₹1,500 back on the Rajdhani, my guess for AC 3-tier; ₹300 from the station to the hotel'],2200*B.n+300*cabs]);
  r.push([['कैब, 26 से 28','Cab, 26 to 28'],[`अभी बताया गया दाम ${rs(QUOTE)}${n>1?` × ${n} गाड़ी`:''}। ₹14,000 पर बात बनी तो ₹2,000 कम।`,`Quoted so far, ${rs(QUOTE)}${n>1?` × ${n} cars`:''}. ₹2,000 less if you settle at ₹14,000.`],QUOTE*n]);
  r.push(hotelRow());
  r.push([['खाना','Food'],[`₹700 × ${B.n} लोग × 4 दिन`,`₹700 × ${B.n} people × 4 days`],2800*B.n]);
- r.push([['26 को छोटी टैक्सी','Small taxis on the 26th'],['चिड़ियाघर और चाय बागान तक, ₹800 एक गाड़ी','To the zoo and the tea garden, ₹800 a car'],800*cabs]);
- r.push([['टिकट','Tickets'],['चिड़ियाघर, चाय, टाइगर हिल, बतासिया, रोपवे और घूम तक टॉय ट्रेन दोनों तरफ़, ₹2,150 एक आदमी','Zoo, tea, Tiger Hill, Batasia, the ropeway and the toy train to Ghum both ways, ₹2,150 a person'],2150*B.n]);
+ r.push([['26 को छोटी टैक्सी','Small taxis on the 26th'],['चिड़ियाघर, तेनज़िंग रॉक और चाय बागान, ₹1,200 एक गाड़ी, मेरा अंदाज़ा','Zoo, Tenzing Rock and the tea garden, ₹1,200 a car, my guess'],1200*cabs]);
+ if(o==='a')r.push([['लामाहाट्टा और ताकदाह के लिए ऊपर से','Extra for Lamahatta and Takdah'],['क़रीब 40 किमी और चलना है। ₹2,000 मेरा अंदाज़ा है, पहले पूछ लीजिए।','About 40 km more driving. ₹2,000 is my guess, so ask first.'],2000*n]);
+ r.push(o==='a'?[['टिकट','Tickets'],['चिड़ियाघर, चाय, टाइगर हिल, बतासिया, रॉक गार्डन, गंगा माया, लामाहाट्टा, ताकदाह और घूम से टॉय ट्रेन एक तरफ़, ₹1,250 एक आदमी','Zoo, tea, Tiger Hill, Batasia, Rock Garden, Ganga Maya, Lamahatta, Takdah and the toy train from Ghum one way, ₹1,250 a person'],1250*B.n]:[['टिकट','Tickets'],['चिड़ियाघर, चाय, टाइगर हिल, बतासिया, रॉक गार्डन, गंगा माया और घूम तक टॉय ट्रेन दोनों तरफ़, ₹2,000 एक आदमी','Zoo, tea, Tiger Hill, Batasia, Rock Garden, Ganga Maya and the toy train to Ghum both ways, ₹2,000 a person'],2000*B.n]);
  return{rows:r,when:A==='A'?['सिलीगुड़ी तक अपनी कार से','with your own car to Siliguri']:['सिलीगुड़ी तक ट्रेन से','by train to Siliguri']}};
 
 /* what is booked, and the cab quote. No booking numbers, names or private phones here: this page is public */
@@ -838,7 +1044,7 @@ m:[`भैया, पुराना मॉडल भी चलेगा, बस
 • पेट्रोल, टोल, पार्किंग, ड्राइवर का खाना और रहना
 • टाइगर हिल का कूपन, 27 को सुबह 4 बजे होटल से
 • 26 को सुबह 6:30 सिलीगुड़ी होटल से, 28 को सुबह 5:30 दार्जिलिंग होटल से
-• घूमना: टाइगर हिल, घूम मठ, बतासिया, पीस पगोडा, चिड़ियाघर, रोपवे, तेनज़िंग रॉक, लेबोंग
+• 27 को घूमना: टाइगर हिल, घूम मठ, बतासिया, डाली मठ, पीस पगोडा, रॉक गार्डन, गंगा माया
 • सिलीगुड़ी की गाड़ी को घूमने से रोका गया तो लोकल गाड़ी आपकी तरफ़ से
 
 गाड़ी का नंबर और ड्राइवर का नाम-नंबर भी भेज दीजिए।`,
@@ -849,7 +1055,7 @@ Isme ye sab shaamil rahega, likhkar bhej dijiye:
 • Petrol, toll, parking, driver ka khana aur rehna
 • Tiger Hill ka coupon, 27 ko subah 4 baje hotel se
 • 26 ko subah 6:30 Siliguri hotel se, 28 ko subah 5:30 Darjeeling hotel se
-• Ghoomna: Tiger Hill, Ghoom Monastery, Batasia, Peace Pagoda, Zoo, Ropeway, Tenzing Rock, Lebong
+• 27 ko ghoomna: Tiger Hill, Ghoom Monastery, Batasia, Dali Monastery, Peace Pagoda, Rock Garden, Ganga Maya
 • Siliguri ki gaadi ko sightseeing se roka gaya to local gaadi aapki taraf se
 
 Gaadi ka number aur driver ka naam-number bhi bhej dijiye.`]}};
@@ -956,7 +1162,7 @@ function drawDay(){const ds=TR.days(plan,opt());dayI=Math.min(dayI,ds.length-1);
  if(IMG[d.k])show(d.k,null);
  $('#sw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===plan));
  $('#ways').hidden=!TR.OP;if(TR.OP){const o=opt();$('#op').innerHTML=TR.OP.map(x=>`<button data-o="${x[0]}" aria-pressed="${x[0]===o}">${t(x[1])}</button>`).join('');$('#opN').textContent=t(TR.OP.find(x=>x[0]===o)[2]);
-  $('#op').querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.dataset.o;keep('tp-op2',v);dayI=v==='r'?3:1;setRoute();scrub();layout();drawDay();money();$(`#op [data-o=${v}]`).focus({preventScroll:true})})}}
+  $('#op').querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.dataset.o;keep('tp-op2',v);if(TR.SPOT&&'ac'.includes(v)){keep('tp-sp',v);spD=spI=0;drawSpots();if(spM)spSet(0)}dayI=v==='r'?3:1;setRoute();scrub();layout();drawDay();money();$(`#op [data-o=${v}]`).focus({preventScroll:true})})}}
 /* the hero picture and road follow the chosen way */
 const shots=()=>{$('#shots').innerHTML=S.map(s=>IMG[s.k]?img(s.k,IMG[s.k].at?`style="object-position:${IMG[s.k].at}"`:'','100vw'):'<img alt="">').join('')};
 function setRoute(){if(TR.RT)Object.assign(TR,TR.RT(opt()));({R,S}=TR);cancelAnimationFrame(anim);slopes=slope(R);drawRoute();$('#scrub').value=pos(TR.start);shots()}
@@ -968,7 +1174,99 @@ function drawBook(){const y=TR.BOOK;$('#booked').hidden=!y;if(!y)return;const c=
  $('#cbH').textContent=t(c.h);$('#cbL').textContent=t(c.l);$('#cbT').innerHTML=c.t.map(x=>`<tr${x[3]?' class="sum"':''}><td>${t(x[0])}<small>${t(x[1])}</small></td><td>${x[2]}</td></tr>`).join('');
  $('#cbK').textContent=t(c.k);$('#cbS').innerHTML=c.s.map(x=>`<li>${t(x)}</li>`).join('');$('#cbN').textContent=t(c.n);$('#cbM').textContent=t(c.m);
  $('#cbW').textContent=t(['WhatsApp में खोलें','Open in WhatsApp']);$('#cbW').href='https://wa.me/?text='+encodeURIComponent(t(c.m));
- const b=$('#cbC'),l=['मैसेज कॉपी करें','Copy the message'];b.textContent=t(l);b.onclick=()=>navigator.clipboard.writeText(t(c.m)).then(()=>{b.textContent=t(['कॉपी हो गया','Copied']);setTimeout(()=>b.textContent=t(l),2000)},()=>getSelection().selectAllChildren($('#cbM')))}
+ copyBtn($('#cbC'),$('#cbM'),()=>t(c.m))}
+/* ---------- the 17 places: a relief map you can walk through, and the list measured from the hotel ---------- */
+const SPM={w:1600,h:978,url:'assets/travel/darjeeling-2026/',X:[-756,3111],Y:[-818,2594]};
+const spk=()=>kept('tp-sp')==='a'?'a':'c', still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const GL={d:'<svg viewBox="0 0 24 24"><path d="M5 11l1.6-4.4A2.4 2.4 0 0 1 8.900 5h6.200a2.400 2.400 0 0 1 2.300 1.600L19 11a2 2 0 0 1 2 2v4.500a1 1 0 0 1-1 1h-1.500a1 1 0 0 1-1-1V17h-11v.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V13a2 2 0 0 1 2-2zm2.200-.2h9.600l-1.200-3.300a.8.8 0 0 0-.7-.5H9.100a.8.8 0 0 0-.7.5zM7 15.300a1.300 1.300 0 1 0 0-2.600 1.300 1.300 0 0 0 0 2.600zm10 0a1.300 1.300 0 1 0 0-2.600 1.300 1.300 0 0 0 0 2.600z"/></svg>',
+w:'<svg viewBox="0 0 24 24"><path d="M13.500 5.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM9.800 8.900 7 23h2.100l1.800-8 2.100 2v6h2v-7.500l-2.100-2 .6-3A7.300 7.300 0 0 0 19 13v-2a4.900 4.900 0 0 1-4.300-2.400l-1-1.600a2 2 0 0 0-2.500-.8L6 8.300V13h2V9.600l1.800-.7"/></svg>',
+t:'<svg viewBox="0 0 24 24"><path d="M12 2C8 2 4 2.500 4 6v9.500A3.500 3.500 0 0 0 7.500 19L6 20.500v.5h12v-.5L16.500 19a3.500 3.500 0 0 0 3.500-3.500V6c0-3.500-3.600-4-8-4zM7.500 17a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm3.500-7H6V6h5zm2 0V6h5v4zm3.500 7a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3z"/></svg>'};
+let spD=0,spI=0,spM=null,spV={x:470,y:420,s:1},spA=0,spPlay=0,spOrd=null,spLoading=0;
+const spSt=()=>TR.SPOT.R[spk()].d[spD].s;
+/* number each place in the order it is visited, over both days */
+const spNo=()=>{const n={};let i=0;TR.SPOT.R[spk()].d.forEach(d=>d.s.forEach(s=>{if(s[1]!=='hotel')n[s[1]]=++i}));return n};
+const spRank=()=>{const n={};Object.entries(TR.SPOT.P).sort((a,b)=>a[1].km-b[1].km).forEach((e,i)=>n[e[0]]=i+1);return n};
+const r5=m=>m<10?m:Math.round(m/5)*5, stay=m=>m<90?t([`${m} मिनट`,`${m} min`]):t([`${m/60|0} घंटे ${m%60} मिनट`,`${m/60|0} h ${m%60} min`]), kmT=k=>k<1?Math.round(k*100)*10+t([' मीटर',' m']):(+k.toFixed(1))+t([' किमी',' km']);
+const HOTEL=['होटल, Muscatel Springburn','Your hotel, Muscatel Springburn'], spName=k=>k==='hotel'?t(HOTEL):t(TR.SPOT.P[k].n);
+const spMode=m=>t({d:['गाड़ी से','by car'],w:['पैदल','on foot'],t:['ट्रेन से','by train'],b:['गाड़ी और पैदल','by car, then on foot']}[m]);
+const HQ='Muscatel Springburn, 70 Gandhi Road, Darjeeling';
+/* legs come as "x,y x,y"; keep running lengths so the marker moves at an even speed */
+function spLeg(k){const l=spM.legs[k];if(!l.p){l.p=l[3].split(' ').map(a=>a.split(',').map(Number));let d=0;l.q=l.p.map((p,i)=>d+=i?Math.hypot(p[0]-l.p[i-1][0],p[1]-l.p[i-1][1]):0)}return l}
+function spAt(l,f){const d=l.q[l.q.length-1]*f;let i=1;while(i<l.q.length-1&&l.q[i]<d)i++;const a=l.p[i-1],b=l.p[i]||a,u=(d-l.q[i-1])/((l.q[i]-l.q[i-1])||1);return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,i,u]}
+const spXY=k=>spM.pts[k==='mall'?'club':k];
+function spFit(P,pad){const m=$('#map'),w=m.clientWidth,h=m.clientHeight,xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
+ return spOk({x:(a+b)/2,y:(c+d)/2+10/Math.max(1,(h-pad*2-20)/Math.max(d-c,1)),s:Math.min((w-pad*2)/Math.max(b-a,1),(h-pad*2-20)/Math.max(d-c,1),w<600?4.6:6)})}
+function spOk(v){const m=$('#map'),w=m.clientWidth,h=m.clientHeight,s=Math.min(9,Math.max(v.s,w/SPM.X[1],h/SPM.Y[1])),c=(x,[o,D],W)=>Math.min(o+D-W/2/s,Math.max(o+W/2/s,x));return{s,x:c(v.x,SPM.X,w),y:c(v.y,SPM.Y,h)}}
+const spDay=()=>{const P=[];spSt().forEach(s=>{P.push(spXY(s[1]));[s[2],s[5]].forEach(k=>k&&P.push(...spLeg(k).p))});return spFit(P,42)};
+let spPos=null,spEls=[];
+function spDraw(){const m=$('#map');if(!spM||!$('#mapG'))return;const w=m.clientWidth,h=m.clientHeight,v=spV,X=x=>w/2+(x-v.x)*v.s,Y=y=>h/2+(y-v.y)*v.s;
+ $('#mapG').setAttribute('transform',`translate(${w/2-v.x*v.s} ${h/2-v.y*v.s}) scale(${v.s})`);$('#mapC').style.display=v.s<1?'none':'';
+ const P=spEls.map(e=>({e,x:X(e.xy[0]),y:Y(e.xy[1])}));
+ /* pins that would sit on top of each other are eased apart */
+ for(let n=0;n<30;n++)for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){let dx=P[j].x-P[i].x,dy=P[j].y-P[i].y,d=Math.hypot(dx,dy);if(d<31){if(d<.01){dx=.5;dy=1;d=1.1}const k=(31-d)/2/d;P[i].x-=dx*k;P[i].y-=dy*k;P[j].x+=dx*k;P[j].y+=dy*k}}
+ P.forEach(p=>{p.e.el.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;const sp=p.e.el.querySelector('span');
+  /* keep the name inside the map and clear of the zoom buttons */
+  if(sp){const a=sp.offsetWidth/2+6,r=w-a-(p.y<165?56:0);sp.style.marginLeft=(Math.max(a,Math.min(r,p.x))-p.x).toFixed(1)+'px'}});
+ if(spPos)$('#me').style.transform=`translate(${X(spPos[0]).toFixed(1)}px,${Y(spPos[1]).toFixed(1)}px)`}
+function spCam(to,ms,then){cancelAnimationFrame(spA);if(still()||!ms){spV=to;spDraw();then&&then();return}const a=spV,t0=performance.now();
+ (function f(n){const p=Math.min(1,Math.max(0,(n-t0)/ms)),e=p<.5?2*p*p:1-(2-2*p)**2/2,s=a.s*(to.s/a.s)**e;spV={s,x:a.x+(to.x-a.x)*e,y:a.y+(to.y-a.y)*e};spDraw();if(p<1)spA=requestAnimationFrame(f);else then&&then()})(t0)}
+const spD_=p=>'M'+p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+function spMap(){const m=$('#map');
+ m.innerHTML=`<svg aria-hidden="true"><g id="mapG"><image href="${SPM.url}map-wide.webp" x="${SPM.X[0]}" y="${SPM.Y[0]}" width="${SPM.X[1]}" height="${SPM.Y[1]}" preserveAspectRatio="none"/><image href="${SPM.url}map.webp" width="${SPM.w}" height="${SPM.h}" preserveAspectRatio="none"/><path class="c" id="mapC" d="${spM.roads.c}"/><path class="b" d="${spM.roads.b}"/><path class="a" d="${spM.roads.a}"/><path class="r" d="${spM.roads.r}"/><g id="mapR"></g><path class="leg" id="mapL" d=""/></g></svg><div id="pts"></div><div class="me" id="me" hidden></div>
+ <div class="legend"><span><i></i>${t(['गाड़ी','Car'])}</span><span><i class="w"></i>${t(['पैदल','On foot'])}</span><span><i class="t"></i>${t(['ट्रेन','Train'])}</span></div>
+ <div class="zoom"><button data-z="1.5" aria-label="${t(['पास से','Zoom in'])}">+</button><button data-z=".667" aria-label="${t(['दूर से','Zoom out'])}">−</button><button data-z="0" aria-label="${t(['पूरा दिन','Whole day'])}" title="${t(['पूरा दिन','Whole day'])}">⤢</button></div><p class="attr">© OpenStreetMap contributors, Overture, SRTM</p>`;
+ m.querySelectorAll('.zoom button').forEach(b=>b.onclick=()=>{spStop();const z=+b.dataset.z;spCam(z?spOk({...spV,s:spV.s*z}):spDay(),350)});spRoute()}
+function spRoute(){if(!spM||!$('#mapR'))return;const st=spSt(),ks=[];st.forEach(s=>[s[2],s[5]].forEach(k=>k&&ks.push(k)));
+ $('#mapR').innerHTML=['day0','day1'].map(c=>ks.map(k=>`<path class="${c}" d="${spD_(spLeg(k).p)}"/>`).join('')).join('');
+ const no=spNo(),today=new Set(st.map(s=>s[1]));
+ $('#pts').innerHTML=`<button class="pt home" data-p="hotel" aria-label="${t(HOTEL)}">H</button>`+Object.keys(TR.SPOT.P).map(k=>`<button class="pt${today.has(k)?'':' out'}" data-p="${k}" aria-label="${no[k]||''} ${spName(k)}">${no[k]||'·'}</button>`).join('');
+ spEls=[...$('#pts').children].filter(el=>{const k=el.dataset.p;if(k!=='hotel'&&!today.has(k)){el.remove();return false}return true}).map(el=>{const xy=spXY(el.dataset.p);el.onclick=()=>{spStop();const i=spSt().findIndex(s=>s[1]===el.dataset.p);if(i>=0)spGo(i,0)};return{el,xy}})}
+function spMark(){const st=spSt(),s=st[spI];spEls.forEach(({el})=>{const k=el.dataset.p,i=st.findIndex(x=>x[1]===k),on=k===s[1];el.classList.toggle('on',on&&k!=='hotel');el.classList.toggle('done',!on&&k!=='hotel'&&i<spI);const sp=el.querySelector('span');if(sp)sp.remove();if(on)el.insertAdjacentHTML('beforeend',`<span>${k==='hotel'?t(['होटल','Hotel']):spName(k)}</span>`)})}
+const spStop=()=>{clearTimeout(spPlay);spPlay=0;const b=$('#spP');if(b)b.textContent=t(['▶ चलाइए','▶ Play'])};
+/* go to stop i; move=1 travels the leg first */
+function spGo(i,move){const st=spSt();spI=Math.max(0,Math.min(st.length-1,i));const s=st[spI],k=s[2],me=$('#me');spCard();if(!spM||!me)return;spMark();spDraw();cancelAnimationFrame(spA);
+ const L=$('#mapL'),next=()=>{if(spPlay)spPlay=setTimeout(()=>{if(spI<st.length-1)spGo(spI+1,1);else if(spD===0){spSet(1);spPlay=1;const b=$('#spP');b.textContent=t(['❚❚ रोकिए','❚❚ Pause']);spGo(0,0);spPlay=setTimeout(()=>spGo(1,1),2600)}else spStop()},still()?3800:2600)};
+ const rest=()=>{const p=s[5]?spLeg(s[5]):null;me.hidden=true;if(p){L.setAttribute('class','leg t');L.setAttribute('d',spD_(p.p));spCam(spFit(p.p,50),700,next)}else next()};
+ if(!k){L.setAttribute('d','');me.hidden=true;spCam(move?spDay():spFit([spXY(s[1]),spXY((st[spI+1]||st[spI-1]||s)[1])],70),600,next);return}
+ const l=spLeg(k),m=l[0];L.setAttribute('class','leg '+m);const fit=spFit(l.p,l[1]<1.5?90:60);
+ if(!move||still()){L.setAttribute('d',spD_(l.p));spPos=null;spCam(fit,still()?0:500,rest);return}
+ L.setAttribute('d','');me.innerHTML=GL[m];me.hidden=false;spPos=l.p[0];
+ spCam(fit,650,()=>{const ms=Math.min(5200,1500+l.q[l.q.length-1]*7),t0=performance.now();(function f(n){const p=Math.min(1,Math.max(0,(n-t0)/ms)),e=p<.5?2*p*p:1-(2-2*p)**2/2,a=spAt(l,e);spPos=a;L.setAttribute('d',spD_([...l.p.slice(0,a[2]),a]));spDraw();if(p<1)spA=requestAnimationFrame(f);else rest()})(t0)})}
+function spCard(){const y=TR.SPOT,d=y.R[spk()].d,st=spSt(),s=st[spI],p=y.P[s[1]],no=spNo(),l=s[2]&&spM?spM.legs[s[2]]:null,prev=spI?st[spI-1][1]:null,left=p&&s[3];
+ let car=0,ft=0;if(spM)st.forEach(x=>{const g=x[2]&&spM.legs[x[2]];if(g){if(g[0]==='d')car+=g[1];else if(g[0]==='w')ft+=g[1]}});
+ $('#stop').innerHTML=`<div class="days" role="group">${d.map((x,i)=>`<button data-d="${i}" aria-pressed="${i===spD}">${t(x.n)}</button>`).join('')}</div>
+ <div class="card" aria-live="polite"><small>${t(['पड़ाव','Stop'])} ${spI+1} / ${st.length} · ${s[0]}${left?' · '+t([`${stay(left)} रुकिए`,`stay ${stay(left)}`]):''}</small><h3>${p?no[s[1]]+'. ':''}${spName(s[1])}</h3>
+ ${l?`<span class="hop">${t([`${prev==='hotel'?'होटल':spName(prev)} से ${kmT(l[1])}, ${spMode(l[0])} क़रीब ${r5(l[2])} मिनट`,`${kmT(l[1])} from ${prev==='hotel'?'your hotel':spName(prev)}, about ${r5(l[2])} min ${spMode(l[0])}`])}</span>`:''}
+ ${s[4]?`<p><b>${t(s[4])}</b></p>`:''}${p?`<p>${t(p.b)}</p><small style="margin-top:8px">${t(p.fee)} · ${t(p.hr)}</small>`:''}
+ ${!spI&&spM?`<p>${t([`आज गाड़ी से ${Math.round(car)} किमी${ft>.1?` और पैदल क़रीब ${ft.toFixed(1)} किमी`:''}।`,`Today: ${Math.round(car)} km by car${ft>.1?` and about ${ft.toFixed(1)} km on foot`:''}.`])}</p>`:''}
+ <a href="${spUrl()}" target="_blank" rel="noopener">${t(['इस दिन का रास्ता गूगल मैप में','This day in Google Maps'])}</a></div>
+ <div class="ctl"><button id="spB" aria-label="${t(['पिछला पड़ाव','Previous stop'])}" ${spI?'':'disabled'}>←</button><button class="play" id="spP">${spPlay?t(['❚❚ रोकिए','❚❚ Pause']):t(['▶ चलाइए','▶ Play'])}</button><button id="spF_" aria-label="${t(['अगला पड़ाव','Next stop'])}" ${spI<st.length-1?'':'disabled'}>→</button></div>`;
+ $('#stop').querySelectorAll('.days button').forEach(b=>b.onclick=()=>{spStop();spSet(+b.dataset.d);$(`#stop [data-d="${b.dataset.d}"]`).focus({preventScroll:true})});
+ $('#spB').onclick=()=>{spStop();spGo(spI-1,0);($('#spB').disabled?$('#spF_'):$('#spB')).focus({preventScroll:true})};$('#spF_').onclick=()=>{spStop();spGo(spI+1,1);($('#spF_').disabled?$('#spB'):$('#spF_')).focus({preventScroll:true})};
+ $('#spP').onclick=()=>{if(spPlay)spStop();else{spPlay=1;const i=spI>=st.length-1?0:spI+1;spGo(i,1)}$('#spP').focus({preventScroll:true})}}
+/* Google takes at most nine points between start and end */
+const spUrl=()=>{const st=spSt(),q=s=>s[1]==='hotel'?HQ:s[2]==='takdah>ghumst'?'Ghum Railway Station':TR.SPOT.P[s[1]].q,a=st.filter((s,i)=>!(i&&i<st.length-1&&s[1]==='hmi'));return dir(q(a[0]),q(a[a.length-1]),a.slice(1,-1).filter(s=>!(s[1]==='chowrasta')).slice(0,9).map(q).join('|'))};
+function spSet(d){spD=d;spI=0;spRoute();spCard();if(spM){spMark();$('#mapL').setAttribute('d','');$('#me').hidden=true;spCam(spDay(),700)}}
+function spList(){const y=TR.SPOT,no=spNo(),rk=spRank(),mode=spOrd||'d',v=k=>mode==='v'?(no[k]||90+rk[k]):mode==='y'?y.P[k].v:rk[k],when={};
+ y.R[spk()].d.forEach((d,i)=>d.s.forEach((s,j)=>{if(s[1]!=='hotel')when[s[1]]=[i,j,s[0],t(d.n)]}));
+ $('#spS').innerHTML=[['d',['होटल से दूरी','By distance']],['v',['घूमने का क्रम','Visiting order']],['y',['आपकी सूची','Your list']]].map(x=>`<button data-m="${x[0]}" aria-pressed="${x[0]===mode}">${t(x[1])}</button>`).join('');
+ $('#spS').querySelectorAll('button').forEach(b=>b.onclick=()=>{spOrd=b.dataset.m;spList();$(`#spS [data-m=${spOrd}]`).focus({preventScroll:true})});
+ $('#spT').innerHTML=Object.keys(y.P).sort((a,b)=>v(a)-v(b)).map(k=>{const p=y.P[k],w=when[k];return `<li${w?'':' class="no"'}><details><summary><b>${mode==='v'?no[k]||'–':v(k)}</b><span><strong>${t(p.n)}</strong><small>${t(p.at)}</small><small>${w?`${w[3]}, ${w[2]} · ${t(['पड़ाव','visit'])} ${no[k]}`:t(['15 वाले रास्ते में नहीं','Not on the 15-place route'])}</small></span><em>${kmT(p.km)}<small style="white-space:nowrap">${p.min} ${t(['मिनट','min'])} ${spMode(p.by)}</small></em></summary>
+ <div class="in"><p>${t(p.b)}</p><dl><dt>${t(['टिकट','Ticket'])}</dt><dd>${t(p.fee)}</dd><dt>${t(['समय','Hours'])}</dt><dd>${t(p.hr)}</dd>${p.w?`<dt>${t(['पैदल','On foot'])}</dt><dd>${t([`होटल से क़रीब ${p.w} मिनट`,`about ${p.w} min from the hotel`])}</dd>`:''}${spM?`<dt>${t(['ऊँचाई','Height'])}</dt><dd>${t([`क़रीब ${spXY(k)[2].toLocaleString('en-IN')} मीटर (होटल ${spM.pts.hotel[2].toLocaleString('en-IN')})`,`about ${spXY(k)[2].toLocaleString('en-IN')} m (hotel ${spM.pts.hotel[2].toLocaleString('en-IN')} m)`])}</dd>`:''}</dl>${w?`<button data-g="${w[0]},${w[1]}">${t(['नक्शे पर दिखाइए','Show on the map'])}</button>`:''}<a href="${dir(HQ,p.q)}" target="_blank" rel="noopener">${t(['होटल से रास्ता','Directions from the hotel'])}</a></div></details></li>`}).join('');
+ $('#spT').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const[d,i]=b.dataset.g.split(',').map(Number);spStop();spD=d;spRoute();spGo(i,0);$('.mapbox').scrollIntoView({behavior:still()?'auto':'smooth',block:'start'})})}
+function drawSpots(){const y=TR.SPOT;$('#spots').hidden=!y;spStop();cancelAnimationFrame(spA);if(!y)return;const k=spk(),r=y.R[k];spI=Math.min(spI,spSt().length-1);
+ $('#spH').textContent=t(y.h);$('#spI').textContent=t(y.l);$('#spF').textContent=t(y.f);$('#spO').textContent=t(['सभी 17 जगहें, नंबर के साथ','All 17 places, numbered']);
+ $('#spW').innerHTML=Object.entries(y.R).map(([i,x])=>`<button data-r="${i}" aria-pressed="${i===k}">${t(x.n)}</button>`).join('');$('#spN').textContent=t(r.w);
+ $('#spW').querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.dataset.r;keep('tp-sp',v);if(['a','c'].includes(opt())){keep('tp-op2',v);drawDay();money()}spD=spI=0;drawSpots();if(spM)spSet(0);$(`#spW [data-r=${v}]`).focus({preventScroll:true})});
+ $('#spC').textContent=t(y.ch);$('#spCl').textContent=t(y.cl);$('#spCo').innerHTML=y.co.map(x=>`<li><div class="row"><time>${t(x[0])}</time><span><span>${t(x[1])}</span></span></div></li>`).join('');
+ $('#spX').textContent=t(['देर हो जाए तो','If you fall behind']);$('#spXl').innerHTML=r.cut.map(x=>`<li>${t(x)}</li>`).join('');
+ const msg=t(y.m[k]);$('#spM').textContent=t(y.mh);$('#spMt').textContent=msg;$('#spMw').textContent=t(['WhatsApp में खोलें','Open in WhatsApp']);$('#spMw').href='https://wa.me/?text='+encodeURIComponent(msg);copyBtn($('#spMc'),$('#spMt'),()=>msg);
+ spList();spCard();if(spM){spMap();spGo(spI,0);spCam(spDay(),0)}else if(!spLoading){spLoading=1;const o=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();fetch(SPM.url+'map.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{spM=j;SPM.h=j.h;if(TR.SPOT)drawSpots()}).catch(()=>{spLoading=0;$('#map').innerHTML=`<p style="padding:24px">${t(['नक्शा नहीं खुला। नीचे की सूची और गूगल मैप के लिंक काम करेंगे।','The map did not load. The list below and the Google Maps links still work.'])}</p>`})},{rootMargin:'600px'});o.observe($('#map'))}}
+const copyBtn=(b,el,get)=>{const l=['मैसेज कॉपी करें','Copy the message'];b.textContent=t(l);b.onclick=()=>navigator.clipboard.writeText(get()).then(()=>{b.textContent=t(['कॉपी हो गया','Copied']);setTimeout(()=>b.textContent=t(l),2000)},()=>getSelection().selectAllChildren(el))};
+{const m=$('#map');let d=null;m.addEventListener('pointerdown',e=>{if(!spM||e.target.closest('button'))return;d={x:e.clientX,y:e.clientY,v:spV};spStop();m.setPointerCapture(e.pointerId)});
+ m.addEventListener('pointermove',e=>{if(!d)return;if(!m.classList.contains('drag')){cancelAnimationFrame(spA);m.classList.add('drag')}spV=spOk({s:d.v.s,x:d.v.x-(e.clientX-d.x)/d.v.s,y:d.v.y-(e.clientY-d.y)/d.v.s});spDraw()});
+ const up=()=>{d=null;m.classList.remove('drag')};m.addEventListener('pointerup',up);m.addEventListener('pointercancel',up);
+ addEventListener('resize',()=>{if(spM&&TR.SPOT){spV=spOk(spV);spDraw()}})}
 $('#sw').querySelectorAll('button').forEach(b=>b.onclick=()=>setPlan(b.dataset.p));
 function setPlan(p){plan=p;keep('tp-plan',plan);dayI=0;if(TR.sync)$('#veh').value=p;drawDay();money()}
 
@@ -1045,7 +1343,7 @@ function drawList(){$('#list').innerHTML=C.map(c=>`<label><input type="checkbox"
 
 function all(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(TR.T[e.dataset.t]||T[e.dataset.t]));
  document.title=t(TR.T.title);$('#trip').innerHTML=Object.entries(TRIPS).map(([k,v])=>`<option value="${k}" ${k===trip?'selected':''}>${t(v.name)}</option>`).join('')+`<optgroup label="${t(['बेंगलुरु से EV यात्राएँ (अंग्रेज़ी में)','EV trips from Bengaluru'])}">${EV.map(([k,n,d])=>`<option value="ev:${k}">${n}, ${d} km</option>`).join('')}</optgroup>`;$('#trip').setAttribute('aria-label',t(['यात्रा चुनिए','Choose a trip']));
- $('#lang').textContent=L==='hi'?'English':'हिन्दी';$('#nav').innerHTML=NAV.filter(n=>(n[0]!=='#toy'||TR.TOY)&&(n[0]!=='#booked'||TR.BOOK)).map(n=>`<a href="${n[0]}">${t(n[1])}</a>`).join('');
+ $('#lang').textContent=L==='hi'?'English':'हिन्दी';$('#nav').innerHTML=NAV.filter(n=>(n[0]!=='#toy'||TR.TOY)&&(n[0]!=='#booked'||TR.BOOK)&&(n[0]!=='#spots'||TR.SPOT)).map(n=>`<a href="${n[0]}">${t(n[1])}</a>`).join('');
  $('#scrub').setAttribute('aria-label',t(['रास्ते पर गाड़ी','Car on the route']));$('#prev').setAttribute('aria-label',t(['पिछली जगह','Previous stop']));$('#next').setAttribute('aria-label',t(['अगली जगह','Next stop']));$('#less').setAttribute('aria-label',t(['एक कम','One fewer']));$('#more').setAttribute('aria-label',t(['एक ज़्यादा','One more']));
  shots();
  $('#warns').innerHTML=W.map(w=>`<li><h3>${t(w[0])}</h3><p>${t(w[1])} <a href="${w[2][2]}"${w[2][2][0]==='#'?'':' target="_blank" rel="noopener"'}>${t(w[2][1])}</a></p></li>`).join('');
@@ -1053,7 +1351,7 @@ function all(){document.documentElement.lang=L;document.querySelectorAll('[data-
  $('#veh').innerHTML=Object.entries(VO).map(([k,v])=>`<option value="${k}" ${(TR.sync?plan:B.v)===k?'selected':''}>${t(v)}</option>`).join('');$('#hot').innerHTML=Object.entries(HO).map(([k,v])=>`<option value="${k}" ${B.h===k?'selected':''}>${t(v)}</option>`).join('');
  $('#srcs').innerHTML=SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('');
  $('#creds').innerHTML=[...Object.values(IMG),...CLIPS].map(m=>`<li><a href="${m.u}" target="_blank" rel="noopener">${m.t}</a>, ${m.a}, ${m.lu?`<a href="${m.lu}" target="_blank" rel="noopener">${m.l}</a>`:m.l}</li>`).join('');
- drawBook();drawDay();drawToy();drawHotels();drawCalls();drawPlaces();drawFilm();money();drawList();scrub();layout()}
+ drawBook();drawSpots();drawDay();drawToy();drawHotels();drawCalls();drawPlaces();drawFilm();money();drawList();scrub();layout()}
 $('#lang').onclick=()=>{L=L==='hi'?'en':'hi';localStorage.setItem('tp-lang',L);all()};
 
 /* trips in the dropdown. The first one opens by default; #nepal in the link opens that trip */

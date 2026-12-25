@@ -54,6 +54,14 @@ To add a trip, make another object, list it
 in `TRIPS`, and put its photos in a new folder under `assets/travel/`. The first
 trip in `TRIPS` opens by default. To drop a trip, delete its line from `TRIPS`.
 
+The Darjeeling page's "17 places" section reads `DAR.SPOT` in the page: the
+places, both routes with their times, and the message for the cab operator. The
+map uses three files in `assets/travel/darjeeling-2026/`: `map.webp` and
+`map-wide.webp` (hill shading from the AWS Terrain Tiles) and `map.json` (roads,
+points and one line per leg). Distances are shortest drivable or walkable paths
+on OpenStreetMap roads, taken from Overture Maps release 2026-12-16, starting at
+70 Gandhi Road. A new stop needs an entry in `pts` and its legs in `legs`.
+
 Photos and video clips in `assets/travel/` come from Wikimedia Commons, resized.
 Each author and licence is listed at the foot of the page.
 Yatra One and Mukta in `assets/fonts/` are under the SIL Open Font License.
