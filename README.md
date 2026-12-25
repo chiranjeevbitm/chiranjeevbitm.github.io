@@ -11,6 +11,7 @@ the first commands.
 
 - `index.html` holds the page: markup, styles and script in one file
 - `assets/vendor/three.min.js` is three.js r187, bundled into one file (MIT, see `three.LICENSE`)
+- `assets/vendor/three-gltf.min.js` is the matching glTF loader, meshopt decoder and skeleton helper from the same release (MIT)
 - `assets/fonts/` holds Fraunces, Hanken Grotesk and JetBrains Mono (SIL Open Font License)
 - `.nojekyll` tells GitHub Pages to serve the files as they are
 
@@ -64,6 +65,9 @@ the `#` to start driving at once. The travel page's dropdown lists the same trip
 
 - `index.html`, `style.css`, `app.js`: the page
 - `world.js`: the 3D map and drive
+- `car.js`, `cabin.js`: the Curvv EV, Accomplished X 55 in Virtual Sunrise, outside and inside, drawn from photographs of that variant
+- `couple.js`, `people.js`, `people/`: the driver and co-passenger, what they do on the way, and the charging stop where the driver gets out and plugs in
+- `build/people/`: scripts that made the two figures
 - `camera.js`, `clouds.js`, `motion.js`: camera and film shots, clouds, moving details
 - `planner.js`: battery model and choice of charging stops, good and cheap chargers first
 - `build/prices.py`: price per kWh of each charging network, edit when prices change
@@ -77,6 +81,10 @@ three backup chargers for every stop
 space plays or pauses, `c` changes the camera, `v` plays it as a film, `f` toggles full screen.
 
 A new trip also needs one line in `const EV` in `recent-travel-plan.html`.
+
+The co-passenger and all body movements are made from the Microsoft Rocketbox avatars
+(MIT, licence text in `people/LICENSE-rocketbox.md`). The driver's head is the site owner's own likeness
+and is not free to reuse.
 
 Road shapes are from Overture Maps (© OpenStreetMap contributors, ODbL),
 chargers mostly from Open Charge Map (CC BY 4.0).

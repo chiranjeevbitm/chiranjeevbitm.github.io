@@ -22,7 +22,9 @@ export const SRC = [
  ['Tirumala temple on private vehicles', 'https://www.tirumala.org/TravellingfromTirupatitoTirumala.aspx', 'the two ghat roads, their hours and the minimum time down.'],
  ['Autocar Professional on Anantapur', 'https://www.autocarpro.in/NEWS/mahindra-launches-first-dealership-based-180-kw-ultrafast-ev-charger-in-anantapur-130013', 'the 180 kW charger on the Hyderabad road.'],
  ['Energetica India on Kurnool', 'https://www.energetica-india.net/news/thunderplus-deploys-120-kw-fast-charger-in-kurnool', 'the 120 kW charger there.'],
- ['Wikipedia', 'https://en.wikipedia.org/', 'positions of the places. Photos are from Wikimedia Commons, credited below.']
+ ['Wikipedia', 'https://en.wikipedia.org/', 'positions of the places. Photos are from Wikimedia Commons, credited below.'],
+ ['Microsoft Rocketbox avatars', 'https://github.com/microsoft/Microsoft-Rocketbox', 'the co-passenger, both bodies and their movements in the 3D drive, changed for this page. MIT licence.'],
+ ['Tata Curvv.ev SeriesX', 'https://www.team-bhp.com/news/tata-curvvev-seriesx-launched-rs-1699-lakh', 'what the Accomplished X 55 comes with. The 3D car was drawn from photographs of that variant; small details can differ from the car you get.']
 ];
 
 // hours, tickets and small places: [state, [[name, link], ...]]
