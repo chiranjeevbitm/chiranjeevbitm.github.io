@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#plan">Skip to the charging plan</a>
 <header class="hero" id="top">
   <div class="stage"><canvas id="c" aria-label="3D view of the road. Drag to look around."></canvas><div id="labels"></div></div>
   <div class="bar">
@@ -27,8 +28,9 @@
     <p data-keep class="facts" id="facts"></p>
     <div data-keep class="acts"><button class="btn yes" id="go">Drive this road</button><a class="btn" href="#plan">See the charging plan</a></div>
   </div>
-  <div data-keep class="card" id="card" aria-live="polite" hidden></div>
+  <div data-keep class="card" id="card" hidden></div>
   <div data-keep class="tools" role="group" aria-label="View">
+    <button id="back" hidden>Back to the page</button>
     <button id="view" title="Change camera">Camera: behind</button>
     <button id="film" title="The camera changes by itself, places get a caption" aria-pressed="false">Play as a film</button>
     <button id="rec" title="Records the film, captions included, until you press again" hidden>Save a video</button>
@@ -48,12 +50,13 @@
 </header>
 
 <main>
+<nav class="jump" id="jump" aria-label="Sections"><a href="#top" id="jt" title="Back to the top, to drive or change the trip"></a><div><a href="#plan">Charging</a><a href="#price">Prices</a><a href="#mine">Stops</a><a href="#hours">Hours</a><a href="#road">Road</a><a href="#places">Places</a><a href="#whole">Days and hotels</a><a href="#maps">Google Maps</a><a href="#ready">Checklist</a><a href="#been">Notes</a></div></nav>
 <section id="plan">
   <h2 id="planh">Charging plan</h2>
   <p class="lede" id="why"></p>
   <form class="set" id="set">
     <div class="seg" role="group" aria-label="Direction"><button type="button" data-back="0">Going</button><button type="button" data-back="1">Coming home</button></div>
-    <label>Full-charge range <output id="rv"></output><input type="range" id="range" min="300" max="440" step="10"></label>
+    <label>Full-charge range <output id="rv"></output><input type="range" id="range" aria-label="Full-charge range in km" min="300" max="440" step="10"></label>
     <label>Leave with <select id="start"><option value="80">80%</option><option value="100">100%</option></select></label>
     <label>Leave at <input type="time" id="time"></label>
     <label>Stop driving by <select id="until"><option value="19">7 pm</option><option value="20">8 pm</option><option value="21">9 pm</option><option value="22">10 pm</option><option value="0">Drive through</option></select></label>
@@ -108,8 +111,8 @@
   <div class="pls" id="pls"></div>
 </section>
 
-<section class="white two">
-  <div><h2>Day by day</h2><p class="lede">The whole holiday, with time at the destination. The hour-by-hour plan above covers only the drive.</p><ol class="days" id="days"></ol></div>
+<section class="white two" id="whole">
+  <div><h2>Day by day</h2><p class="lede">The whole holiday, with time at the destination. Times here are a guide; the hour-by-hour plan above follows the times you set.</p><ol class="days" id="days"></ol></div>
   <div><h2>Where to sleep and charge</h2><ul class="plain" id="stay"></ul><h3 id="desth"></h3><ul class="plain ch" id="dest"></ul></div>
 </section>
 
@@ -123,7 +126,7 @@
   <details><summary>Keep the whole trip in your own Google map</summary><ol class="how"><li>Download the KML file above.</li><li>On a computer, open <a href="https://www.google.com/mymaps" target="_blank" rel="noopener">Google My Maps</a> and choose Create a new map, then Import.</li><li>Pick the KML file. The road, every charger, every place and every small stop appear as layers.</li><li>On the phone, open Google Maps, then Saved, then Maps, and tap the trip.</li></ol><p>My Maps shows the points and the line, but turn-by-turn still runs one destination at a time. The leg links above are quicker for driving. The GPX file is for apps such as OsmAnd.</p></details>
 </section>
 
-<section class="white two">
+<section class="white two" id="ready">
   <div><h2>If a charger is not working</h2><ol class="how" id="help"></ol></div>
   <div><h2>Before you leave</h2><div id="list"></div></div>
 </section>
@@ -137,7 +140,7 @@
 
 <section class="dark" id="src">
   <h2>Sources and photo credits</h2>
-  <div class="srcs" id="srcs"></div>
+  <details><summary>Where the facts come from</summary><div class="srcs" id="srcs"></div></details>
   <details><summary>Hours, tickets and small places</summary><ul id="small"></ul></details>
   <details><summary>Photo credits</summary><ul id="creds"></ul></details>
   <p><a href="../recent-travel-plan.html#darjeeling">Darjeeling</a> and <a href="../recent-travel-plan.html#nepal">Nepal</a> trips are on the travel plan page.</p>
