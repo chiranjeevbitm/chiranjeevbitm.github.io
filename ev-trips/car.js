@@ -35,7 +35,7 @@ function skin(q){
 }
 
 const HEAD = `
-  varying vec3 vP,vNO;varying float vR;uniform float uLamp,uBrake,uMetal;
+  varying vec3 vP,vNO;varying float vR;uniform float uLamp,uBrake,uMetal;vec3 flakeN=vec3(0.);
   float sdP(vec2 p,vec2 v[8]){float d=dot(p-v[0],p-v[0]),s=1.;for(int i=0,j=7;i<8;j=i,i++){vec2 e=v[j]-v[i],w=p-v[i];vec2 b=w-e*clamp(dot(w,e)/max(dot(e,e),1e-9),0.,1.);d=min(d,dot(b,b));bvec3 c=bvec3(p.y>=v[i].y,p.y<v[j].y,e.x*w.y>e.y*w.x);if(all(c)||all(not(c)))s*=-1.;}return s*sqrt(d);}
   float sdB(vec2 p,vec2 c,vec2 h,float r){return length(max(abs(p-c)-h+r,0.))-r;}
   float sdS(vec2 p,vec2 a,vec2 b){vec2 q=p-a,e=b-a;return length(q-e*clamp(dot(q,e)/dot(e,e),0.,1.));}
@@ -84,6 +84,7 @@ const PAINT = `
   vec3 V=normalize(vViewPosition); float nv=clamp(dot(normalize(vNormal),V),0.,1.); vec3 base=mix(diffuse,diffuse*vec3(1.22,.98,1.10)+vec3(.03,.01,.03),pow(1.-nv,2.2)*.85);   // the pearl turns lilac at an angle
   base=mix(base,vec3(.0055),blk); base=mix(base,vec3(.0035,.005,.006),gl); base=mix(base,vec3(.001),seam); base=mix(base,vec3(.30),slat*.85); base=mix(base,vec3(.0015),podS); base=mix(base,vec3(.55),max(skidF,skidR)); base=mix(base,vec3(.65),max(lens,max(led,drl)*.8)); base=mix(base,vec3(.30,.006,.006),max(refl,tail));
   diffuseColor.rgb=base; float rough=mix(.33,.13,blk); rough=mix(rough,.035,gl); rough=mix(rough,.8,seam); rough=mix(rough,.30,max(skidF,skidR)); float coat=1.-seam, metal=uMetal*(1.-max(blk,max(gl,seam))); metal=mix(metal,.6,max(max(skidF,skidR),slat*.6));
+  float fd1=length(vViewPosition), near1=1.-smoothstep(.7,2.6,fd1);vec3 fc1=floor(q*420.);vec3 fr1=fract(sin(vec3(dot(fc1,vec3(12.9,78.2,37.7)),dot(fc1,vec3(39.3,11.1,83.1)),dot(fc1,vec3(73.1,52.2,9.7))))*43758.5)-.5;flakeN=fr1*metal*.13*near1;
   vec3 glowC=vec3(1.,.97,.92)*(led*(1.6+uLamp*3.)+drl*(.8+uLamp*1.6)+lens*(.25+uLamp*5.))+vec3(1.,.03,.018)*(tail*(1.1+uLamp*1.6+uBrake*3.2)+refl*.12);
 `;
 
@@ -98,16 +99,16 @@ const wheelFace = rough => canvasTex(512, 512, x => { const sil = rough ? '#4a4a
   x.beginPath(); x.arc(0, 0, 50, 0, 7); x.fillStyle = blk; x.fill(); x.lineWidth = 3; x.strokeStyle = rough ? '#777' : '#34383b'; x.stroke(); x.strokeStyle = sil; x.lineWidth = 4; x.beginPath(); x.ellipse(0, 0, 21, 17, 0, 0, 7); x.stroke(); x.beginPath(); x.moveTo(-14, -6); x.quadraticCurveTo(0, -11, 14, -6); x.moveTo(0, -9); x.lineTo(0, 15); x.stroke(); });
 const badge = () => canvasTex(256, 200, x => { x.strokeStyle = x.fillStyle = '#eef1f3'; x.lineWidth = 15; x.beginPath(); x.ellipse(128, 100, 112, 86, 0, 0, 7); x.stroke(); x.beginPath(); x.moveTo(34, 78); x.quadraticCurveTo(128, 22, 222, 78); x.lineTo(214, 92); x.quadraticCurveTo(160, 62, 142, 72); x.lineTo(138, 178); x.lineTo(118, 178); x.lineTo(114, 72); x.quadraticCurveTo(96, 62, 42, 92); x.closePath(); x.fill(); });
 
-export const SUNRISE = '#93a3cf';
+export const SUNRISE = '#9fb0d8';
 export function curvv(q = 1, color = SUNRISE){
-  const g = new T.Group(), U = {uLamp:{value:0}, uBrake:{value:0}, uMetal:{value:.38}};
-  const paint = new T.MeshPhysicalMaterial({color, metalness:.5, roughness:.33, clearcoat:1, clearcoatRoughness:.025, side:T.DoubleSide});
+  const g = new T.Group(), shell = new T.Group(), U = {uLamp:{value:0}, uBrake:{value:0}, uMetal:{value:.42}}; g.add(shell); g.body = shell;   // the shell leans and dips on its springs, the wheels stay on the road
+  const paint = new T.MeshPhysicalMaterial({color, metalness:.5, roughness:.36, clearcoat:1, clearcoatRoughness:.03, envMapIntensity:1.5, side:T.DoubleSide});
   paint.onBeforeCompile = s => { Object.assign(s.uniforms, U);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float ring;varying vec3 vP,vNO;varying float vR;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP=position;vNO=normal;vR=ring;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n'+HEAD).replace('#include <color_fragment>', PAINT).replace('#include <roughnessmap_fragment>', 'float roughnessFactor=rough;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=metal;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=glowC;if(!gl_FrontFacing){diffuseColor.rgb=vec3(.003);totalEmissiveRadiance=vec3(0.);}').replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat*=coat;'); };
-  const body = new T.Mesh(skin(q), paint); body.castShadow = true; g.add(body);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n'+HEAD).replace('#include <color_fragment>', PAINT).replace('#include <roughnessmap_fragment>', 'float roughnessFactor=rough;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=metal;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=glowC;if(!gl_FrontFacing){diffuseColor.rgb=vec3(.003);totalEmissiveRadiance=vec3(0.);}').replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal=normalize(normal+flakeN);').replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat*=coat;'); };
+  const body = new T.Mesh(skin(q), paint); body.castShadow = true; body.receiveShadow = true; shell.add(body);
   const M = o => new T.MeshStandardMaterial(o), black = M({color:'#070808', roughness:.85}), gloss = new T.MeshPhysicalMaterial({color:'#040505', roughness:.14, clearcoat:1, clearcoatRoughness:.03}), steel = M({color:'#7c8287', metalness:1, roughness:.35}), rubber = M({color:'#0e0f10', roughness:.86}), mats = [paint, black, gloss, steel, rubber];
-  const add = (geo, m, x = 0, y = 0, z = 0, p = g) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); p.add(o); return o; };
+  const add = (geo, m, x = 0, y = 0, z = 0, p = shell) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); p.add(o); return o; };
   add(new T.BoxGeometry(1.5, .14, 3.5), black, 0, .29, 0); add(new T.BoxGeometry(1.04, .6, 3.7), black, 0, .56, 0);   // floor and wheel wells
   const mir = new T.SphereGeometry(1, 28, 18), mp = mir.attributes.position; for(let i = 0; i < mp.count; i++){ const x = mp.getX(i), y = mp.getY(i), z = mp.getZ(i), k = Math.pow(Math.abs(x)**3.2+Math.abs(y)**3.2+Math.abs(z)**2.4, -1/3); mp.setXYZ(i, x*k*.122, y*k*.078*(1-.12*Math.sign(y)*x), z*k*(z > 0 ? .10 : .055)); } mir.computeVertexNormals();
   for(const s of [-1, 1]){ const c = add(mir, gloss, s*.965, 1.165, .69); c.rotation.set(0, s*.2, 0); c.castShadow = true; const arm = add(new T.BoxGeometry(.17, .035, .075), gloss, s*.85, 1.105, .71); arm.rotation.z = s*.28; const gls = add(new T.CircleGeometry(1, 24).scale(.098, .06, 1), steel, s*.965, 1.166, .632); gls.rotation.y = Math.PI; }
@@ -121,10 +122,12 @@ export function curvv(q = 1, color = SUNRISE){
   // wheels
   const prof = [[.236, -.098], [.268, -.114], [.312, -.115], [.340, -.099], [WR, -.07], [WR, -.036], [WR-.006, -.032], [WR-.006, -.024], [WR, -.02], [WR, .02], [WR-.006, .024], [WR-.006, .032], [WR, .036], [WR, .07], [.340, .099], [.312, .115], [.268, .114], [.236, .098]].map(p => new T.Vector2(...p));
   const tyre = new T.LatheGeometry(prof, q ? 60 : 28).rotateZ(-Math.PI/2), face = new T.LatheGeometry([[.0001, .078], [.05, .080], [.10, .076], [.18, .086], [.225, .098], [.236, .100], [.238, .09]].map(p => new T.Vector2(...p)), q ? 60 : 28); { const p = face.attributes.position, u = face.attributes.uv; for(let i = 0; i < p.count; i++) u.setXY(i, .5+p.getX(i)/.476, .5+p.getZ(i)/.476); face.rotateZ(-Math.PI/2); }
-  const alloy = M({map:wheelFace(false), roughnessMap:wheelFace(true), metalness:.7, roughness:1, side:T.DoubleSide}); alloy.roughnessMap.colorSpace = T.NoColorSpace; mats.push(alloy); const back = new T.CylinderGeometry(.24, .24, .16, 32).rotateZ(Math.PI/2);
+  const alloy = M({map:wheelFace(false), roughnessMap:wheelFace(true), metalness:.7, roughness:1, side:T.DoubleSide}); alloy.roughnessMap.colorSpace = T.NoColorSpace; mats.push(alloy); const spun = rough => canvasTex(512, 512, x => { const src = wheelFace(rough).image; x.translate(256, 256); for(let i = 0; i < 48; i++){ x.globalAlpha = 1/(i+1); x.rotate(Math.PI*2/48*7); x.drawImage(src, -256, -256); } });
+  const alloyB = q ? M({map:spun(false), roughnessMap:spun(true), metalness:.7, roughness:1, side:T.DoubleSide}) : null; if(alloyB){ alloyB.roughnessMap.colorSpace = T.NoColorSpace; mats.push(alloyB); } g.faces = [];
+  g.spin = turn => { const m = alloyB && turn > .32 ? alloyB : turn < .24 ? alloy : null; if(m && g.faces[0].material !== m) for(const f of g.faces) f.material = m; }; const back = new T.CylinderGeometry(.24, .24, .16, 32).rotateZ(Math.PI/2);
   g.wheels = []; g.steer = [];
-  for(const z of [FR, RR]) for(const s of [-1, 1]){ const hold = new T.Group(), w = new T.Group(); hold.position.set(s*.775, WR, z); if(s < 0) hold.rotation.y = Math.PI; hold.add(w); g.add(hold); add(tyre, rubber, 0, 0, 0, w).castShadow = true; add(face, alloy, 0, 0, 0, w); add(back, black, -.01, 0, 0, w); w.dir = s; hold.base = hold.rotation.y; g.wheels.push(w); if(z > 0) g.steer.push(hold); }
+  for(const z of [FR, RR]) for(const s of [-1, 1]){ const hold = new T.Group(), w = new T.Group(); hold.position.set(s*.775, WR, z); if(s < 0) hold.rotation.y = Math.PI; hold.add(w); g.add(hold); add(tyre, rubber, 0, 0, 0, w).castShadow = true; g.faces.push(add(face, alloy, 0, 0, 0, w)); add(back, black, -.01, 0, 0, w); w.dir = s; hold.base = hold.rotation.y; g.wheels.push(w); if(z > 0) g.steer.push(hold); }
   // soft shade under the car: what makes it sit on the road
-  const st = canvasTex(128, 128, x => { x.filter = 'blur(9px)'; x.fillStyle = '#000'; x.fillRect(27, 18, 74, 92); }), sh = add(new T.PlaneGeometry(2.6, 5.5).rotateX(-Math.PI/2), new T.MeshBasicMaterial({map:st, transparent:true, opacity:.8, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-4}), 0, .015, 0); sh.renderOrder = 2;
+  const st = canvasTex(128, 128, x => { x.filter = 'blur(9px)'; x.fillStyle = '#000'; x.fillRect(27, 18, 74, 92); }), sh = add(new T.PlaneGeometry(2.6, 5.5).rotateX(-Math.PI/2), new T.MeshBasicMaterial({map:st, transparent:true, opacity:.8, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-4}), 0, .015, 0, g); sh.renderOrder = 2; g.port = new T.Vector3(0, .853, 2.17);   // the charging port is behind the badge on the nose
   g.lamp = U.uLamp; g.brake = U.uBrake; g.mats = mats; return g;
 }

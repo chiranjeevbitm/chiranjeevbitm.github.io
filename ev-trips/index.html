@@ -30,9 +30,12 @@
   <div data-keep class="card" id="card" aria-live="polite" hidden></div>
   <div data-keep class="tools" role="group" aria-label="View">
     <button id="view" title="Change camera">Camera: behind</button>
+    <button id="film" title="The camera changes by itself, places get a caption" aria-pressed="false">Play as a film</button>
+    <button id="rec" title="Records the film, captions included, until you press again" hidden>Save a video</button>
     <button id="full" title="Full screen, for presenting">Full screen</button>
     <button id="map" title="Back to the map">Map</button>
   </div>
+  <p id="say" aria-live="polite"></p>
   <div class="dock" id="dock">
     <button id="play" class="play" aria-label="Pause"></button>
     <div class="read"><b id="kmv">0</b><small id="kmt"></small></div>
