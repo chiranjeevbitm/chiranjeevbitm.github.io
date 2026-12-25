@@ -117,3 +117,12 @@ With reduced motion on, the film keeps one calm camera and nothing flies.
 
 When the picture runs slowly the page lowers the quality by itself in six steps: sharpness
 first, then soft focus and corner shadows, grass, tree reach, glow.
+
+## The thirteen trips added in December 2026
+
+Hogenakkal, Yercaud, Kolli Hills, Sakleshpur, Kabini, BR Hills, Jog Falls, Dandeli, Thekkady, Valparai,
+Vijayapura, Tharangambadi and Kudremukh. All of them keep the 20–80% rule there and back, with backups.
+Two others were tried and left out, because the road had a gap between chargers that broke the rule:
+Srisailam and Horsley Hills. Try them again when new chargers open.
+
+A place without a photo has `""` in `work/pick.json`: no free picture that clearly shows it was found.

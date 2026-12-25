@@ -18,14 +18,21 @@ P={'blr':(77.5946,12.9716),'hebbal':(77.592,13.046),'nelamangala':(77.392,13.098
 'kanakapura':(77.420,12.546),'malavalli':(77.060,12.386),'bluff':(77.168,12.294),'talakadu':(77.030,12.190),'kolar':(78.130,13.137),'chittoor':(79.100,13.217),'tirupati':(79.419,13.629),'gandikota':(78.2850,14.8130),
 'shivamogga':(75.570,13.930),'thirthahalli':(75.240,13.690),'agumbe':(75.090,13.503),'vellore':(79.130,12.920),'kanchipuram':(79.700,12.834),'mahabalipuram':(80.192,12.617),
 'sakleshpur':(75.785,12.942),'mangaluru':(74.856,12.880),'udupi':(74.752,13.341),'badami':(75.676,15.920),'batlagundu':(77.760,10.165),'kodaikanal':(77.489,10.238),
-'trichy':(78.690,10.800),'thanjavur':(79.132,10.783),'karaikudi':(78.780,10.070),'kurnool':(78.040,15.828),'hyderabad':(78.4747,17.3616)}
+'trichy':(78.690,10.800),'thanjavur':(79.132,10.783),'karaikudi':(78.780,10.070),'kurnool':(78.040,15.828),'hyderabad':(78.4747,17.3616),
+'pennagaram':(77.895,12.133),'hogenakkal':(77.7770,12.1190),'yercaud':(78.2090,11.7790),'rasipuram':(78.182,11.462),'karavalli':(78.333,11.336),'kollihills':(78.3870,11.2790),
+'hdkote':(76.332,12.088),'kabini':(76.2720,11.9720),'kollegal':(77.110,12.153),'brhills':(77.1400,11.9930),'sagara':(75.030,14.167),'jog':(74.7930,14.2370),'haliyal':(74.755,15.328),'dandeli':(74.6180,15.2490),
+'theni':(77.477,10.010),'thekkady':(77.1640,9.6050),'pollachi':(77.008,10.660),'aliyar':(76.968,10.488),'valparai':(76.9550,10.3270),'kushtagi':(76.190,15.756),'vijayapura':(75.7240,16.8300),
+'villupuram':(79.490,11.940),'chidambaram':(79.693,11.399),'tharangambadi':(79.8500,11.0290),'mudigere':(75.640,13.133),'kalasa':(75.3560,13.2340)}
 T={'mysuru':'blr srirangapatna mysuru','lepakshi':'blr lepakshi','chikkamagaluru':'blr hassan belur chikkamagaluru',
 'coorg':'blr srirangapatna kushalnagar madikeri','ooty':'blr srirangapatna gundlupet theppakadu gudalur ooty','wayanad':'blr srirangapatna gundlupet kalpetta',
 'puducherry':'blr krishnagiri tiruvannamalai puducherry','hampi':'blr hampi','gokarna':'blr hubli yellapur gokarna','goa':'blr hubli mollem panaji',
 'munnar':'blr nh44 salem udumalpet munnar','rameswaram':'blr nh44 salem madurai rameswaram','kanyakumari':'blr nh44 salem madurai2 thovalai kanyakumari','varkala':'blr nh44 salem palakkad kochi alappuzha varkala',
 'shivanasamudra':'blr kanakapura malavalli bluff talakadu','tirupati':'blr kolar chittoor tirupati','gandikota':'blr gandikota','agumbe':'blr tumakuru shivamogga thirthahalli agumbe',
 'mahabalipuram':'blr krishnagiri vellore kanchipuram mahabalipuram','udupi':'blr hassan sakleshpur mangaluru udupi','badami':'blr hospet badami','kodaikanal':'blr nh44 salem dindigul batlagundu kodaikanal',
-'thanjavur':'blr nh44 salem namakkal trichy thanjavur karaikudi','hyderabad':'blr bagepalli kurnool hyderabad'}
+'thanjavur':'blr nh44 salem namakkal trichy thanjavur karaikudi','hyderabad':'blr bagepalli kurnool hyderabad',
+'hogenakkal':'blr nh44 dharmapuri pennagaram hogenakkal','yercaud':'blr nh44 salem yercaud','kollihills':'blr nh44 salem rasipuram karavalli kollihills','sakleshpur':'blr hassan sakleshpur',
+'kabini':'blr srirangapatna hdkote kabini','brhills':'blr kanakapura malavalli kollegal brhills','jog':'blr tumakuru shivamogga sagara jog','dandeli':'blr hubli dharwad haliyal dandeli','thekkady':'blr nh44 salem dindigul theni thekkady',
+'valparai':'blr nh44 salem avinashi pollachi aliyar valparai','vijayapura':'blr hospet kushtagi vijayapura','tharangambadi':'blr krishnagiri tiruvannamalai villupuram chidambaram tharangambadi','kudremukh':'blr hassan belur mudigere kalasa'}
 import sys
 ONLY=sys.argv[1:]            # python3 routes.py goa hampi: only these, the rest is kept from routes.json
 OLD=json.load(open('routes.json')) if ONLY else {}

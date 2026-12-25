@@ -386,5 +386,222 @@ T['hyderabad'] = dict(name='Hyderabad', tag='Big city', days=4, season='November
  plan=[('Day 1',['Leave at 5:00, breakfast at Bagepalli','Charge at Penukonda, lunch and Alampur at Kurnool','Reach the city by 18:00']),('Day 2',['Old city on foot: Charminar, Laad Bazaar, Chowmahalla','Salar Jung, then biryani']),('Day 3',['Qutb Shahi tombs and Golconda, with the evening show']),('Day 4',['Statue of Equality on the way out','Home with charges at Kurnool and Penukonda'])],
  warn=['It is 570 km. Split it with a night at Kurnool if you are alone at the wheel.','NH44 tempts you to drive at 110. At that speed the range drops by about a quarter and you gain nothing, because you charge once more.','From March to June it is above 40°C, and the air conditioning takes its share.'])
 
+# ---- thirteen more, December 2026 ----
+T['hogenakkal'] = dict(name='Hogenakkal', tag='Adventure', days=2, season='October to February, when the boats run',
+ line='Round basket boats under the falls of the Cauvery, fried river fish, and a very old temple in Dharmapuri.',
+ why='The easiest water weekend from Bengaluru: 190 km, most of it on NH 44, and enough battery to come back to Dharmapuri without looking for a socket.',
+ places=[
+  ('rayakottai','Rayakottai Fort','Rayakottai',2,'A bare rock hill with a fort on top. The British took it from Tipu Sultan\'s army in 1791.','About 45 minutes up on steps and rock. Go early, there is no shade.'),
+  ('kottaikovil','Mallikarjunar Temple, Dharmapuri','Mallikarjunar Temple, Dharmapuri',1,'The old fort temple from around the ninth century. Carved elephants hold up the shrine, and one stone pillar hangs about 2 cm off the floor.','Reported hours 6:00 to 11:00 and 16:00 to 20:30. Pass a thin cloth under the pillar.'),
+  ('theerthamalai','Theerthamalai','Theerthamalai',2.5,'A temple hill where five springs run out of the rock face.','An hour east of the highway. Only if you start early.'),
+  ('hogenakkal','Hogenakkal Falls','Hogenakkal Falls',4,'The Cauvery breaks into many falls inside a rock gorge, and round coracles take you right up to the spray.','No boats when the river is high: they stopped for 24 days until 10 September 2026. Ask before you leave home.'),
+  ('mettur','Mettur Dam','Mettur Dam',2,'The dam from 1934 that holds the water of Hogenakkal, with a park and fish stalls below it.','A detour to the south. Worth it only if you have the whole second day.')],
+ stay=['Dharmapuri hotels on the highway: 60 kW at Annai Ananda Bhavan nearby, the most practical night','Hotel Tamilnadu, Hogenakkal (TTDC): five minutes from the falls, ask for a 15 A socket','Lodges in Hogenakkal village are simple. Look at the room first'],
+ plan=[('Day 1',['Leave at 6:00, breakfast on the highway near Krishnagiri','Kottai temple in Dharmapuri before it closes at 11:00, charge to 80%','Hogenakkal by lunch, coracle in the afternoon']),('Day 2',['Hanging bridge and a bath in the falls before the crowd','Rayakottai or Krishnagiri dam on the way home'])],
+ warn=['There is no fast charger at Hogenakkal. Leave Dharmapuri with 80%: the round trip is about 95 km.','Agree the boat price before you sit down. Visitors report ₹750 to ₹1,500 for a boat, and always wear the life jacket.','The last 15 km go down through elephant forest. Be out before dark.'])
+
+T['yercaud'] = dict(name='Yercaud', tag='Hills', days=2, season='October to June',
+ line='Twenty hairpin bends from Salem to a small lake, coffee estates and cliffs that look down on the city lights.',
+ why='The nearest cool hill in Tamil Nadu, and it has two chargers of its own, so you can climb without counting every percent.',
+ places=[
+  ('sankagiri','Sankagiri Fort','Sankagiri Fort',2,'Ten gates up a steep hill. Tipu Sultan kept a treasury here, and Dheeran Chinnamalai was hanged here in 1805.','An hour each way on foot. It is 35 km past Salem, so keep it for a long weekend.'),
+  ('mettur','Mettur Dam','Mettur Dam',2,'One of the largest dams of its time when it opened in 1934, with a park and fried fish outside.','West of the highway. A good way home from Yercaud.'),
+  ('yercaudlake','Yercaud Lake','Yercaud',1.5,'The lake in the middle of town, with boats, a deer park and the flower-filled Anna Park next door.','Boats 8:30 to 17:30. Quiet only before 10:00.'),
+  ('ladyseat','Lady\'s Seat','Yercaud Ladys Seat',1,'A rock ledge over the hairpins and the plains. After dark, Salem becomes a carpet of lights.','Come for sunset and stay 30 minutes more. Reported hours 7:00 to 19:00.'),
+  ('pagodapoint','Pagoda Point','Yercaud Pagoda Point',1,'Stone pyramids built by the hill people, a small Rama temple, and a long view east.','4.5 km from the lake. Best at sunrise.'),
+  ('kiliyur','Kiliyur Falls','Kiliyur Falls',1.5,'A 90-metre fall where the lake spills into the valley.','Runs only after rain, from about June to December. The path down is steep.'),
+  ('shevaroyan','Shevaroyan Temple','Servarayan Hills',1.5,'A cave shrine on the flat top of the hill, the highest point at about 1,620 metres.','8:30 to 17:00. The big festival is in May.')],
+ stay=['GRT Nature Trails Sky Rocca, Yercaud: Zeon AC and 24 kW DC on site','Hotels around the lake, 2 km from the 49 kW charger at HR Legacy','Grand Estancia, Salem: 150 kW on site, if you want to climb fresh in the morning'],
+ plan=[('Day 1',['Leave at 6:00, charge at Salem over lunch','Climb in the early afternoon: boat, Anna Park','Lady\'s Seat at sunset']),('Day 2',['Pagoda Point at sunrise, Shevaroyan temple','Estate coffee, then down the hill','Mango or silk shopping in Salem, home by night'])],
+ warn=['The climb of about 1,200 metres takes roughly 14% battery. Leave Salem with 80%.','The two chargers on the hill are slow, 24 and 49 kW. Use them while you sleep or eat, and keep 30% to go down to Salem.','May brings the flower show and long queues on the hairpins.'])
+
+T['kollihills'] = dict(name='Kolli Hills', tag='Adventure', days=2, season='October to February',
+ line='Seventy numbered hairpin bends, a waterfall at the bottom of a thousand steps, and pepper growing on every tree.',
+ why='The best driving road in this list, and hardly anybody from Bengaluru goes. A car with instant torque enjoys it more than any other.',
+ places=[
+  ('sankagiri','Sankagiri Fort','Sankagiri Fort',2,'A hill fort with ten gates between Salem and Erode.','Off to the west. Good for a third day.'),
+  ('tiruchengode','Tiruchengode Hill Temple','Ardhanareeswarar temple, Tiruchengode',2,'Shiva and Parvati as one body, half man and half woman, in a temple on a red rock hill.','You can drive up, or climb about 1,200 steps.'),
+  ('namakkal','Namakkal Fort','Namakkal Fort',1,'A round fort on one huge rock, with a cave temple cut into its side.','The 5.5-metre Anjaneyar statue looks straight at it from across the road.'),
+  ('kollibends','The seventy bends','Kolli Hills',1,'Seventy numbered hairpins from Karavalli to the top. Around bend 40 the plains open up under you.','Stop only in the wide pockets. The one going up has the right of way.'),
+  ('agayagangai','Agaya Gangai Falls','Agaya Gangai',3,'The "Ganga of the sky": the Aiyaru river falls about 90 metres into a closed valley.','Around 1,000 steps down and the same up. Reported last entry is 15:00.'),
+  ('arapaleeswarar','Arapaleeswarar Temple','Kolli Arapaleeswarar Temple',1,'The old Shiva temple at the top of the falls steps, and the heart of the hill\'s August festival.','Fish in the stream here are fed, not caught.'),
+  ('masila','Masila Aruvi','Kolli Masila Aruvi',1,'A small, easy waterfall with railings, for people who skip the thousand steps.','Near the Masi Periyasamy hill.')],
+ stay=['Home stays and small resorts around Semmedu and the falls road: ask for a 15 A socket and pay for the units','Namakkal hotels: 60 to 120 kW nearby, if you want to climb only for the day'],
+ plan=[('Day 1',['Leave at 5:30, charge at Salem or near Rasipuram','Seventy bends before 15:00, Masila falls','Temple in the evening, sleep on top']),('Day 2',['Agaya Gangai steps at opening time','Honey, pepper and fruit at Semmedu','Down to Namakkal, charge, home'])],
+ warn=['There is no fast charger on the hill. Leave the highway with 80%, and keep 35% to come down to Namakkal, where there are six.','The climb is about 1,000 metres in 23 km of hairpins. Give it 12% battery and an hour.','No driving on the bends after dark or in fog. Phone signal comes and goes on top.'])
+
+T['sakleshpur'] = dict(name='Sakleshpur', tag='Hills', days=2, season='October to March; June to September for the green',
+ line='A star-shaped fort, coffee estates, a temple on a windy ridge and two great Hoysala temples on the way.',
+ why='The closest part of the Western Ghats. You can drive from Bengaluru, sleep on a plantation and be back with one good charge at Hassan.',
+ places=[
+  ('shravanabelagola','Shravanabelagola','Gommateshwara statue',2,'The 17.4-metre Bahubali, cut from one rock about a thousand years ago, at the top of some 650 steps.','Barefoot, so be there by 8:00 before the rock heats up.'),
+  ('shettihalli','Shettihalli church','Shettihalli Rosary Church',1,'A French church of the 1860s that goes under the Gorur reservoir every monsoon.','Half under water from about August to October, dry in summer.'),
+  ('doddagaddavalli','Lakshmi Devi Temple, Doddagaddavalli','Lakshmi Devi Temple, Doddagaddavalli',.75,'An early Hoysala temple from 1113 beside a village lake, with four shrines and nobody else there.','Between Hassan and Belur. The caretaker opens it in daytime.'),
+  ('belur','Chennakeshava Temple, Belur','Chennakeshava Temple, Belur',1.5,'A UNESCO site that took 103 years to build. Look for the dancer with the mirror.','Take a licensed guide, it changes the visit.'),
+  ('halebidu','Hoysaleswara Temple, Halebidu','Hoysaleswara Temple',1.5,'Seven long bands of elephants, lions, horsemen and stories around the whole wall.','Afternoon light is best on the west side.'),
+  ('manjarabad','Manjarabad Fort','Manjarabad Fort',1.25,'Tipu Sultan\'s eight-pointed star fort from 1792, with the ghats all around.','A short climb of about 250 steps. The star shows only from the air or on the ceiling carving at the gate.'),
+  ('abbegundi','Abbe Gundi Falls','Sakleshpur Abbe Gundi',1.5,'A low, wide fall inside coffee land, where you can sit in the water.','About 20 km north of town, and the last stretch is a rough estate road.'),
+  ('bettabyra','Betta Byraveshwara Temple','Sakleshpur Betta Byraveshwara',2,'A 600-year-old stone temple alone on a grass ridge. The locals call it Pandavara Gudda.','35 km from town. Go for sunrise or late evening and take a jacket.')],
+ stay=['Hotel Samrat Grand, Sakleshpur: Zeon on site, and Srinivasa Residency has 30 kW','Coffee-estate home stays: ask for a 15 A socket, and how rough the last kilometre is','Hotel Shiv Surya, between Hassan and Sakleshpur: 240 kW beside your lunch'],
+ plan=[('Day 1',['Leave at 6:00, breakfast at Yediyur','Shravanabelagola or Belur, fast charge before Sakleshpur','Manjarabad fort in the evening light, sleep on an estate']),('Day 2',['Betta Byraveshwara at sunrise','Abbe Gundi falls and a plantation walk','Halebidu on the way home'])],
+ warn=['In town the chargers are only 24 to 30 kW. Fill up at the 240 kW one 18 km before.','Estate roads are steep and broken. In the rain ask your host for a jeep.','From June to September the ghat gets heavy rain and leeches, and the road beyond Sakleshpur can close after landslides.'])
+
+T['kabini'] = dict(name='Kabini', tag='Adventure', days=2, season='October to May; March to May for elephants',
+ line='Elephants on the backwater, the famous forest of the black panther, and Mysuru on the way.',
+ why='A real safari 220 km from home on an easy road, with many fast chargers in Mysuru before the forest.',
+ places=[
+  ('srirangapatna','Ranganathaswamy Temple','Ranganathaswamy Temple, Srirangapatna',1.5,'A thousand-year-old island temple beside Tipu Sultan\'s fort walls.','Closed 13:30 to 16:00.'),
+  ('ranganathittu','Ranganathittu Bird Sanctuary','Ranganathittu Bird Sanctuary',1.5,'Row boats among pelicans, storks and sleeping crocodiles.','Best from December to June, before 10:00.'),
+  ('palace','Mysore Palace','Mysore Palace',2,'The Wadiyars\' palace, lit by almost 100,000 bulbs on Sunday evenings.','10:00 to 17:30. Shoes stay outside.'),
+  ('chamundi','Chamundi Hills','Chamundeshwari Temple',1.5,'The goddess of Mysuru, a giant Nandi and the whole city below.','Go before 8:00.'),
+  ('nanjangud','Srikanteshwara Temple, Nanjangud','Srikanteshwara Temple, Nanjangud',1,'A huge Shiva temple on the bank of the Kabini itself.','A small loop south of Mysuru.'),
+  ('kabinisafari','Kabini safari','Kabini safari gate',4,'The south side of Nagarahole. In summer hundreds of elephants gather on the dry lake bed, and this is where the black panther is photographed.','Seats are limited. Book the forest department or your lodge weeks ahead.'),
+  ('kabinidam','Kabini Dam and backwater','Kabini River',1.5,'The dam of 1974 that made the lake. Fishermen, coracles and long sunsets.','Stay on public banks. The forest side is closed.')],
+ stay=['Kabini River Lodge (Jungle Lodges, government): room, meals and safaris in one price','Private lodges around Karapura: ask each one about a car charger or a 15 A socket','Hotels in Mysuru: 120 kW at Continental Inn and Mall of Mysore, for a day trip to the forest'],
+ plan=[('Day 1',['Leave at 6:30, Maddur vada for breakfast','Charge at Mysuru to 80%, lunch at the lodge','Afternoon safari']),('Day 2',['Morning safari','Backwater walk and breakfast','Srirangapatna or the palace on the way home'])],
+ warn=['No fast charger was found around Kabini. Leave Mysuru with 80%; the last one is 30 kW at Poojari\'s, 46 km before the end.','Safaris were stopped in November 2025 after tiger attacks and opened fully again in June 2026, with fewer vehicles. Confirm your slot before you pay for a room.','Safari prices differ a lot between websites, from about ₹1,500 to ₹2,300 a seat. Trust only the forest department\'s page or your lodge.','Forest roads towards Kerala close at night. Never stop or get out inside the forest.'])
+
+T['brhills'] = dict(name='BR Hills', tag='Hills', days=2, season='October to May',
+ line='A white temple on a cliff, a forest that joins two mountain ranges, and the honey and coffee of the Soliga people.',
+ why='Only 175 km and three hours, past waterfalls and sand-buried temples, and still one of the quietest hills in Karnataka.',
+ places=[
+  ('shivanasamudra','Shivanasamudra Falls','Shivanasamudra Falls',2.5,'The Cauvery splits in two and drops 90 metres, at Gaganachukki and Barachukki.','Fullest from July to October.'),
+  ('talakadu','Talakadu','Talakadu',2,'Temples that the river sand keeps burying, and a wide beach on the Cauvery.','Hot sand after 11:00. Take slippers.'),
+  ('somanathapura','Somanathapura','Chennakeshava Temple, Somanathapura',1.5,'The most complete Hoysala temple, a UNESCO site since 2023.','8:30 to 17:30. Quiet on weekdays.'),
+  ('gaurishvara','Gaurishvara Temple, Yelandur','Gaurishvara Temple, Yelandur',.75,'A small temple with chains cut from single stones hanging at its gate.','Right in Yelandur town. Ten minutes are enough, twenty are better.'),
+  ('brtemple','Biligiri Ranganatha Temple','Biligiriranga Hills',1.5,'The "white rock" temple at the edge of a high cliff, open again since 2021 after four years of repair.','Closed about 14:00 to 16:00. The Soligas offer the god a huge pair of leather sandals.'),
+  ('kgudi','K Gudi safari','BRT K Gudi',3,'Tiger reserve forest with gaur, elephants and wild dogs. Jungle Lodges runs the camp and the safari.','Morning around 6:00 to 8:00 and afternoon from about 15:30. Book ahead.'),
+  ('doddasampige','Dodda Sampige','BRT Dodda Sampige',2,'A giant champak tree, hundreds of years old, that the Soligas worship as a god.','Only by jeep and with forest permission. Ask at your stay.'),
+  ('mmhills','Male Mahadeshwara Hills','Male Mahadeshwara Hills',3,'The big pilgrim temple in the next range, where people walk the last hills barefoot.','About 140 km there and back. Make it a third day.')],
+ stay=['K Gudi Wilderness Camp (Jungle Lodges): inside the forest, with the safari','Home stays and small resorts on the temple road: ask for a 15 A socket','Kollegal hotels, close to the 60 kW charger at Shepra Farms, 29 km before the end'],
+ plan=[('Day 1',['Leave at 6:00 on the Kanakapura road, charge at Harohalli or Malavalli','Barachukki falls and the stone chains of Yelandur','Temple before 14:00 or after 16:00, sleep in the hills']),('Day 2',['Morning safari at K Gudi','Honey and coffee from the Soliga shop','Talakadu on the way home'])],
+ warn=['No fast charger was found on the hill. Top up to 80% near Kollegal.','The forest gates are closed to vehicles from 18:00 to 6:00.','Elephants use the ghat road. Keep the windows up and never honk at them.'])
+
+T['jog'] = dict(name='Jog Falls with Ikkeri and Keladi', tag='Long drive', days=3, season='August to November for the water',
+ line='The Sharavathi drops 253 metres in four streams, near the lost capitals of the Keladi kings.',
+ why='A 120 kW charger at Sagara, 30 km from the falls, turned this from a worry into an easy long weekend.',
+ places=[
+  ('amruthapura','Amruteshvara Temple','Amrutesvara Temple, Amruthapura',1,'A Hoysala temple from 1196 with carved panels of the epics, and almost nobody there.','A few kilometres off the road near Tarikere.'),
+  ('bhadradam','Bhadra Dam, Lakkavalli','Bhadra Dam',1.5,'A long lake against the Bhadra tiger reserve.','River terns nest on the islands from January to May.'),
+  ('tyavarekoppa','Tyavarekoppa Safari','Tyavarekoppa Lion and Tiger Safari',2,'Lions, tigers and deer from a caged bus.','On your road, 10 km after Shivamogga. Closed on Tuesdays.'),
+  ('sakrebailu','Sakrebailu Elephant Camp','Sakrebailu Elephant Camp',1.5,'Elephants bathing in the Tunga backwater.','Only about 8:30 to 11:00.'),
+  ('keladi','Keladi','Keladi',1.25,'The first capital of the Nayakas: a stone-and-wood temple, and a museum of palm leaves and swords.','6 km north of Sagara. The museum is reported closed on Sundays.'),
+  ('ikkeri','Ikkeri Aghoreshwara Temple','Ikkeri',1,'A big granite temple with a Nandi pavilion like a small fort, all that is left of a capital city.','6 km south of Sagara. Three kings are carved into the floor, lying down before the god.'),
+  ('honnemaradu','Honnemaradu','Honnemaradu',3,'A quiet arm of the Linganamakki lake where you can kayak and sleep on an island.','Book the adventure centre before you go. They do not take drop-ins easily.'),
+  ('linganamakki','Linganamakki Dam','Linganamakki Dam',1,'The 2.4 km long dam that decides how much water you see at Jog.','Reported open 6:00 to 17:00. Photos may not be allowed.'),
+  ('sigandur','Sigandur and the new bridge','Sigandur Bridge',2,'The lake temple of Chowdeshwari. Until 2025 you took a ferry, now a cable-stayed bridge of over 2 km crosses the backwater.','The bridge opened on 14 July 2025. Stop at the ends, not on it.'),
+  ('jog','Jog Falls','Jog Falls',2.5,'Raja, Rani, Rover and Rocket: four streams side by side, 253 metres straight down.','7:30 to 21:30, about ₹20, and a visit is limited to two hours.')],
+ stay=['Hotel Mayura Gerusoppa (KSTDC): on the rim, book early for August to October','Sharavathi Adventure Camp (Jungle Lodges), Talakalale: on the water, near Jog','Harsha The Fern, Shivamogga: 120 kW on site, for a slower first day'],
+ plan=[('Day 1',['Leave at 5:30, breakfast at Kyathsandra','Amruthapura, lunch and a charge at Shivamogga','Charge at Sagara, reach Jog for the evening']),('Day 2',['Jog in the morning mist','Sigandur bridge, Honnemaradu or the dam','Ikkeri at sunset']),('Day 3',['Keladi and the weavers of Heggodu','Sakrebailu elephants if you leave by 7:00','Home by night'])],
+ warn=['From January to June the falls can be thin threads. The dam upstream decides.','The path to the bottom was reported closed. Do not count on it.','Sagara is the only 120 kW charger in this corner. The backups are a 30 kW one at Siddapur, close to Jog, and five stations in Shivamogga.'])
+
+T['dandeli'] = dict(name='Dandeli', tag='Adventure', days=3, season='October to May for rafting',
+ line='White water on the Kali, hornbills over the river, and a giant black rock deep in the forest.',
+ why='NH 48 to Dharwad is the best charging road in Karnataka, and the forest starts an hour after it.',
+ places=[
+  ('chitradurga','Chitradurga Fort','Chitradurga Fort',2.5,'Seven rings of walls between giant boulders, and the hole where Obavva stood with her pestle.','Reach by 8:00.'),
+  ('chandramouleshwara','Chandramouleshwara Temple, Hubballi','Chandramouleshwara Temple, Hubli',.75,'A 900-year-old Chalukya temple hidden between houses at Unkal.','Ten minutes off the bypass.'),
+  ('dandeli','Dandeli and the Kali river','Dandeli',4,'Rafting through nine rapids, or a slow coracle if the water is not for you.','Rafting depends on water from the Supa dam. Morning runs are surest.'),
+  ('supa','Supa Dam','Supa Dam',1,'A 101-metre dam in the jungle at Ganeshgudi, where the rafts start.','You see it from the road. The dam itself is closed.'),
+  ('syntheri','Syntheri Rock','Kali Tiger Reserve',2.5,'One block of rock about 90 metres high with the Kaneri river at its foot and wild bees on its face.','10:00 to 17:30. Over 200 steps, and no swimming: the river has taken people.'),
+  ('kalireserve','Kali Tiger Reserve safari','Dandeli Wildlife Sanctuary',3,'Black panthers live here, but hornbills and giant squirrels are what you will really see.','Jeeps from Kulgi, about 6:00 to 9:00 and 15:00 to 18:00.'),
+  ('ulavi','Ulavi','Ulavi',1.5,'The resting place of Channabasavanna, in the middle of the forest, 47 km from Dandeli.','Fill the battery before. There is nothing on the way.'),
+  ('magod','Magod Falls','Magod Falls',1.5,'The Bedti river falls about 180 metres in two steps.','Near Yellapur. Works as a loop on the way home.')],
+ stay=['Kali Adventure Camp (Jungle Lodges): on the river, with rafting and safari','River resorts along the Kali: most have only 15 A sockets, so ask first','Tekfarm Retreat, on the bypass at Dharwad: 160 kW on site, for the night before'],
+ plan=[('Day 1',['Leave at 5:00, breakfast at Kyathsandra','Charge at Davanagere with benne dosa, and again at Hubballi','Dandeli before dark']),('Day 2',['Rafting in the morning','Syntheri rock after lunch','Coracle and hornbills at sunset']),('Day 3',['Jeep safari at 6:00','Home on NH 48, Dharwad pedha for the family'])],
+ warn=['There is no fast charger in Dandeli. Charge to 80% on the Hubballi bypass, 75 km before; the nearest one after that is 60 kW at Ramnagar.','Rafting stops in the monsoon and when the dam holds the water back. Pay only a licensed operator.','Kavala caves and Sykes Point need permission and were reported closed. Ask in Dandeli before you drive there.'])
+
+T['thekkady'] = dict(name='Thekkady and Periyar', tag='Long drive', days=4, season='October to March',
+ line='A boat among drowned trees and drinking elephants, cardamom hills, and grape vines at the foot of the ghat.',
+ why='Good chargers almost to the last climb, and a cool spice town at the end that you can enjoy on foot.',
+ places=[
+  ('sankagiri','Sankagiri Fort','Sankagiri Fort',2,'A hill fort with ten gates near Salem.','Only if you split the drive over two days.'),
+  ('namakkal','Namakkal Fort','Namakkal Fort',1,'A round fort on one huge rock, a kilometre off the highway.','Good leg stretch while the car charges.'),
+  ('dindigul','Dindigul Fort','Dindigul Fort',1.5,'A bare rock with a fort on it, used by Hyder Ali and then the British.','Eat biryani after the climb, not before.'),
+  ('vaigaidam','Vaigai Dam','Vaigai Dam',1,'A long dam and garden near Andipatti that waters Madurai.','Gardens on both sides, joined by a small bridge.'),
+  ('suruli','Suruli Falls','Suruli Falls',1.5,'A two-step fall that the old Tamil poem Silappathikaram already praised.','10 km from Cumbum. Closed when elephants or floods come.'),
+  ('periyar','Periyar lake boat','Periyar National Park',3,'A 1895 dam drowned a forest and made this lake. Elephants, gaur and otters come down to drink.','Boats at about 7:30, 9:30, 11:15, 13:45 and 15:30. Book the first or the last online.'),
+  ('chellarkovil','Chellarkovil view','Kumily Chellarkovil',1,'A cliff edge between two states: Kerala\'s hills behind you, Tamil Nadu\'s green chessboard below.','Best before 9:00 or after 16:00.'),
+  ('ramakkalmedu','Ramakkalmedu','Ramakkalmedu',2,'One of the windiest hills in India, with windmills and the giant statue of Kuravan and Kurathi.','45 km from Kumily. Hold on to your cap.'),
+  ('idukkidam','Idukki Dam','Idukki Dam',2,'An arch dam of 168 metres between two hills, Kuravan and Kurathi again.','Visitors are let in only on some days. See it from Hill View Park otherwise.')],
+ stay=['Spice Grove, Thekkady: 60 kW on site, the useful one','Amritara Shalimar: AC charging, up in a spice garden','Dindigul or Theni for the first night, if 513 km is too long'],
+ plan=[('Day 1',['Leave at 5:00, charge near Salem and at Dindigul with biryani','Grapes at Cumbum before sunset','Up the ghat to Kumily']),('Day 2',['First boat at 7:30','Spice garden walk','Kathakali and kalari in the evening']),('Day 3',['Ramakkalmedu and Chellarkovil','Tea factory, then a slow evening']),('Day 4',['Down early, Vaigai dam','Home'])],
+ warn=['The boats are popular and few. Without an online ticket, be in the queue by 6:30.','The climb from Cumbum to Kumily is short, about 500 metres up, and takes roughly 6% battery.','The hill towns of Kerala look close on the map. Count 25 km an hour up here.'])
+
+T['valparai'] = dict(name='Valparai', tag='Hills', days=4, season='September to May',
+ line='Forty hairpin bends above Aliyar lake into tea, mist and lion-tailed macaques.',
+ why='Greener and quieter than Ooty or Munnar, with 60 to 120 kW chargers in Pollachi at the foot of the hills.',
+ places=[
+  ('sankagiri','Sankagiri Fort','Sankagiri Fort',2,'A hill fort with ten gates beside your road.','An early climb while the car charges near Salem.'),
+  ('masani','Masani Amman Temple, Anaimalai','Anaimalai Masani Amman',1,'A 15-foot goddess lying down. People grind chillies on a stone here to ask for justice.','6:00 to 12:00 and 16:00 to 20:00. Very full on new-moon days.'),
+  ('topslip','Topslip','Anaimalai Tiger Reserve',4,'The teak forest where logs once slid down the hill. Elephant camp and safari buses of the forest department.','Safaris run mostly on weekends. The gate at Sethumadai closes around 16:00.'),
+  ('aliyar','Aliyar Dam','Aliyar Reservoir',1,'A blue lake against a wall of mountains, with a park and boats.','8:00 to 18:00. Your last flat road before the bends.'),
+  ('monkeyfalls','Monkey Falls','Valparai Monkey Falls',1,'A natural shower right beside the ghat road.','9:00 to 17:00, about ₹50. Close the windows, the name is honest.'),
+  ('loamsview','Loam\'s View Point','Valparai Loams View',.5,'Bend nine of forty, with the whole of Aliyar lake below.','Nilgiri tahr often graze on the rocks above.'),
+  ('valparaitea','Valparai tea country','Valparai',2,'Rounded green hills with patches of rainforest, 1,000 metres up.','Walk only with somebody from the estate. Leopards and elephants use the same paths.'),
+  ('sholayar','Upper Sholayar Dam','Sholayar Dam',1,'Said to be one of the deepest dams in Asia, on the road to Kerala.','20 km from town, best in the evening light.'),
+  ('athirappilly','Athirappilly Falls','Athirappilly Falls',3,'The broad fall of the Chalakudy river, 80 km further through the forest.','The forest road takes in no new cars in late afternoon. Start before noon.')],
+ stay=['Tea-estate bungalows: Briar and Star, among others. Book early and ask about a 15 A socket','Hotels in Valparai town: simple and central','Pollachi: 60 and 120 kW in town, for a night before the climb'],
+ plan=[('Day 1',['Leave at 5:30, charge near Salem and at Coimbatore','Pollachi before dark, charge to 80%']),('Day 2',['Aliyar lake at opening time, then forty bends','Macaques at Puthuthottam','Estate bungalow and tea']),('Day 3',['Balaji temple and Nallamudi view','Sholayar dam at sunset']),('Day 4',['Down before 8:00 and home, with lunch at Coimbatore'])],
+ warn=['An e-pass is a must for every car since 1 November 2025. It is free, at epass.tnega.org.','There is no fast charger in Valparai. Leave Pollachi with 80%, 65 km before; coming down gives much of it back.','The Aliyar check post stops cars after about 18:00.','Drive slowly near Puthuthottam. The rare macaques cross the road there, and cars kill them. Never feed them.'])
+
+T['vijayapura'] = dict(name='Vijayapura', tag='History', days=4, season='November to February',
+ line='A dome that gives your whisper back again and again, and a whole sultan\'s city that hardly anyone visits.',
+ why='Six fast chargers inside the city itself, and Hampi, Kudalasangama and the great dams lie on the way.',
+ places=[
+  ('chitradurga','Chitradurga Fort','Chitradurga Fort',2.5,'Seven rings of walls between giant boulders.','Reach by 8:00.'),
+  ('tbdam','Tungabhadra Dam','Tungabhadra Dam',1,'A lake you cannot see across, with a garden and evening fountains.','At Hosapete, a few minutes off the road.'),
+  ('virupaksha','Virupaksha Temple, Hampi','Virupaksha Temple, Hampi',1.5,'The living temple in the middle of the ruined city.','Hampi needs its own trip. This is a taste.'),
+  ('kudalasangama','Kudalasangama','Kudalasangama',1.5,'Where the Krishna and Malaprabha meet, and where Basavanna found his god.','You walk down a shaft to a shrine under the river level.'),
+  ('almatti','Almatti Dam','Almatti Dam',1.5,'The great dam on the Krishna, with rock, Mughal and Krishna gardens along it.','Come in the evening for the gardens.'),
+  ('basavanabagewadi','Basavana Bagewadi','Basavana Bagevadi',1,'The town where Basavanna was born in the twelfth century, with his family house as a memorial.','A short way off the highway.'),
+  ('golgumbaz','Gol Gumbaz','Gol Gumbaz',2,'A dome of 38 metres inside with no pillar under it, finished in 1656. A whisper crosses the gallery and comes back again and again.','Be first in the morning, before the school groups shout. Listings differ on 6:00 or 10:00, so ask your hotel.'),
+  ('jamiabijapur','Jamia Masjid','Jamia Masjid, Bijapur',1,'A calm mosque from the 1570s with a floor marked for over two thousand people and a golden prayer niche.','Cover your head and legs. Ask to see the niche.'),
+  ('gaganmahal','Gagan Mahal and Barakaman','Gagan Mahal',1.5,'A ruined palace with one huge arch, and nearby the twelve unfinished arches of a sultan who was too ambitious.','Barakaman is loveliest at sunset.'),
+  ('malikmaidan','Malik-e-Maidan','Malik-E-Maidan',.75,'A 55-tonne bell-metal cannon with a lion eating an elephant on its mouth. It stays cool in the sun.','Climb the round tower Upli Buruj next to it.'),
+  ('ibrahimrauza','Ibrahim Rauza','Ibrahim Rauza',1.25,'The tomb that is said to have inspired the Taj Mahal\'s minarets, with whole windows cut as writing.','Last hour of light. Bring a zoom for the stone chains.')],
+ stay=['The Fern Residency or Kyriad, Vijayapura: ask for charging, there are six stations in town','KSTDC Mayura Adil Shahi: old, central and green','Hosapete for the first night: Hampi next door, and many chargers'],
+ plan=[('Day 1',['Leave at 5:00, Chitradurga at 8:00','Lunch and a charge at Hosapete, Tungabhadra dam','Sleep at Hosapete']),('Day 2',['Kudalasangama and Almatti','Vijayapura by evening, Barakaman at sunset']),('Day 3',['Gol Gumbaz early','Jamia Masjid, Gagan Mahal, the cannon','Ibrahim Rauza in the last light']),('Day 4',['Straight home, 532 km with three charges'])],
+ warn=['Between the 60 kW charger after Kushtagi and the next one near Vijayapura there are 77 km with nothing. Leave the Hosapete side with 80%.','From March to June it is 40 °C and more, and stone floors burn. Carry socks.','Museums and monuments of the archaeological department often close one day a week. The Gol Gumbaz museum is usually shut on Fridays.'])
+
+T['tharangambadi'] = dict(name='Tharangambadi with Chidambaram', tag='Coast', days=4, season='December to March',
+ line='A Danish fort on a Tamil beach, the dancing Shiva at Chidambaram, and the drowned city of Poompuhar.',
+ why='A coast without crowds. The temples of Tiruvannamalai and Gingee lie on the way, and there is a 120 kW charger 9 km before the sea.',
+ places=[
+  ('arunachala','Arunachaleswarar Temple','Arunachalesvara Temple',2,'One of the largest temples in India, under the holy hill of Arunachala.','Closed 12:30 to 15:30. Avoid full-moon nights unless you want to walk.'),
+  ('gingee','Gingee Fort','Gingee Fort',3,'Three hills joined by one wall. The British called it the Troy of the East.','Climb Rajagiri before 9:00.'),
+  ('gangaikonda','Gangaikonda Cholapuram','Gangaikonda Cholapuram',1.5,'The capital Rajendra Chola built after his army reached the Ganga. The temple is a softer sister of Thanjavur\'s.','West of Chidambaram. Late afternoon is best.'),
+  ('chidambaram','Nataraja Temple, Chidambaram','Nataraja Temple, Chidambaram',2,'Shiva as the dancer, under a roof of gold, and next to him the empty space that is also a god.','About 6:00 to 12:00 and 17:00 to 22:00.'),
+  ('vaitheeswaran','Vaitheeswaran Koil','Vaitheeswaran Koil',1,'The temple of the healing god, and a street full of palm-leaf readers.','The leaf readers will find you. A polite no is enough.'),
+  ('poompuhar','Poompuhar','Poompuhar',1.5,'A harbour of the early Cholas that the sea took. A seven-storey gallery tells the story of Kannagi.','The complex has been under repair. Enjoy the beach if the gallery is shut.'),
+  ('thirukkadaiyur','Thirukkadaiyur','Thirukkadaiyur',1,'The temple where couples marry again at 60 and 80.','Go around 9:00 and you will see five weddings at once.'),
+  ('dansborg','Fort Dansborg','Fort Dansborg',1.5,'The Danes built this fort in 1620 to trade in pepper. It is a small museum now, with the sea at its feet.','10:00 to 17:00, closed on Fridays. The beach outside is best at sunrise.'),
+  ('newjerusalem','King\'s Street and its churches','New Jerusalem Church',1,'Zion Church of 1701, New Jerusalem Church of 1718 and white houses on one straight street from the town gate to the sea.','The first Tamil New Testament was printed in this town in 1715.'),
+  ('nagore','Nagore Dargah','Nagore Dargah',1,'Five minarets by the sea, visited by Muslims and Hindus together.','Cover your head. 30 km further south.'),
+  ('velankanni','Velankanni Basilica','Basilica of Our Lady of Good Health',1.5,'The white church of Our Lady of Good Health, where pilgrims of every faith come.','Avoid 29 August to 8 September unless you come for the feast.')],
+ stay=['Bungalow on the Beach, Tharangambadi: an old colonial house, now a heritage hotel. Ask about a 15 A socket','Hotel Mookambigai Residency, 9 km before: 120 kW on site','Navagiraga Resort, 27 km before: 60 kW on site'],
+ plan=[('Day 1',['Leave at 5:30, charge at Krishnagiri','Tiruvannamalai temple, charge and sleep there or at Gingee']),('Day 2',['Rajagiri at sunrise','Chidambaram in the evening, when the lamps are lit','On to the sea']),('Day 3',['Sunrise at the fort, then King\'s Street','Thirukkadaiyur, Poompuhar']),('Day 4',['Pichavaram mangroves at 8:00','Home'])],
+ warn=['October and November bring the north-east monsoon and sometimes a cyclone. Check the forecast.','South of Tharangambadi only 24 kW chargers were found, at Karaikal and Velankanni. Fill up before you go there.','Swim nowhere on this coast. The current is strong and there are no guards.'])
+
+T['kudremukh'] = dict(name='Kudremukh and Kalasa', tag='Hills', days=3, season='October to December',
+ line='Rolling grass hills like green waves, the horse-face mountain, and the golden goddess who feeds everybody at Horanadu.',
+ why='Six fast chargers around Hassan and Belur, then the emptiest and greenest road in Karnataka.',
+ places=[
+  ('shravanabelagola','Shravanabelagola','Gommateshwara statue',2,'The 17.4-metre Bahubali, cut from one rock.','Barefoot, so be there by 8:00.'),
+  ('halebidu','Hoysaleswara Temple, Halebidu','Hoysaleswara Temple',1.5,'Long bands of elephants, lions and stories around the wall.','16 km before Belur by the side road.'),
+  ('belur','Chennakeshava Temple, Belur','Chennakeshava Temple, Belur',1.5,'The dancers of Belur, a UNESCO site since 2023.','Right on your road.'),
+  ('charmadi','Charmadi Ghat','Charmadi Ghat',1,'A cliff road with small falls coming down at every bend after rain.','Turn right at Kottigehara, drive 8 km, look, and come back.'),
+  ('devaramane','Devaramane','Devaramane',1.5,'A Kala Bhairava temple alone on a grass hill, with cloud below you on most mornings.','The last road is narrow. Come at sunrise, before the bikes.'),
+  ('ballalarayana','Ballalarayana Durga','Ballalarayana Durga Fort',4,'A ruined Hoysala fort on a long green ridge, for people who like to walk.','Take a local guide and start by 7:00. The trail is often closed in the fire season, from January.'),
+  ('kalasatemple','Kalaseshwara Temple, Kalasa','Kalasa, Karnataka',1,'An old Shiva temple on a rise in the town, inside a bend of the Bhadra.','Closed in the afternoon.'),
+  ('horanadu','Horanadu Annapoorneshwari','Horanadu',1.5,'The goddess of food in gold. Everyone who comes gets a free meal, sitting on the floor.','Men take off the shirt and women cover their shoulders. Lunch from about 12:00.'),
+  ('kudremukhpeak','Kudremukh Peak','Kudremukh',8,'The horse-face, 1,894 metres. A full day on foot over grass and through shola forest.','Only with a booked forest permit and guide, from Mullodi. About 50 people a day.'),
+  ('gangamoola','Kudremukh forest road','Kudremukh National Park',2,'The road from Kudremukh to the pass, through hills without one house. Three rivers rise here.','Enter in daylight, do not stop outside the marked places.'),
+  ('hanumangundi','Hanuman Gundi Falls','Hanumana Gundi Falls',1.5,'A 30-metre fall you can stand under, about 300 steps below the road.','Reported 9:00 to 16:00 or 17:00. On weekends a forest van takes you in. It has been closed at times, so ask at the gate.')],
+ stay=['Home stays around Kalasa and Samse: food is included and jeeps can be arranged. Ask for a 15 A socket','Bhagavathi Nature Camp (forest department): tents and rooms by the river','Chikkamagaluru: 120 to 240 kW, for the way back'],
+ plan=[('Day 1',['Leave at 5:30, breakfast at Yediyur','Belur, charge to 80%, neer dosa at Kottigehara','Kalasa before dark']),('Day 2',['Kudremukh trek, or','the forest road and Hanuman Gundi','Horanadu for the evening meal']),('Day 3',['Tea at a hill estate','Home through Chikkamagaluru, with a fast charge'])],
+ warn=['Kalasa has only a very slow 3.3 kW unit, and it was reported broken. Belur is about 95 km before, so arrive with 80% there.','The trek was closed in the fire season from January 2026 and opened again on 1 June 2026. Always check the forest department\'s site first.','From June to September this is one of the wettest places in India. Roads slide, and phone signal is poor all year.','Forest gates between Kudremukh and Karkala have day hours and time limits. Take the slip and keep moving.'])
+
 ALIAS = {   # places without an article of their own: which article to link to
- 'Pillar Rocks, Kodaikanal': 'Kodaikanal', 'Coaker\'s Walk': 'Kodaikanal', 'Sakrebailu Elephant Camp': 'Shimoga'}
+ 'Pillar Rocks, Kodaikanal': 'Kodaikanal', 'Coaker\'s Walk': 'Kodaikanal', 'Sakrebailu Elephant Camp': 'Shimoga',
+ 'Anaimalai Masani Amman': 'Pollachi', 'Kalasa, Karnataka': 'Kalasa', 'Ballalarayana Durga Fort': 'Bandaje Falls', 'Kabini safari gate': 'Nagarhole National Park', 'BRT Dodda Sampige': 'Biligiriranga Hills', 'BRT K Gudi': 'Biligiriranga Hills', 'Kolli Arapaleeswarar Temple': 'Kolli Hills', 'Kolli Masila Aruvi': 'Kolli Hills', 'Jamia Masjid, Bijapur': 'Jama Mosque, Bijapur', 'Kumily Chellarkovil': 'Kumily', 'Sakleshpur Abbe Gundi': 'Sakleshpur', 'Sakleshpur Betta Byraveshwara': 'Sakleshpur', 'Sigandur Bridge': 'Sigandur', 'Valparai Loams View': 'Valparai', 'Yercaud Ladys Seat': 'Yercaud', 'Yercaud Pagoda Point': 'Yercaud', 'Valparai Monkey Falls': 'Monkey Falls', 'New Jerusalem Church': 'New Jerusalem Church, Tranquebar'}

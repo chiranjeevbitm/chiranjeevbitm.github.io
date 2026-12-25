@@ -18,6 +18,8 @@ for t in T.values():
         f = OWN.get(pid, (WIKI.get(ALIAS.get(art, art)) or {}).get('img')); x = F.get(f) if f else None
         p = f"{W}/photos/{re.sub(r'[^A-Za-z0-9]+', '_', f)[:80]}.img" if f else ''
         if not x: miss.append(pid); continue
+        if not os.path.exists(p) and os.path.exists(f'{OUT}/{pid}-s.webp'):     # made on an earlier run
+            ph[pid] = dict(by=x['by'], lic=x['lic'], licurl=x['licurl'], page=x['page']); continue
         if not os.path.exists(p):     # not downloaded yet: the browser loads it straight from Wikimedia
             ph[pid] = dict(by=x['by'], lic=x['lic'], licurl=x['licurl'], page=x['page'], u=std(x)); far += 1; continue
         im = ImageOps.exif_transpose(Image.open(p)).convert('RGB')
