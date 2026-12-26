@@ -152,7 +152,7 @@ Third-party material:
 - **3D: prepare, then show.** Compile shaders with `compileAsync` before a thing appears, and keep
   `renderer.debug.checkShaderErrors` off. On the EV page `?debug` turns it on: use it after every shader change.
 - **3D: one material, few objects.** In `ev-trips/`, `bake()` in `props.js` joins the parts that never move,
-  trees become pictures far away, and `chunk` work is cut into slices of a few milliseconds.
+  trees become pictures far away, and building the land (`makeChunk` in `world.js`) is cut into slices of a few milliseconds.
   A new roadside object goes through `along()` so that it is hidden when far away.
 - **Quality comes down only when needed.** Each 3D page measures its own speed and lowers the number of pixels
   on a slow device. On the EV page it also comes back up.

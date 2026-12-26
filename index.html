@@ -980,7 +980,7 @@ async function startStage(){
     heart.rotation.y = time * .35; heart.rotation.x = time * .21;
     shell.rotation.y = -time * .18; shell.rotation.z = time * .1;
     dial.rotation.z = time * .12;
-    heart.material.emissiveIntensity = .34 + Math.sin(time * 1.6) * .12 + (S.running ? .25 : 0);
+    heart.material.emissiveIntensity = .56 + Math.sin(time * 1.6) * .12 + (S.running ? .25 : 0);
     warm.position.copy(core.position).multiplyScalar(fit);
 
     const sp = spokeGeo.attributes.position.array;
