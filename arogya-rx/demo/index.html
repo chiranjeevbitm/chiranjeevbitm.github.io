@@ -1,9 +1,17 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Arogya Rx Clinic Demo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martel:wght@400;700;800;900&family=Hind:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@500;700&display=swap">
+<link rel="preload" href="../../assets/fonts/martel-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/martel-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/hind-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/hind-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/hind-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/hind-devanagari-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/hind-devanagari-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/martel-devanagari-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/martel-devanagari-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/martel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/fonts/arogya.css">
 <style>
 /* Layout: a clinic desk — pitch at the top, a working OPD app in the middle (queue | consult | live paper), then letterhead studio, comparison, pricing, maker credits. */
 :root{
@@ -13,8 +21,8 @@
   --paper:#FFFFFF; --paper-ink:#1A1F2B; --paper-muted:#5D6372; --paper-line:#D8DCE5;
   --wa-head:#0B6B5F; --wa-bg:#ECE5DB; --wa-in:#FFFFFF; --wa-out:#D8FBD2; --wa-ink:#111B21;
   --shadow:0 1px 2px rgba(19,26,44,.06),0 10px 30px rgba(19,26,44,.08);
-  --f-display:'Martel','Noto Serif Devanagari',Georgia,serif;
-  --f-body:'Hind','Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-display:'Martel','Martel standin','Martel standin D','Noto Serif Devanagari',Georgia,serif;
+  --f-body:'Hind','Hind standin','Hind standin D','Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',sans-serif;
   --f-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --f-hand:'Caveat','Segoe Print','Bradley Hand',cursive;
 }

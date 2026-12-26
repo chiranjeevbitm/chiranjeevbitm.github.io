@@ -7,9 +7,17 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#2340A6">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martel:wght@400;700;800;900&family=Hind:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@500;700&display=swap">
+<link rel="preload" href="../assets/fonts/martel-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/martel-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/hind-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/hind-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/hind-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/hind-devanagari-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/hind-devanagari-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/martel-devanagari-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/caveat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts/arogya.css">
 <link rel="stylesheet" href="css/styles.css">
 <script>
   // apply saved theme and language before paint
@@ -44,20 +52,33 @@
       <div>
         <span class="badge"><i></i><span data-i18n="hero.badge">AI-assisted prescriptions for Bharat's clinics</span></span>
         <h1><span style="color:inherit;display:block" data-i18n="hero.h1a">Prescription ready</span><span data-i18n="hero.h1b">before the patient stands up.</span></h1>
-        <p class="hero-sub" data-i18n="hero.sub"></p>
+        <p class="hero-sub" data-i18n="hero.sub">Arogya Rx books the patient on WhatsApp, reads their old prescriptions and lab reports, and prints a legible, generic-first parchi on your own letterhead in about 30 seconds. Dose timings go to the patient in Hindi.</p>
         <div class="hero-cta">
           <a class="btn primary lg" href="#login" data-i18n="hero.cta1">Try the live demo</a>
           <a class="btn lg" href="#features" data-i18n="hero.cta2">See all features</a>
         </div>
         <div class="stats">
-          <div class="stat"><b>1</b><span data-i18n="stat.clinic"></span></div>
-          <div class="stat"><b class="mono">205,507</b><span data-i18n="stat.meds"></span></div>
-          <div class="stat"><b class="mono">&lt;30</b><span data-i18n="stat.secs"></span></div>
-          <div class="stat"><b>2</b><span data-i18n="stat.lang"></span></div>
+          <div class="stat"><b>1</b><span data-i18n="stat.clinic">clinic live in Muzaffarpur</span></div>
+          <div class="stat"><b class="mono">205,507</b><span data-i18n="stat.meds">medicines in search</span></div>
+          <div class="stat"><b class="mono">&lt;30</b><span data-i18n="stat.secs">seconds per parchi (target)</span></div>
+          <div class="stat"><b>2</b><span data-i18n="stat.lang">languages on every parchi</span></div>
         </div>
       </div>
       <div class="hero-art">
-        <div id="heroPaper"></div>
+        <!-- the first paper stands in the page already, so nothing jumps; js/app.js draws the same one again -->
+        <div id="heroPaper"><div class="parchi" style="--lh:#1d3a8a"><div class="wm">DEMO · Chiranjeev Kumar</div><div class="lh center"><div class="lh-names"><span class="lh-hi">सिन्हा क्लिनिक</span><span class="lh-en">| Sinha Clinic</span></div><div class="lh-doc">Dr. Rakesh Sinha</div><div class="lh-deg">MBBS, MD (General Medicine) · Reg. No. BCMR 00000 (sample)</div><div class="lh-contact">Club Road, near Kalyani Chowk, Muzaffarpur, Bihar 842001 · +91 90000 00000</div><div class="lh-contact">सुबह 8–11 · शाम 5–8 · रविवार बंद</div></div>
+ <div class="prow"><div><span>Name</span><b>Ramesh Prasad</b></div><div><span>Age/Sex</span>52 / M</div><div><span>Date</span>&nbsp;</div><div><span>UHID</span>SC-0412</div><div><span>Wt</span>74 kg</div><div><span>Token</span>3</div></div>
+ <div class="pbody"><div class="pleft">
+  <div><h5>C/O</h5><p>Sugar follow-up. Tingling in both feet for 2 months.</p></div>
+  <div><h5>O/E</h5><div class="pv"><span>BP</span><span class="">138/86 mmHg</span><span>Pulse</span><span class="">82 /min</span><span>SpO₂</span><span class="">98 %</span><span>GRBS</span><span class="hi">186 mg/dL</span></div></div>
+  
+  <div><h5>Diagnosis</h5><p><b>Type 2 DM with early peripheral neuropathy</b></p></div>
+  <div><h5>Investigations</h5><p>FBS, PPBS, HbA1c, Lipid profile</p></div>
+ </div><div class="pright" style="display:flex;flex-direction:column;gap:8px"><div class="rxs">℞</div><ol class="pmeds"><li><div class="m-en"><b>TAB. METFORMIN SR 500 MG</b> <small>(Glycomet SR 500)</small></div><div class="m-sig">1 tab · 1 – 0 – 1 · morning &amp; night, after food · 30 days</div><div class="m-hi">1 गोली · सुबह और रात · खाने के बाद · 30 दिन</div></li><li><div class="m-en"><b>TAB. GLIMEPIRIDE 1 MG</b> <small>(Amaryl 1)</small></div><div class="m-sig">1 tab · 1 – 0 – 0 · morning, before food · 30 days</div><div class="m-hi">1 गोली · सुबह · खाने से पहले · 30 दिन</div></li><li><div class="m-en"><b>TAB. ATORVASTATIN 10 MG</b> <small>(Atorva 10)</small></div><div class="m-sig">1 tab · 0 – 0 – 1 · night, after food · 30 days</div><div class="m-hi">1 गोली · रात को · खाने के बाद · 30 दिन</div></li><li><div class="m-en"><b>CAP. VITAMIN B-COMPLEX WITH B12</b> <small>(Becosules)</small></div><div class="m-sig">1 cap · 1 – 0 – 0 · morning, after food · 30 days</div><div class="m-hi">1 कैप्सूल · सुबह · खाने के बाद · 30 दिन</div></li></ol>
+  <div class="padv"><h5>Advice</h5><div>• Walk 30 minutes daily <span class="hi">/ रोज़ 30 मिनट टहलें</span></div><div>• Check sugar at home every week <span class="hi">/ हर हफ़्ते घर पर शुगर जाँचें</span></div></div>
+ </div></div>
+ <div class="pfu"><div class="fu">Follow-up: 25 Jan 2027 <span style="color:var(--lh)">(25 जनवरी को दिखाएँ)</span></div><div class="sign"><div class="s">Dr. Rakesh Sinha</div><div class="l">Dr. Rakesh Sinha · BCMR 00000 (sample)</div></div></div>
+ <div class="pfoot"><span>Generic names as per NMC guidance · Valid for 7 days</span><span>Made with Arogya Rx</span></div></div></div>
         <div class="stamp">Parchi ready<span class="mono">0:24</span></div>
         <div class="float-card"><span class="tag good">WhatsApp</span><b style="margin-top:4px">सुबह और रात · खाने के बाद · 5 दिन</b><small style="color:var(--muted)">Dose timings reach the patient in Hindi</small></div>
       </div>
@@ -66,7 +87,7 @@
 
   <section class="block" id="dashboard">
     <div class="wrap">
-      <div class="sec-head"><div><div class="eyebrow" data-i18n="shot.eyebrow">The dashboard</div><h2 data-i18n="shot.h2"></h2><p data-i18n="shot.p"></p></div><a class="btn primary" href="#login" data-i18n="shot.open">Open the live dashboard</a></div>
+      <div class="sec-head"><div><div class="eyebrow" data-i18n="shot.eyebrow">The dashboard</div><h2 data-i18n="shot.h2">From the paper pad to a clinic that runs itself</h2><p data-i18n="shot.p">Everything below is clickable in the live demo. Log in with the demo account and run a full OPD morning.</p></div><a class="btn primary" href="#login" data-i18n="shot.open">Open the live dashboard</a></div>
       <a class="shot" href="#login" style="display:block;text-decoration:none;color:inherit" aria-label="Open the live dashboard">
         <div class="shot-bar"><i></i><i></i><i></i><span>arogya-rx · OPD · Dr. Rakesh Sinha</span></div>
         <div class="shot-body">
@@ -87,7 +108,7 @@
 
   <section class="block alt" id="features">
     <div class="wrap">
-      <div class="sec-head"><div><div class="eyebrow" data-i18n="feat.eyebrow">Features</div><h2 data-i18n="feat.h2"></h2><p data-i18n="feat.p"></p></div>
+      <div class="sec-head"><div><div class="eyebrow" data-i18n="feat.eyebrow">Features</div><h2 data-i18n="feat.h2">Everything a busy OPD needs, and what’s coming next</h2><p data-i18n="feat.p">Live features run at Arogya Clinic today. Pilot features are in the new build you can try in the demo. Roadmap features are planned for the next phases.</p></div>
         <div class="ffilter" role="group" aria-label="Filter features">
           <button class="chip on" data-ff="all"><span data-i18n="feat.all">All</span> <span class="n" id="fc-all"></span></button>
           <button class="chip" data-ff="live"><span data-i18n="feat.live">Live</span> <span class="n" id="fc-live"></span></button>
@@ -101,25 +122,25 @@
 
   <section class="block" id="how">
     <div class="wrap">
-      <div class="sec-head"><div><div class="eyebrow" data-i18n="how.eyebrow">How it works</div><h2 data-i18n="how.h2"></h2></div></div>
+      <div class="sec-head"><div><div class="eyebrow" data-i18n="how.eyebrow">How it works</div><h2 data-i18n="how.h2">Simple for the patient. Fast for the doctor.</h2></div></div>
       <div class="steps">
-        <div class="step"><div class="n">Step 01</div><h3 data-i18n="how.s1t"></h3><p data-i18n="how.s1p"></p></div>
-        <div class="step"><div class="n">Step 02</div><h3 data-i18n="how.s2t"></h3><p data-i18n="how.s2p"></p></div>
-        <div class="step"><div class="n">Step 03</div><h3 data-i18n="how.s3t"></h3><p data-i18n="how.s3p"></p></div>
+        <div class="step"><div class="n">Step 01</div><h3 data-i18n="how.s1t">Patient books on WhatsApp</h3><p data-i18n="how.s1p">They pick a slot, share symptoms and send photos of old prescriptions and reports. No app to install.</p></div>
+        <div class="step"><div class="n">Step 02</div><h3 data-i18n="how.s2t">Arogya Rx prepares the case</h3><p data-i18n="how.s2p">Old prescriptions and lab values become structured history. You see a short summary and trends before the patient sits down.</p></div>
+        <div class="step"><div class="n">Step 03</div><h3 data-i18n="how.s3t">You confirm and print in 30 seconds</h3><p data-i18n="how.s3p">Tap a template or speak the consult. Check it, print on your letterhead and send it on WhatsApp in Hindi.</p></div>
       </div>
     </div>
   </section>
 
   <section class="block alt" id="roadmap">
     <div class="wrap">
-      <div class="sec-head"><div><div class="eyebrow" data-i18n="road.eyebrow">Roadmap</div><h2 data-i18n="road.h2"></h2></div></div>
+      <div class="sec-head"><div><div class="eyebrow" data-i18n="road.eyebrow">Roadmap</div><h2 data-i18n="road.h2">Where Arogya Rx is going</h2></div></div>
       <div class="road" id="road"></div>
     </div>
   </section>
 
   <section class="block" id="pricing">
     <div class="wrap">
-      <div class="sec-head"><div><div class="eyebrow" data-i18n="price.eyebrow">Pricing</div><h2 data-i18n="price.h2"></h2><p data-i18n="price.note"></p></div>
+      <div class="sec-head"><div><div class="eyebrow" data-i18n="price.eyebrow">Pricing</div><h2 data-i18n="price.h2">Less than one consultation fee a month</h2><p data-i18n="price.note">Prices exclude GST. Yearly plans include on-site setup in Bihar.</p></div>
         <div class="seg" role="group" aria-label="Billing period"><button data-bill="m" aria-pressed="true" data-i18n="price.monthly">Monthly</button><button data-bill="y" aria-pressed="false" data-i18n="price.yearly">Yearly</button></div></div>
       <div class="plans" id="plans"></div>
     </div>
@@ -127,14 +148,14 @@
 
   <section class="block alt" id="team">
     <div class="wrap">
-      <div class="sec-head"><div><div class="eyebrow" data-i18n="team.eyebrow">The team</div><h2 data-i18n="team.h2"></h2></div></div>
+      <div class="sec-head"><div><div class="eyebrow" data-i18n="team.eyebrow">The team</div><h2 data-i18n="team.h2">Built with a working clinic, not in a vacuum</h2></div></div>
       <div class="team" id="teamGrid"></div>
     </div>
   </section>
 
   <section class="block" id="faq">
     <div class="wrap">
-      <div class="sec-head"><div><div class="eyebrow" data-i18n="faq.eyebrow">Questions</div><h2 data-i18n="faq.h2"></h2></div></div>
+      <div class="sec-head"><div><div class="eyebrow" data-i18n="faq.eyebrow">Questions</div><h2 data-i18n="faq.h2">What doctors ask us</h2></div></div>
       <div class="faq" id="faqGrid"></div>
     </div>
   </section>
@@ -142,7 +163,7 @@
   <section class="block" id="contact" style="padding-top:0">
     <div class="wrap">
       <div class="cta">
-        <div><h2 data-i18n="cta.h2"></h2><p data-i18n="cta.p"></p></div>
+        <div><h2 data-i18n="cta.h2">Ready to retire the pad?</h2><p data-i18n="cta.p">We’re onboarding our first 25 founding clinics in Bihar at ₹3,999 for the first year, with free setup. Leave your details and we’ll call you within a day.</p></div>
         <form id="leadForm" autocomplete="on">
           <div class="field"><label for="lf-name" data-i18n="form.name"></label><input class="inp" id="lf-name" required></div>
           <div class="field"><label for="lf-phone" data-i18n="form.phone"></label><input class="inp" id="lf-phone" inputmode="tel" required></div>
@@ -161,11 +182,11 @@
   <form class="login-card" id="loginForm">
     <span class="brand-mark" style="width:44px;height:44px;font-size:24px">℞</span>
     <h2 data-i18n="login.h">Log in to your clinic</h2>
-    <p data-i18n="login.p"></p>
+    <p data-i18n="login.p">Demo account. Press Log in, the details are already filled.</p>
     <div class="field"><label for="lg-user" data-i18n="login.user"></label><input class="inp" id="lg-user" value="demo@arogyarx.in" autocomplete="username"></div>
     <div class="field"><label for="lg-pass" data-i18n="login.pass"></label><input class="inp" id="lg-pass" type="password" value="demo1234" autocomplete="current-password"></div>
     <button class="btn primary lg" type="submit" data-i18n="login.btn">Log in</button>
-    <p style="font-size:13px" data-i18n="login.otp"></p>
+    <p style="font-size:13px" data-i18n="login.otp">Real clinics log in with a one-time code on their mobile.</p>
     <a href="#top" style="font-size:14px" data-i18n="login.back">Back to website</a>
   </form>
 </main>
@@ -181,7 +202,7 @@
     <div>
       <a class="brand" href="#top"><span class="brand-mark">℞</span><span><b>Arogya Rx</b><small>आरोग्य Rx</small></span></a>
       <p><span data-i18n="foot.built">Built by</span> <b>Chiranjeev Kumar</b> · GenAI engineer, Bengaluru · with Arogya Clinic, Muzaffarpur.</p>
-      <p data-i18n="foot.rights"></p>
+      <p data-i18n="foot.rights">Demo website. All patients, prices and the demo doctor are sample data.</p>
       <p>© 2026 Arogya Rx</p>
     </div>
     <div class="links-grid">

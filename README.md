@@ -12,7 +12,7 @@ the first commands.
 - `index.html` holds the page: markup, styles and script in one file
 - `assets/vendor/three.min.js` is three.js r187, bundled into one file (MIT, see `three.LICENSE`)
 - `assets/vendor/three-gltf.min.js` is the matching glTF loader, meshopt decoder and skeleton helper from the same release (MIT)
-- `assets/fonts/` holds Fraunces, Hanken Grotesk and JetBrains Mono (SIL Open Font License)
+- `assets/fonts/` holds Fraunces, Hanken Grotesk and JetBrains Mono (SIL Open Font License), and for the two Arogya pages Martel, Hind, IBM Plex Mono and Caveat with their `arogya.css`
 - `.nojekyll` tells GitHub Pages to serve the files as they are
 
 ## Other pages
@@ -142,6 +142,21 @@ Third-party material:
 - three.js r128 loads from cdnjs (MIT)
 - Azure services in the diagrams use Microsoft's [Azure architecture icons](https://learn.microsoft.com/azure/architecture/icons/) (V24), which Microsoft allows in architecture diagrams, training material and documentation; they are unmodified
 - Client names are left out on purpose; sample data on the page is marked as made up
+
+## Keeping the pages smooth
+
+- **Fonts** come from this site, never from another server. Preload only those in the first screen.
+- **First screen first.** What the visitor sees at the top is in the HTML or drawn before anything else;
+  the 3D starts after the first paint. `arogya-rx/index.html` holds a copy of the sample prescription
+  (`#heroPaper`), so change it there too when `parchi()` or the sample patient changes.
+- **3D: prepare, then show.** Compile shaders with `compileAsync` before a thing appears, and keep
+  `renderer.debug.checkShaderErrors` off. On the EV page `?debug` turns it on: use it after every shader change.
+- **3D: one material, few objects.** In `ev-trips/`, `bake()` in `props.js` joins the parts that never move,
+  trees become pictures far away, and `chunk` work is cut into slices of a few milliseconds.
+  A new roadside object goes through `along()` so that it is hidden when far away.
+- **Quality comes down only when needed.** Each 3D page measures its own speed and lowers the number of pixels
+  on a slow device. On the EV page it also comes back up.
+- **No layout questions in a loop.** Measure sizes once, keep them, and measure again on resize.
 
 ## Adding more pages
 

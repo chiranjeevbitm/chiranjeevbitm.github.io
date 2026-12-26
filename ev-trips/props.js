@@ -8,6 +8,16 @@ export function merge(parts){
     const g = g0.index ? g0.toNonIndexed() : g0, p = g.attributes.position, n = g.attributes.normal, col = C(c); m.compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(...s)); nm.getNormalMatrix(m);
     for(let i = 0; i < p.count; i++){ v.fromBufferAttribute(p, i).applyMatrix4(m); P.push(v.x, v.y, v.z); v.fromBufferAttribute(n, i).applyMatrix3(nm).normalize(); N.push(v.x, v.y, v.z); Q.push(col.r, col.g, col.b); } }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('color', new T.Float32BufferAttribute(Q, 3)); return g; }
+// several shapes with their places become one: [shape, place]. They keep what they all have: points, normals, uv or colour
+export function fuse(list){
+  const has = Object.keys(list[0][0].attributes), O = Object.fromEntries(has.map(k => [k, []])), I = [], v = new T.Vector3(), nm = new T.Matrix3(); let b = 0;
+  for(const [g, m] of list){ const a = g.attributes, n = a.position.count; nm.getNormalMatrix(m); for(const k of has) for(let i = 0; i < n; i++){ if(k === 'uv') O.uv.push(a.uv.getX(i), a.uv.getY(i)); else { v.fromBufferAttribute(a[k], i); if(k === 'position') v.applyMatrix4(m); if(k === 'normal') v.applyMatrix3(nm).normalize(); O[k].push(v.x, v.y, v.z); } } const c = g.index ? g.index.count : n; for(let i = 0; i < c; i++) I.push(b+(g.index ? g.index.getX(i) : i)); b += n; }
+  const g = new T.BufferGeometry(); for(const k of has) g.setAttribute(k, new T.Float32BufferAttribute(O[k], k === 'uv' ? 2 : 3)); g.setIndex(I); return g; }
+// all meshes under one parent that share a material and never move by themselves become one mesh. moving: what must stay free. kept: gives back a shape made before
+export function bake(root, moving = [], kept = (k, f) => f()){
+  const sets = new Map(), free = new Set(moving); root.updateMatrixWorld(true); const inv = root.matrixWorld.clone().invert();
+  (function walk(p){ for(const o of p.children){ if(free.has(o)) continue; if(o.isMesh && !o.children.length){ const k = [o.material.id, o.castShadow, o.receiveShadow, Object.keys(o.geometry.attributes).sort()].join(); if(!sets.has(k)) sets.set(k, []); sets.get(k).push(o); } else if(!o.isMesh) walk(o); } })(root);
+  let n = 0; for(const l of sets.values()){ n++; if(l.length < 2) continue; const o = l[0], m = new T.Mesh(kept(n, () => fuse(l.map(q => [q.geometry, inv.clone().multiply(q.matrixWorld)]))), o.material); m.castShadow = o.castShadow; m.receiveShadow = o.receiveShadow; for(const q of l) q.removeFromParent(); root.add(m); } }
 export const box = (a, b, c) => new T.BoxGeometry(a, b, c), cyl = (a, b, h, n = 12) => new T.CylinderGeometry(a, b, h, n);
 // box with rounded edges: w x h x d
 export function rbox(w, h, d, r = .06, n = 3){ const s = new T.Shape(), a = w/2-r, b = h/2-r; s.absarc(a, b, r, 0, Math.PI/2); s.absarc(-a, b, r, Math.PI/2, Math.PI); s.absarc(-a, -b, r, Math.PI, Math.PI*1.5); s.absarc(a, -b, r, Math.PI*1.5, Math.PI*2); const e = Math.min(r*.6, .05); return new T.ExtrudeGeometry(s, {depth:d-2*e, bevelEnabled:true, bevelSize:e, bevelOffset:-e, bevelThickness:e, bevelSegments:2, curveSegments:n}).translate(0, 0, -(d-2*e)/2); }

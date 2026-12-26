@@ -1,7 +1,7 @@
 // The inside of the Accomplished X, in the same metres as the body: light grey seats and trim, dark dashboard with the free-standing 10.25 inch touchscreen and the driver's display, the
 // four-spoke wheel with its lit logo, seats, doors, console. Layout after published photographs of the Curvv EV cabin.
 import * as T from '../assets/vendor/three.min.js';
-import {merge, box, cyl, rbox} from './props.js';
+import {merge, box, cyl, rbox, bake} from './props.js';
 import {inRoom, room} from './people.js';
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), sm = (a, b, v) => { v = Math.min(1, Math.max(0, (v-a)/(b-a))); return v*v*(3-2*v); };
 export const DRIVER = -.37, WHEEL = {p:V(DRIVER, .945, .40), tilt:-.42, r:.182};
@@ -69,6 +69,7 @@ export function cabin(){
   const trim = (x, s) => [[rbox(.92, .22, .035, .05), W, x, .84, .24, 0, Math.PI/2], [rbox(.36, .05, .05, .022), B, x-s*.02, .87, .16, 0, Math.PI/2], [rbox(.30, .16, .03, .04), '#1a1b1d', x, .60, .55, 0, Math.PI/2], [rbox(.55, .11, .045, .03), B, x, .56, .12, 0, Math.PI/2]];
   put(merge([...trim(.735, 1), ...[.735, -.735].map(x => [rbox(.6, .4, .035, .06), '#8f8f8c', x, .82, -.78, 0, Math.PI/2])]), soft); put(merge(trim(-.735, -1)), soft, 0, 0, 0, door); put(merge([[rbox(.012, .02, .12, .005), S, .705, .93, .40]]), chrome); put(merge([[rbox(.012, .02, .12, .005), S, -.705, .93, .40]]), chrome, 0, 0, 0, door);
 
+  bake(g, [wheel, bottle, cup, phone, snack, chip, marigold]); bake(turn);   // the seats, the dashboard and the rest stand still: a few draws in place of thirty
   const mark = (c, x) => { c.x.fillStyle = x; c.x.fillRect(0, 0, c.w, c.h); }; let shown = '';
   return {group:g, door, mats, turn, wheel, bottle, cup, phone, snack, chip, marigold, own, get phoneLit(){ return ph.m; },
     // what the displays say. s: {soc, kmh, left, clock, next, at, kw, charging, mins, target, road:[[x, y]], night}

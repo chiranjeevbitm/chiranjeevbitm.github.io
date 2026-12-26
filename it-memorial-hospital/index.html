@@ -90,9 +90,10 @@ main,header,footer{position:relative;z-index:2}
 .theme button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .theme button[aria-pressed="true"]{background:var(--fill);color:var(--on-fill)}
 .nav-cta{font-size:14px;font-weight:700;text-decoration:none;background:var(--fill);color:var(--on-fill);padding:10px 16px;border-radius:999px;white-space:nowrap}
-@media(max-width:1240px){.nav-links{display:none}}
+@media(max-width:1340px){.brand small{display:none}}
+@media(max-width:1240px){.nav-links{display:none}.brand small{display:inline}}
 @media(max-width:640px){.brand small,.nav-cta,.theme button span{display:none}.theme button{padding:8px}}
-.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--grad-a),var(--grad-b));z-index:30;width:0}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--grad-a),var(--grad-b));z-index:30;width:100%;transform:scaleX(0);transform-origin:0 50%}
 
 /* layout */
 section{position:relative;padding:clamp(84px,11vw,136px) clamp(18px,4vw,40px)}
@@ -128,9 +129,9 @@ h3{font-size:clamp(21px,2vw,26px);line-height:1.2}
 .hero h1 .line span{display:inline-block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.8,.15,1)}
 .hero.go h1 .line span{transform:none}
 .hero h1 .line:nth-child(2) span{transition-delay:.12s}
-.fade{opacity:0;transform:translateY(14px);transition:opacity 1s,transform 1s}
+.fade{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .9s}
 .hero.go .fade{opacity:1;transform:none}
-.hero.go .f1{transition-delay:.55s}.hero.go .f2{transition-delay:.75s}.hero.go .f3{transition-delay:.95s}
+.hero.go .f1{transition-delay:.2s}.hero.go .f2{transition-delay:.12s}.hero.go .f3{transition-delay:.4s}
 .hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
 .hindi-tag{font-family:var(--hi);font-size:clamp(20px,2vw,26px);color:var(--accent);margin:22px 0 14px;font-weight:600}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
@@ -874,8 +875,10 @@ setTheme(document.documentElement.getAttribute('data-theme') || 'light', false);
 
 /* ======================= nav + progress ======================= */
 const nav = $('#nav'), prog = $('#progress');
-const onScroll = () => { nav.classList.toggle('solid', scrollY > 30); const h = document.documentElement.scrollHeight - innerHeight; prog.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%'; };
-addEventListener('scroll', onScroll, { passive:true }); onScroll();
+let pageH = 0, solid = null;   // the height is measured when it changes, not on every scroll step
+const onScroll = () => { if (solid !== scrollY > 30) nav.classList.toggle('solid', solid = scrollY > 30); prog.style.transform = `scaleX(${pageH > 0 ? Math.min(1, scrollY / pageH) : 0})`; };
+new ResizeObserver(() => { pageH = document.documentElement.scrollHeight - innerHeight; onScroll(); }).observe(document.body);
+addEventListener('scroll', onScroll, { passive:true });
 requestAnimationFrame(() => $('#hero').classList.add('go'));
 const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('.nav-links a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin:'-45% 0px -50% 0px' });
 $$('main section').forEach(s => spy.observe(s));
@@ -934,7 +937,7 @@ function buildEco(){
   mk('text', { x:cx, y:cy-2, 'text-anchor':'middle' }, core).textContent = 'One patient record';
   mk('text', { class:'sub', x:cx, y:cy+24, 'text-anchor':'middle' }, core).textContent = 'HOSPITAL ID + ABHA';
   const orb = mk('circle', { class:'orbit', r:5, cx:cx+150, cy });
-  if (!reduce) { let a = 0; (function spin(){ a += .006; orb.setAttribute('cx', cx + 150*Math.cos(a)); orb.setAttribute('cy', cy + 150*Math.sin(a)); requestAnimationFrame(spin); })(); }
+  if (!reduce) { let a = 0; let on = false; const spin = () => { if (!on) return; a += .006; orb.setAttribute('cx', cx + 150*Math.cos(a)); orb.setAttribute('cy', cy + 150*Math.sin(a)); requestAnimationFrame(spin); }; new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) spin(); }).observe(orb.ownerSVGElement); }
   const panel = $('#ecoPanel'), chipBox = $('#ecoChips');
   const chips = MODULES.map((m, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = m.name; b.addEventListener('click', () => sel(i)); chipBox.appendChild(b); return b; });
   function sel(i){
@@ -1106,11 +1109,11 @@ async function startStage(){
   const canvas = $('#gl');
   let renderer;
   try { renderer = new T.WebGLRenderer({ canvas, antialias:false, alpha:true, powerPreference:'high-performance' }); } catch (e) { return; }
-  const DPR = Math.min(devicePixelRatio || 1, 1.75);
-  renderer.setPixelRatio(DPR);
+  let DPR = Math.min(devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(DPR); renderer.debug.checkShaderErrors = false;   // asking after every shader makes the page wait for the graphics driver
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(40, 1, .1, 100);
   camera.position.set(0, 0, 7.2);
-  const N = innerWidth < 700 ? 3600 : 6500;
+  const N = innerWidth < 700 ? 7000 : 14000;   // the graphics card moves them, so the page itself does no work per particle
   const rnd = (a, b) => a + Math.random() * (b - a);
   const gen = {
     cross(){ const p = new Float32Array(N*3); for (let i=0;i<N;i++){ const v = Math.random() < .5; const W = v ? .62 : 2.2, H = v ? 2.2 : .62, D = .55;
@@ -1136,57 +1139,70 @@ async function startStage(){
     ring(){ const p = new Float32Array(N*3); for (let i=0;i<N;i++){ const a = rnd(0, Math.PI*2), tube = rnd(0, Math.PI*2), R = 1.7, r = .32*Math.sqrt(Math.random());
       p.set([(R + r*Math.cos(tube))*Math.cos(a), (R + r*Math.cos(tube))*Math.sin(a), r*Math.sin(tube)], i*3); } return p; }
   };
-  const shapes = {}; for (const k in gen) shapes[k] = gen[k]();
+  const shapes = {}, shape = k => shapes[k] ??= (gen[k] || gen.sphere)();
   const geo = new T.BufferGeometry();
-  const pos = new Float32Array(N*3), col = new Float32Array(N*3), size = new Float32Array(N), seed = new Float32Array(N), mixv = new Float32Array(N);
-  for (let i=0;i<N;i++){ pos[i*3] = rnd(-6,6); pos[i*3+1] = rnd(-4,4); pos[i*3+2] = rnd(-4,2); const r = Math.random(); size[i] = r > .97 ? rnd(2.2,3.0) : rnd(.8,1.6); seed[i] = Math.random(); mixv[i] = r > .9 ? 2 : Math.random(); }
-  geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+  const from = new Float32Array(N*3), pos = new Float32Array(shape('cross')), col = new Float32Array(N*3), size = new Float32Array(N), seed = new Float32Array(N), mixv = new Float32Array(N), rate = new Float32Array(N);
+  for (let i=0;i<N;i++){ from[i*3] = rnd(-6,6); from[i*3+1] = rnd(-4,4); from[i*3+2] = rnd(-4,2); const r = Math.random(); size[i] = r > .975 ? rnd(1.9,2.7) : rnd(.7,1.35); seed[i] = Math.random(); mixv[i] = r > .9 ? 2 : Math.random(); rate[i] = 3.9 * rnd(.6,.96); }
+  geo.setAttribute('position', new T.BufferAttribute(pos, 3));      // where each particle is going
+  geo.setAttribute('aFrom', new T.BufferAttribute(from, 3));        // where it set off
+  geo.setAttribute('aRate', new T.BufferAttribute(rate, 1));
   geo.setAttribute('aColor', new T.BufferAttribute(col, 3));
   geo.setAttribute('aSize', new T.BufferAttribute(size, 1));
   geo.setAttribute('aSeed', new T.BufferAttribute(seed, 1));
   const mat = new T.ShaderMaterial({
     transparent:true, depthWrite:false,
-    uniforms:{ uTime:{ value:0 }, uPx:{ value:DPR }, uOp:{ value:1 }, uGain:{ value:1 } },
-    vertexShader:`attribute vec3 aColor;attribute float aSize;attribute float aSeed;uniform float uTime;uniform float uPx;varying vec3 vC;varying float vA;
-      void main(){vec3 p=position;float s=aSeed*6.2831;p+=0.025*vec3(sin(uTime*.9+s),cos(uTime*.7+s*2.),sin(uTime*.6+s*3.));
-      vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=aSize*uPx*(19./-mv.z);
-      vC=aColor;vA=.6+.4*sin(uTime*1.3+aSeed*40.);}`,
-    fragmentShader:`uniform float uOp;uniform float uGain;varying vec3 vC;varying float vA;void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;float a=smoothstep(.5,.05,d);gl_FragColor=vec4(vC,a*vA*uOp*uGain);}`
+    uniforms:{ uTime:{ value:0 }, uGo:{ value:0 }, uPx:{ value:DPR }, uOp:{ value:1 }, uGain:{ value:1 }, uDark:{ value:0 } },
+    // Each particle is a tiny lit ball. Those at the back are smaller, softer and paler, so the shape reads as solid.
+    vertexShader:`attribute vec3 aColor,aFrom;attribute float aSize,aSeed,aRate;uniform float uTime,uGo,uPx;varying vec3 vC;varying float vA,vD;
+      void main(){float k=exp(-aRate*uGo);vec3 p=mix(position,aFrom,k);float s=aSeed*6.2831;p+=0.025*vec3(sin(uTime*.9+s),cos(uTime*.7+s*2.),sin(uTime*.6+s*3.));
+      float q=k*(1.-k)*.9;p.xz+=q*vec2(cos(s+uGo),sin(s+uGo));
+      vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;vD=smoothstep(-1.5,1.5,mv.z+7.2);
+      float w=aSize*uPx*(19./-mv.z)*mix(.78,1.16,vD);gl_PointSize=max(w,1.5);
+      vC=aColor;vA=(.72+.28*sin(uTime*1.3+aSeed*40.))*mix(.34,1.,vD)*min(1.,w*w/2.25);}`,
+    fragmentShader:`uniform float uOp,uGain,uDark;varying vec3 vC;varying float vA,vD;void main(){vec2 c=gl_PointCoord*2.-1.;float d=dot(c,c);if(d>1.)discard;
+      float a=1.-smoothstep(mix(.05,.45,vD),1.,d);vec3 n=vec3(c.x,-c.y,sqrt(1.-d));float l=max(0.,dot(n,normalize(vec3(-.45,.7,.6))));
+      vec3 col=vC*mix(mix(.62,1.12,l),mix(.75,1.15,l),uDark)+pow(l,14.)*vec3(.30);gl_FragColor=vec4(col,a*vA*uOp*uGain);}`
   });
-  const pts = new T.Points(geo, mat), group = new T.Group(); group.add(pts); scene.add(group);
+  const pts = new T.Points(geo, mat); pts.frustumCulled = false; const group = new T.Group(); group.add(pts); scene.add(group);
 
   function recolor(){
     const cs = getComputedStyle(document.documentElement), dark = document.documentElement.getAttribute('data-theme') === 'dark';
     const c1 = new T.Color(cs.getPropertyValue('--p1').trim()), c2 = new T.Color(cs.getPropertyValue('--p2').trim()), c3 = new T.Color(cs.getPropertyValue('--p3').trim()), tmp = new T.Color();
     for (let i=0;i<N;i++){ if (mixv[i] > 1.5) tmp.copy(c3); else tmp.copy(c1).lerp(c2, mixv[i]); col.set([tmp.r, tmp.g, tmp.b], i*3); }
-    geo.attributes.aColor.needsUpdate = true;
-    mat.blending = dark ? T.AdditiveBlending : T.NormalBlending; mat.needsUpdate = true;
-    mat.uniforms.uGain.value = dark ? .9 : .8;
+    mat.uniforms.uDark.value = +dark; geo.attributes.aColor.needsUpdate = true;
+    mat.blending = dark ? T.AdditiveBlending : T.NormalBlending;
+    mat.uniforms.uGain.value = dark ? .68 : .8;
   }
   recolor();
   stageApi = { recolor };
 
-  let target = shapes.cross, side = 1, sideX = 2.1, opTarget = 1, mx = 0, my = 0;
+  let target = shape('cross'), go = 0, side = 1, sideX = 2.1, opTarget = 1, mx = 0, my = 0;
+  // a new shape: note once where every particle is now, and let the graphics card carry it to its new place
+  function morph(name){
+    const to = shape(name); if (to === target) return;
+    for (let i = 0; i < N; i++) { const k = Math.exp(-rate[i] * go); for (let j = i*3; j < i*3 + 3; j++) from[j] = target[j] + (from[j] - target[j]) * k; }
+    pos.set(target = to); go = 0; geo.attributes.position.needsUpdate = geo.attributes.aFrom.needsUpdate = true;
+  }
   const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); sideX = innerWidth < 900 ? 0 : 2.15; };
   addEventListener('resize', resize); resize();
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive:true });
   const secObs = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    const s = e.target; target = shapes[s.dataset.shape] || shapes.sphere;
+    const s = e.target; morph(s.dataset.shape);
     side = s.dataset.center ? 0 : 1;
     opTarget = innerWidth < 900 ? (s.id === 'hero' ? .3 : .16) : (s.id === 'hero' ? 1 : .32);
   }), { rootMargin:'-40% 0px -55% 0px' });
   $$('main section[data-shape]').forEach(s => secObs.observe(s));
 
-  let t = 0, last = performance.now(), visible = true;
+  let t = 0, last = performance.now(), visible = true, seen = 0, slow = 0;
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) { last = performance.now(); requestAnimationFrame(loop); } });
   function loop(now){
     if (!visible) return;
     const dt = Math.min(.25, (now - last) / 1000); last = now; t += dt;
     const k = reduce ? 1 : 1 - Math.pow(.02, dt);
-    const a = geo.attributes.position.array;
-    for (let i = 0; i < a.length; i++) a[i] += (target[i] - a[i]) * k * (0.6 + (i % 7) * .06);
-    geo.attributes.position.needsUpdate = true;
+    // a device that cannot follow gets fewer pixels, never a stutter
+    if (++seen > 30) { slow = slow * .95 + dt * 50; if (slow > 30 && DPR > 1) { DPR = mat.uniforms.uPx.value = Math.max(1, DPR * .75); renderer.setPixelRatio(DPR); slow = 0; } }
+    go += reduce ? 9 : dt; mat.uniforms.uGo.value = go;
     mat.uniforms.uTime.value = t;
     mat.uniforms.uOp.value += (opTarget - mat.uniforms.uOp.value) * k;
     group.position.x += (side * sideX - group.position.x) * k * .8;
@@ -1195,7 +1211,11 @@ async function startStage(){
     renderer.render(scene, camera);
     requestAnimationFrame(loop);
   }
-  requestAnimationFrame(loop);
+  try { await renderer.compileAsync(scene, camera); } catch (e) {}
+  last = performance.now(); requestAnimationFrame(loop);
+  // the other shapes are worked out in quiet moments, one at a time
+  const rest = Object.keys(gen), idle = window.requestIdleCallback || (g => setTimeout(g, 200));
+  idle(function next(){ const k = rest.pop(); if (k) { shape(k); idle(next); } });
 }
 
 /* ======================= boot ======================= */
@@ -1239,7 +1259,7 @@ $('#relockBtn').addEventListener('click', () => { lockPricing(); $('#investment'
 try { const saved = sessionStorage.getItem('itm-pricing'); if (saved) showPricing(JSON.parse(saved)); } catch (e) {}
 calc();
 $$('.rv, #range, #road, #stack, #shield').forEach(el => io.observe(el));
-startStage();
+requestAnimationFrame(() => setTimeout(startStage));   // words first, then the model
 </script>
 </body>
 </html>

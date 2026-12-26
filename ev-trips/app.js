@@ -30,7 +30,8 @@ const place0 = t => t.to, extraKm = o => o.x <= 1 ? (o.there ? 'in or near town'
 const mins = m => m < 90 ? `${m} min` : m%60 ? `${Math.floor(m/60)} h ${m%60} min` : `${m/60} hours`;
 const h12 = h => { const m = r0(h*60)%60, a = Math.floor(h)%24; return `${a%12||12}${m ? ':'+String(m).padStart(2, 0) : ''} ${a < 12 ? 'am' : 'pm'}`; }, DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const hoursOf = o => [o.hours && o.hours.split(',').map(r => r.split('-').map(Number).map(h12).join(' to ')).join(', '), o.closed && 'closed on '+[...o.closed].map(d => DAYS[d]).join(' and ')].filter(Boolean).join('; ');
-const hhmm = t => { const d = Math.floor(t/1440); t = r0(t/5)*5%1440; return new Date(2000, 0, 1, t/60|0, t%60).toLocaleTimeString('en-IN', {hour:'numeric', minute:'2-digit'})+(d ? `, day ${d+1}` : ''); };
+const CLOCK = new Intl.DateTimeFormat('en-IN', {hour:'numeric', minute:'2-digit'});   // made once: making it anew each frame was the slowest line on this page
+const hhmm = t => { const d = Math.floor(t/1440); t = r0(t/5)*5%1440; return CLOCK.format(new Date(2000, 0, 1, t/60|0, t%60))+(d ? `, day ${d+1}` : ''); };
 const NAME = {strong:'Strong backup', good:'Good backup', spread:'Backups are spread out', thin:'Thin backup'};
 
 function draw(scene = true){
